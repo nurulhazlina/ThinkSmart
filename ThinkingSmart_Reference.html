@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thinking Smart: From Problems to Solutions | UMPSA</title>
+<meta name="description" content="Chapter reference guide for the Thinking Smart executive workshop — frameworks, tools, and key concepts for all 7 chapters.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23D4870A'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='14' font-weight='900' fill='%23fff' font-family='Arial'%3ETS%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#1E3A5F;--gold:#D4870A;--gold-lt:#F5A623;--white:#FFFFFF;
+  --lbg:#F4F7FB;--blue:#2563AB;--txt:#1A2340;--grey:#5A6472;
+  --grn:#1B7A3B;--red:#C0392B;--pur:#6B3FA0;
+  --radius:10px;--shadow:0 2px 16px rgba(30,58,95,.10);
+  --nav-h:52px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--lbg);color:var(--txt);}
+
+/* ── TAGLINE STRIP (chevron) ─────────────────── */
+.tagline-strip{display:flex;height:40px;overflow:hidden;}
+.ts-chevron{flex:1;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#fff;position:relative;}
+.ts-chevron:not(:first-child){clip-path:polygon(16px 0,100% 0,calc(100% - 16px) 50%,100% 100%,16px 100%,0 50%);margin-left:-8px;}
+.ts-chevron:first-child{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%);}
+.ts-c1{background:#2563AB;z-index:4;}
+.ts-c2{background:#C0392B;z-index:3;}
+.ts-c3{background:#D4870A;z-index:2;}
+.ts-c4{background:#0D9488;z-index:1;clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 50%);}
+
+/* ── NAV ─────────────────────────────────────── */
+.sitenav{background:var(--navy);position:sticky;top:0;z-index:200;box-shadow:0 2px 16px rgba(0,0,0,.22);}
+.sitenav .wrap{max-width:980px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:4px;height:var(--nav-h);}
+.brand{font-size:16px;font-weight:900;color:#fff;text-decoration:none;letter-spacing:-.3px;margin-right:8px;white-space:nowrap;cursor:pointer;}
+.brand span{font-size:11px;font-weight:500;color:rgba(255,255,255,.55);display:block;letter-spacing:.2px;margin-top:-2px;}
+.nl{font-size:13px;font-weight:600;color:rgba(255,255,255,.75);text-decoration:none;padding:6px 12px;border-radius:6px;white-space:nowrap;transition:all .15s;cursor:pointer;background:none;border:none;}
+.nl:hover,.nl.active{background:rgba(255,255,255,.12);color:#fff;}
+.spacer{flex:1;}
+
+/* Chapter dropdown */
+.navsel{position:relative;}
+.navsel summary{font-size:13px;font-weight:600;color:rgba(255,255,255,.75);padding:6px 14px 6px 12px;border-radius:6px;cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;transition:all .15s;white-space:nowrap;}
+.navsel summary::-webkit-details-marker{display:none;}
+.navsel summary::after{content:'▾';font-size:10px;color:rgba(255,255,255,.5);}
+.navsel summary:hover,.navsel[open] summary{background:rgba(255,255,255,.12);color:#fff;}
+.navmenu{position:absolute;top:calc(100% + 6px);left:0;background:#fff;border-radius:var(--radius);box-shadow:0 8px 32px rgba(0,0,0,.18);min-width:280px;padding:8px 0;z-index:300;}
+.navmenu a{display:block;padding:9px 18px;font-size:13px;color:var(--txt);text-decoration:none;transition:background .12s;}
+.navmenu a:hover{background:var(--lbg);}
+.navmenu a b{color:var(--navy);margin-right:4px;}
+.navmenu a.active{background:#fff8ed;color:var(--gold);}
+
+/* ── HERO ────────────────────────────────────── */
+.hero{background:var(--navy);color:#fff;padding:52px 20px 48px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;right:-80px;top:-80px;width:420px;height:420px;border-radius:50%;background:rgba(212,135,10,.08);}
+.hero::after{content:'';position:absolute;right:60px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.03);}
+.hero .wrap{max-width:980px;margin:0 auto;position:relative;z-index:1;}
+.hero .eyebrow{font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold-lt);margin-bottom:12px;}
+.hero h1{font-size:32px;font-weight:900;line-height:1.15;letter-spacing:-.5px;margin-bottom:12px;}
+.hero h1 span{color:var(--gold-lt);}
+.hero .sub{font-size:15px;color:rgba(255,255,255,.7);line-height:1.65;max-width:560px;margin-bottom:28px;}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;}
+.cta{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;padding:11px 22px;border-radius:8px;text-decoration:none;transition:all .2s;cursor:pointer;border:none;}
+.cta.primary{background:var(--gold);color:#fff;}
+.cta.primary:hover{background:var(--gold-lt);}
+.cta.alt{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.25);}
+.cta.alt:hover{background:rgba(255,255,255,.2);}
+
+/* ── CHAPTER PROGRESS BAR ────────────────────── */
+.ch-progress{max-width:980px;margin:0 auto;padding:24px 20px 0;}
+.cp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;}
+.cp-cell{background:#fff;border-radius:8px;box-shadow:var(--shadow);padding:12px 8px;text-align:center;cursor:pointer;transition:all .2s;border:2px solid transparent;}
+.cp-cell:hover{border-color:var(--gold);transform:translateY(-2px);}
+.cp-cell.active-ch{border-color:var(--gold);background:#fff8ed;}
+.cp-cell .cpn{font-size:11px;font-weight:800;color:var(--grey);text-transform:uppercase;letter-spacing:1px;}
+.cp-cell .cpt{font-size:11px;font-weight:700;color:var(--navy);margin-top:3px;line-height:1.3;}
+@media(max-width:620px){.cp-grid{grid-template-columns:repeat(4,1fr);}}
+
+/* ── MAIN CONTENT ────────────────────────────── */
+.site-body{max-width:980px;margin:0 auto;padding:32px 20px 60px;}
+
+/* ── CHAPTER SECTION ─────────────────────────── */
+.chapter{display:none;animation:fadein .3s;}
+.chapter.active{display:block;}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.ch-hero{background:var(--navy);color:#fff;border-radius:var(--radius);padding:28px 30px;margin-bottom:28px;position:relative;overflow:hidden;}
+.ch-hero::after{content:'';position:absolute;right:-30px;top:-30px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.04);}
+.ch-hero .ch-num{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gold-lt);margin-bottom:8px;}
+.ch-hero h2{font-size:24px;font-weight:800;line-height:1.2;margin-bottom:8px;}
+.ch-hero .ch-sub{font-size:13px;font-weight:700;color:var(--gold-lt);margin-bottom:10px;font-style:italic;}
+.ch-hero .ch-tagline{font-size:14px;color:rgba(255,255,255,.75);line-height:1.6;max-width:600px;}
+.ch-hero .ch-lo{margin-top:16px;background:rgba(255,255,255,.08);border-radius:8px;padding:14px 16px;font-size:13px;color:rgba(255,255,255,.85);line-height:1.6;}
+.ch-hero .ch-lo strong{color:var(--gold-lt);}
+
+/* ── CONTENT CARDS ───────────────────────────── */
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin-bottom:20px;}
+.card-title{font-size:13px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid #f0e8d8;display:flex;align-items:center;gap:8px;}
+.card-title .ct-icon{font-size:17px;}
+
+/* Framework rows */
+.fw-row{display:flex;gap:12px;margin-bottom:12px;align-items:flex-start;}
+.fw-row:last-child{margin-bottom:0;}
+.fw-key{flex-shrink:0;background:var(--navy);color:#fff;font-size:12px;font-weight:800;border-radius:6px;padding:4px 11px;min-width:36px;text-align:center;margin-top:2px;letter-spacing:.5px;}
+.fw-key.gold{background:var(--gold);}
+.fw-key.grn{background:var(--grn);}
+.fw-key.red{background:var(--red);}
+.fw-key.grey{background:var(--grey);}
+.fw-key.pur{background:var(--pur);}
+.fw-val{font-size:14px;color:var(--txt);line-height:1.6;}
+.fw-val strong{color:var(--navy);}
+.fw-val em{color:var(--grey);font-style:normal;}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px;}
+@media(max-width:540px){.grid-2{grid-template-columns:1fr;}}
+.grid-cell{background:var(--lbg);border-radius:8px;padding:14px 16px;}
+.grid-cell .gc-head{font-size:12px;font-weight:800;color:var(--navy);margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.grid-cell .gc-body{font-size:13px;color:var(--grey);line-height:1.55;}
+
+.example-box{background:var(--lbg);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:14px 18px;margin-top:14px;}
+.example-box .eb-label{font-size:11px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+.example-box p{font-size:13.5px;color:var(--txt);line-height:1.65;margin-bottom:6px;}
+.example-box p:last-child{margin-bottom:0;}
+
+.tip-box{background:#f0f7ff;border:1.5px solid #c8d8f0;border-radius:8px;padding:12px 16px;margin-top:14px;font-size:13.5px;color:var(--blue);line-height:1.6;}
+.tip-box::before{content:"💡 ";}
+
+.case-study{background:#fff;border:1.5px solid #e0e8f4;border-radius:var(--radius);overflow:hidden;margin-bottom:16px;}
+.cs-header{background:var(--navy);color:#fff;padding:10px 16px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;}
+.cs-header .cs-org{color:var(--gold-lt);}
+.cs-body{padding:14px 16px;font-size:13.5px;color:var(--txt);line-height:1.65;}
+.cs-body .cs-insight{font-size:13px;font-weight:800;color:var(--blue);margin-top:10px;padding:8px 12px;background:var(--lbg);border-radius:6px;}
+.cs-body .cs-discussion{font-size:13px;color:var(--grey);margin-top:10px;font-style:italic;}
+
+.check-list{list-style:none;margin-top:4px;}
+.check-list li{font-size:14px;color:var(--txt);line-height:1.6;margin-bottom:8px;padding-left:26px;position:relative;}
+.check-list li::before{position:absolute;left:0;top:1px;font-size:15px;}
+.check-list li.do::before{content:"✅";}
+.check-list li.dont::before{content:"❌";}
+
+/* Thinking Smart Cycle */
+.ts-cycle{display:flex;gap:0;margin-top:4px;flex-wrap:wrap;}
+.ts-stage{flex:1;min-width:140px;background:var(--navy);color:#fff;padding:16px 14px;position:relative;}
+.ts-stage:first-child{border-radius:var(--radius) 0 0 var(--radius);}
+.ts-stage:last-child{border-radius:0 var(--radius) var(--radius) 0;}
+.ts-stage+.ts-stage::before{content:'▶';position:absolute;left:-11px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:13px;z-index:1;}
+.ts-stage .st-num{font-size:11px;font-weight:800;color:var(--gold-lt);letter-spacing:1px;margin-bottom:4px;}
+.ts-stage .st-name{font-size:14px;font-weight:900;margin-bottom:4px;}
+.ts-stage .st-ch{font-size:11px;color:rgba(255,255,255,.55);margin-bottom:4px;}
+.ts-stage .st-desc{font-size:12px;color:rgba(255,255,255,.7);line-height:1.5;}
+@media(max-width:620px){.ts-cycle{flex-direction:column;gap:4px;}.ts-stage{border-radius:8px!important;}.ts-stage+.ts-stage::before{display:none;}}
+
+/* Six Pillars */
+.pillars-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px;}
+@media(max-width:540px){.pillars-grid{grid-template-columns:1fr;}}
+.pillar-cell{background:var(--lbg);border-radius:8px;padding:14px 16px;border-left:4px solid var(--gold);}
+.pillar-cell .pc-head{font-size:13px;font-weight:800;color:var(--navy);margin-bottom:5px;}
+.pillar-cell .pc-body{font-size:13px;color:var(--grey);line-height:1.5;}
+
+/* 5W1H */
+.fivew-grid{display:flex;flex-direction:column;gap:0;border-radius:var(--radius);overflow:hidden;margin-top:4px;}
+.fivew-row{display:flex;align-items:stretch;}
+.fivew-key{background:var(--navy);color:#fff;font-size:14px;font-weight:900;min-width:70px;display:flex;align-items:center;justify-content:center;padding:14px 10px;}
+.fivew-row:nth-child(even) .fivew-key{background:#2a4e78;}
+.fivew-content{flex:1;padding:14px 16px;background:#fff;border-bottom:1px solid #edf1f7;}
+.fivew-row:last-child .fivew-content{border-bottom:none;}
+.fivew-content .fc-q{font-size:13px;font-weight:800;color:var(--navy);margin-bottom:4px;}
+.fivew-content .fc-hint{font-size:13px;color:var(--grey);line-height:1.5;}
+
+/* SCAMPER Table */
+.scamper-table{width:100%;border-collapse:collapse;margin-top:4px;}
+.scamper-table th{background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:9px 12px;text-align:left;}
+.scamper-table td{font-size:13.5px;padding:10px 12px;border-bottom:1px solid #e8edf4;vertical-align:top;}
+.scamper-table tr:last-child td{border-bottom:none;}
+.scamper-table tr:nth-child(even) td{background:#f8fafd;}
+.sc-letter{font-size:18px;font-weight:900;color:var(--navy);width:28px;}
+
+/* Impact Matrix */
+.impact-matrix{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:14px;border-radius:var(--radius);overflow:hidden;}
+.im-cell{padding:16px;text-align:center;}
+.im-cell .imc-label{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.im-cell .imc-emoji{font-size:22px;margin-bottom:6px;display:block;}
+.im-cell .imc-desc{font-size:12.5px;line-height:1.5;}
+.im-tl{background:#e8f5e9;}.im-tl .imc-label{color:#1B7A3B;}
+.im-tr{background:#fff3e0;}.im-tr .imc-label{color:#D4870A;}
+.im-bl{background:#fce4ec;}.im-bl .imc-label{color:#C0392B;}
+.im-br{background:#f3e5f5;}.im-br .imc-label{color:#6B3FA0;}
+
+/* SCR Framework */
+.scr-block{display:flex;flex-direction:column;gap:12px;margin-top:4px;}
+.scr-part{border-radius:8px;padding:16px 18px;}
+.scr-part.s{background:#e8f0fb;border-left:4px solid var(--blue);}
+.scr-part.c{background:#fff3e0;border-left:4px solid var(--gold);}
+.scr-part.r{background:#e8f5e9;border-left:4px solid var(--grn);}
+.scr-part .sp-label{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.scr-part.s .sp-label{color:var(--blue);}
+.scr-part.c .sp-label{color:var(--gold);}
+.scr-part.r .sp-label{color:var(--grn);}
+.scr-part p{font-size:13.5px;color:var(--txt);line-height:1.6;}
+
+/* 70-20-10 */
+.learning-model{display:flex;flex-direction:column;gap:10px;margin-top:4px;}
+.lm-bar{display:flex;align-items:flex-start;gap:14px;background:var(--lbg);border-radius:8px;padding:14px 16px;}
+.lm-pct{font-size:28px;font-weight:900;min-width:60px;}
+.lm-content .lm-title{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:5px;}
+.lm-content ul{font-size:13px;color:var(--grey);line-height:1.6;padding-left:16px;}
+.lm-pct.p70{color:var(--navy);}
+.lm-pct.p20{color:var(--blue);}
+.lm-pct.p10{color:var(--gold);}
+
+/* Activity Box */
+.activity-box{background:var(--navy);color:#fff;border-radius:var(--radius);padding:20px 24px;margin-top:4px;}
+.activity-box .ab-title{font-size:13px;font-weight:800;color:var(--gold-lt);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;}
+.activity-tiers{display:flex;flex-direction:column;gap:8px;}
+.activity-tier{display:flex;gap:12px;align-items:flex-start;}
+.tier-badge{flex-shrink:0;background:var(--gold);color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:4px;margin-top:2px;}
+.tier-badge.t2{background:rgba(255,255,255,.2);}
+.tier-badge.t3{background:rgba(255,255,255,.3);}
+.tier-badge.t4{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);}
+.tier-desc{font-size:13px;color:rgba(255,255,255,.85);line-height:1.55;}
+.tier-desc strong{color:#fff;}
+
+/* Key Takeaways */
+.takeaway-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:4px;}
+.tk-cell{background:var(--lbg);border-radius:8px;padding:14px 16px;border-left:4px solid var(--gold);}
+.tk-cell .tk-num{font-size:11px;font-weight:800;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;}
+.tk-cell .tk-text{font-size:13.5px;color:var(--txt);line-height:1.6;font-weight:600;}
+
+/* Overview Cards */
+.overview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-bottom:32px;}
+.overview-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;cursor:pointer;transition:all .2s;border:2px solid transparent;}
+.overview-card:hover{border-color:var(--gold);transform:translateY(-2px);}
+.overview-card .oc-num{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+.overview-card .oc-title{font-size:15px;font-weight:800;color:var(--navy);margin-bottom:4px;line-height:1.3;}
+.overview-card .oc-sub{font-size:12px;color:var(--gold);font-weight:700;margin-bottom:6px;font-style:italic;}
+.overview-card .oc-tagline{font-size:12.5px;color:var(--grey);line-height:1.5;margin-bottom:12px;}
+.overview-card .oc-arrow{font-size:13px;color:var(--gold);font-weight:700;}
+
+/* Nav Buttons */
+.ch-nav{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;}
+
+/* Footer */
+footer{background:#0d2318;color:rgba(255,255,255,.65);margin-top:60px;padding:40px 20px 28px;}
+footer .wrap{max-width:980px;margin:0 auto;}
+footer .f-brand-block{text-align:center;margin-bottom:28px;}
+footer .fb-tagline{font-size:14px;font-weight:700;color:rgba(255,255,255,.85);letter-spacing:.5px;margin-bottom:4px;}
+footer .fb-name{font-size:11px;font-weight:800;color:rgba(255,255,255,.45);letter-spacing:3px;text-transform:uppercase;}
+footer .f-meta{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:28px;font-size:12px;color:rgba(255,255,255,.4);}
+footer .f-icon-btn{width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,.55);text-decoration:none;transition:all .2s;flex-shrink:0;}
+footer .f-icon-btn:hover{border-color:rgba(255,255,255,.7);color:#fff;}
+footer .f-icon-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+footer .f-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin-bottom:0;}
+footer .f-links a{font-size:12.5px;color:rgba(255,255,255,.5);text-decoration:none;padding:4px 10px;transition:color .15s;white-space:nowrap;}
+footer .f-links a::after{content:'·';margin-left:10px;color:rgba(255,255,255,.2);}
+footer .f-links a:last-child::after{display:none;}
+footer .f-links a:hover{color:rgba(255,255,255,.9);}
+footer .f-divider{border:none;border-top:1px solid rgba(255,255,255,.08);margin:22px 0 16px;}
+footer .f-bottom{font-size:11px;color:rgba(255,255,255,.25);text-align:center;}
+</style>
+</head>
+<body>
+
+<!-- ── TAGLINE STRIP ─────────────────────────────────────────── -->
+<div class="tagline-strip" aria-hidden="true">
+  <div class="ts-chevron ts-c1">SEE</div>
+  <div class="ts-chevron ts-c2">THINK</div>
+  <div class="ts-chevron ts-c3">EXPLORE</div>
+  <div class="ts-chevron ts-c4">MARVEL</div>
+</div>
+
+<!-- ── NAV ──────────────────────────────────────────────────── -->
+<nav class="sitenav" aria-label="Main navigation">
+  <div class="wrap">
+    <div class="brand" onclick="switchChapter('home')">UMPSA STEM Lab <span>Thinking Smart Workshop</span></div>
+    <button class="nl active" onclick="switchChapter('home')" id="nav-home">Overview</button>
+    <details class="navsel" id="chapters-dropdown">
+      <summary>Chapters</summary>
+      <div class="navmenu" role="menu">
+        <a href="#" onclick="switchChapter('1');return false;" data-nav="1"><b>Ch 1:</b> The Thinking Revolution</a>
+        <a href="#" onclick="switchChapter('2');return false;" data-nav="2"><b>Ch 2:</b> Defining the Problem</a>
+        <a href="#" onclick="switchChapter('3');return false;" data-nav="3"><b>Ch 3:</b> Root Cause Analysis</a>
+        <a href="#" onclick="switchChapter('4');return false;" data-nav="4"><b>Ch 4:</b> Creative Ideation</a>
+        <a href="#" onclick="switchChapter('5');return false;" data-nav="5"><b>Ch 5:</b> Evaluating Solutions</a>
+        <a href="#" onclick="switchChapter('6');return false;" data-nav="6"><b>Ch 6:</b> Communicating Solutions</a>
+        <a href="#" onclick="switchChapter('7');return false;" data-nav="7"><b>Ch 7:</b> Building a Thinking Smart Culture</a>
+      </div>
+    </details>
+    <div class="spacer"></div>
+  </div>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────────────── -->
+<header class="hero" id="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">UMPSA STEM Lab · Human Resource Unit · Executive Development Workshop</p>
+    <h1>Thinking Smart:<br><span>From Problems to Solutions</span></h1>
+    <p class="sub">Your chapter-by-chapter reference guide for the full-day workshop. Look up frameworks, case studies, worked examples, and activity guides for all 7 chapters.</p>
+    <div class="hero-cta">
+      <button class="cta primary" onclick="switchChapter('1')">▶ Start with Chapter 1</button>
+      <button class="cta alt" onclick="switchChapter('home')">📋 All Chapters</button>
+    </div>
+  </div>
+</header>
+
+<!-- ── CHAPTER PROGRESS BAR ─────────────────────────────────── -->
+<div class="ch-progress" id="ch-progress-bar">
+  <div class="cp-grid" id="cp-grid"></div>
+</div>
+
+<!-- ── MAIN ─────────────────────────────────────────────────── -->
+<main class="site-body">
+
+<!-- HOME ───────────────────────────────────────────────────── -->
+<div class="chapter active" id="ch-home">
+  <div class="card" style="margin-bottom:24px;">
+    <p style="font-size:15px;color:var(--txt);line-height:1.75;">Welcome to the Thinking Smart reference guide. This site covers all <strong>7 chapters</strong> of the full-day executive development workshop — frameworks, case studies, worked examples, and activity guides. Select a chapter below or use the <em>Chapters</em> menu above. Each chapter aligns with one interactive LMS activity.</p>
+  </div>
+  <div class="overview-grid" id="overview-grid"></div>
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">🔄</span> The Thinking Smart Problem-Solving Cycle</div>
+    <div class="ts-cycle">
+      <div class="ts-stage"><div class="st-num">01</div><div class="st-name">DEFINE</div><div class="st-ch">Chapter 2</div><div class="st-desc">Frame the right problem before proposing any solution.</div></div>
+      <div class="ts-stage"><div class="st-num">02</div><div class="st-name">ANALYSE</div><div class="st-ch">Chapter 3</div><div class="st-desc">Dig for root causes — not just visible symptoms.</div></div>
+      <div class="ts-stage"><div class="st-num">03</div><div class="st-name">IDEATE</div><div class="st-ch">Chapter 4</div><div class="st-desc">Generate a wide range of solutions before evaluating any.</div></div>
+      <div class="ts-stage"><div class="st-num">04</div><div class="st-name">EVALUATE</div><div class="st-ch">Chapter 5</div><div class="st-desc">Select the best option using structured criteria, not intuition.</div></div>
+      <div class="ts-stage"><div class="st-num">05</div><div class="st-name">COMMUNICATE</div><div class="st-ch">Chapter 6</div><div class="st-desc">Present your recommendation in decision-ready format.</div></div>
+    </div>
+    <div class="tip-box">The cycle is <strong>sequential for a reason</strong> — each stage produces the input the next requires. If you skip Step 1 and jump to Step 3 — which most people do — you are ideating solutions to the wrong problem.</div>
+  </div>
+</div>
+
+<!-- CHAPTER 1 ───────────────────────────────────────────────── -->
+<div class="chapter" id="ch-1">
+  <div class="ch-hero">
+    <div class="ch-num">Chapter 1 of 7 · Activity 1</div>
+    <h2>The Thinking Revolution</h2>
+    <div class="ch-sub">Why Smart Problem-Solving Matters</div>
+    <div class="ch-tagline">Smart problem-solving is a structured, learnable practice — not an innate talent reserved for certain people. The bottleneck in most organisations is not intelligence or resources. It is mindset.</div>
+    <div class="ch-lo"><strong>Learning Outcome:</strong> Understand why structured thinking outperforms intuition, recognise the six dimensions of Thinking Smart, and map today's workshop to the 5-stage problem-solving cycle.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">📊</span> Evidence: Why Structured Thinking Works</div>
+    <div class="case-study">
+      <div class="cs-header">Case Study — <span class="cs-org">McKinsey · OECD Problem-Solving Study (2023)</span></div>
+      <div class="cs-body">
+        Across 42 countries, organisations where leaders applied structured thinking frameworks resolved complex problems <strong>60% faster</strong> than peers relying on intuition alone. The pattern held in education, healthcare, and public administration.
+        <div class="cs-insight">Structured problem-solving is a learnable, teachable skill — not an innate talent.</div>
+        <div class="cs-discussion">Discussion: What "hard problems" in your division remain unsolved despite multiple attempts?</div>
+      </div>
+    </div>
+    <div class="case-study">
+      <div class="cs-header">Case Study — <span class="cs-org">IDEO · Design Thinking in Public Sector</span></div>
+      <div class="cs-body">
+        IDEO's application of Design Thinking to public sector challenges — education reform in Indonesia, healthcare in Zambia — showed that empathy-driven problem framing leads to sustainable solutions that top-down mandates cannot achieve. Teams that asked <strong>"Why?" before "How?"</strong> created solutions <strong>4× more likely to be adopted.</strong>
+        <div class="cs-insight">The bottleneck is mindset, not intelligence.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">🧠</span> What is "Thinking Smart"? — 6 Dimensions</div>
+    <div class="pillars-grid">
+      <div class="pillar-cell"><div class="pc-head">🎯 Problem-First Mindset</div><div class="pc-body">Invest time defining the right problem before rushing to solutions. How often is a solution decided before the problem is articulated?</div></div>
+      <div class="pillar-cell"><div class="pc-head">📊 Evidence-Based Thinking</div><div class="pc-body">Base decisions on data and structured analysis — not hierarchy or assumption. The loudest voice in the room is not always right.</div></div>
+      <div class="pillar-cell"><div class="pc-head">💡 Creative Divergence</div><div class="pc-body">Generate a wide range of ideas before narrowing. The first idea is rarely the best idea. Quantity before quality in ideation.</div></div>
+      <div class="pillar-cell"><div class="pc-head">⚖️ Systematic Evaluation</div><div class="pc-body">Compare options against clear criteria, not just gut feel. Making judgment explicit and shared builds team alignment.</div></div>
+      <div class="pillar-cell"><div class="pc-head">📣 Clear Communication</div><div class="pc-body">Structure solutions for executive decision-making. Even brilliant solutions get killed by poor communication. SCR is the tool for this.</div></div>
+      <div class="pillar-cell"><div class="pc-head">🌱 Cultural Embedding</div><div class="pc-body">Build thinking capabilities as a divisional practice, not just a personal habit. Individual skills alone do not transform organisations.</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">📋</span> Activity 1 — Mapping Your Problem Landscape</div>
+    <div class="activity-box">
+      <div class="ab-title">Open LMS → Activity 1</div>
+      <div class="activity-tiers">
+        <div class="activity-tier"><div class="tier-badge">T1</div><div class="tier-desc"><strong>Quiz:</strong> Identify characteristics of well-defined vs. poorly-defined problems (4 MCQ)</div></div>
+        <div class="activity-tier"><div class="tier-badge t2">T2</div><div class="tier-desc"><strong>Reflection:</strong> List 3 recurring problems in your department. Which have been "unsolved" for 2+ years?</div></div>
+        <div class="activity-tier"><div class="tier-badge t3">T3</div><div class="tier-desc"><strong>Application:</strong> Select one problem. Apply the 5W1H framework to frame it properly in writing. This output carries forward through the rest of today.</div></div>
+        <div class="activity-tier"><div class="tier-badge t4">T4</div><div class="tier-desc"><strong>Strategic:</strong> Design a "Problem Registry" for your division — how would you systematise problem identification?</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ch-nav">
+    <button class="cta alt" style="color:var(--navy);border-color:#dce4ee;" onclick="switchChapter('home')">← All Chapters</button>
+    <button class="cta primary" onclick="switchChapter('2')">Chapter 2: Defining the Problem →</button>
+  </div>
+</div>
+
+<!-- CHAPTER 2 ───────────────────────────────────────────────── -->
+<div class="chapter" id="ch-2">
+  <div class="ch-hero">
+    <div class="ch-num">Chapter 2 of 7 · Activity 2 · 9:30–10:30 AM</div>
+    <h2>Defining the Problem</h2>
+    <div class="ch-sub">The Art of Problem Framing</div>
+    <div class="ch-tagline">Most solutions that fail do so not because they were executed poorly — but because they were solving the wrong problem. Reframing is the highest-leverage skill in a leader's toolkit.</div>
+    <div class="ch-lo"><strong>Learning Outcome:</strong> Apply the 5W1H framework to construct a clear, evidence-based problem statement that separates symptoms from root issues and guides effective decision-making.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">📖</span> Case Studies — The Power of Reframing</div>
+    <div class="case-study">
+      <div class="cs-header">Case Study — <span class="cs-org">UTM · Reframing Student Dropout</span></div>
+      <div class="cs-body">
+        UTM's initial problem statement: <em>"Students are failing assessments."</em> After structured 5W1H framing, the team discovered the real issue: <em>"First-year engineering students lack contextual understanding of why foundational mathematics matters."</em> The reframe led to a problem-based learning pilot that improved pass rates by <strong>23%</strong>.
+        <div class="cs-insight">Solving the wrong problem efficiently is still failure.</div>
+        <div class="cs-discussion">Discussion: When did your team jump to solutions without fully defining the problem?</div>
+      </div>
+    </div>
+    <div class="case-study">
+      <div class="cs-header">Case Study — <span class="cs-org">Stanford d.school · The Wallet Project</span></div>
+      <div class="cs-body">
+        Stanford's design thinking exercise asks teams to redesign a partner's wallet. Teams that interviewed users before sketching created designs <strong>4× more likely to be adopted</strong> than those who went straight to sketching. The act of deep questioning changed <em>what problem they were actually solving</em>.
+        <div class="cs-insight">Asking better questions changes what problem you're actually solving.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">🔍</span> The 5W1H Problem Framing Tool</div>
+    <div class="fivew-grid">
+      <div class="fivew-row"><div class="fivew-key">WHO</div><div class="fivew-content"><div class="fc-q">Who is affected? Who causes it? Who cares most about resolution?</div><div class="fc-hint">These are often different people. Distinguish between the person experiencing the problem and the person whose behaviour creates it.</div></div></div>
+      <div class="fivew-row"><div class="fivew-key">WHAT</div><div class="fivew-content"><div class="fc-q">What exactly is happening? What observable evidence exists?</div><div class="fc-hint">What is the gap between the current state and the desired state? Express this in measurable terms — a number, percentage, or frequency.</div></div></div>
+      <div class="fivew-row"><div class="fivew-key">WHEN</div><div class="fivew-content"><div class="fc-q">When does it occur? Is it recurring, seasonal, or triggered by a specific event?</div><div class="fc-hint">Since when has it been a problem? Has it worsened over time? Timing often reveals root causes.</div></div></div>
+      <div class="fivew-row"><div class="fivew-key">WHERE</div><div class="fivew-content"><div class="fc-q">Where does it manifest? Which unit, process, system, or location?</div><div class="fc-hint">Is it organisation-wide or isolated to a specific context? A problem limited to one location is different from a systemic one.</div></div></div>
+      <div class="fivew-row"><div class="fivew-key">WHY</div><div class="fivew-content"><div class="fc-q">Why does it matter? What is the impact if unresolved?</div><div class="fc-hint">What are the consequences for stakeholders and the institution? This establishes urgency and justifies the investment of solving it.</div></div></div>
+      <div class="fivew-row"><div class="fivew-key">HOW</div><div class="fivew-content"><div class="fc-q">How is it currently managed? What approaches have been tried?</div><div class="fc-hint">How has the problem evolved or worsened despite prior attempts? Previous failures are important data for the current analysis.</div></div></div>
+    </div>
+    <div class="tip-box">Use all 6 dimensions before writing your final problem statement. Missing even one weakens your analysis and may lead to solving the wrong problem.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">⚠️</span> Common Mistakes in Problem Framing</div>
+    <ul class="check-list">
+      <li class="dont"><strong>Including a solution</strong> — "We need to buy new software to fix…" closes off alternatives before analysis begins.</li>
+      <li class="dont"><strong>Describing a symptom</strong> — "Staff are stressed" — dig one level deeper to what is causing the stress.</li>
+      <li class="dont"><strong>Being too broad</strong> — "Communication is poor" — narrow to a specific context, population, and timeframe.</li>
+      <li class="do"><strong>Write a problem statement</strong> that a stranger could understand without knowing your organisation's context.</li>
+      <li class="do"><strong>Include a measurable baseline</strong> — a number, percentage, or frequency that shows the size of the gap.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">📋</span> Activity 2 — Framing Your Problem Statement</div>
+    <div class="activity-box">
+      <div class="ab-title">Open LMS → Activity 2</div>
+      <div class="activity-tiers">
+        <div class="activity-tier"><div class="tier-badge">T1</div><div class="tier-desc"><strong>Quiz:</strong> Distinguish well-framed from poorly-framed problem statements (4 MCQ)</div></div>
+        <div class="activity-tier"><div class="tier-badge t2">T2</div><div class="tier-desc"><strong>Fix:</strong> Rewrite 3 weak problem statements using 5W1H principles</div></div>
+        <div class="activity-tier"><div class="tier-badge t3">T3</div><div class="tier-desc"><strong>Apply:</strong> Write a full 5W1H analysis for the problem you selected in Activity 1, then craft a final problem statement</div></div>
+        <div class="activity-tier"><div class="tier-badge t4">T4</div><div class="tier-desc"><strong>Strategic:</strong> Compare two versions of your problem statement. Which opens more solution pathways, and why?</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ch-nav">
+    <button class="cta alt" style="color:var(--navy);border-color:#dce4ee;" onclick="switchChapter('1')">← Ch 1: The Thinking Revolution</button>
+    <button class="cta primary" onclick="switchChapter('3')">Chapter 3: Root Cause Analysis →</button>
+  </div>
+</div>
+
+<!-- CHAPTER 3 ───────────────────────────────────────────────── -->
+<div class="chapter" id="ch-3">
+  <div class="ch-hero">
+    <div class="ch-num">Chapter 3 of 7 · Activity 3 · 10:45 AM–12:00 PM</div>
+    <h2>Root Cause Analysis</h2>
+    <div class="ch-sub">Dig Deeper — Find What Actually Went Wrong</div>
+    <div class="ch-tagline">Treating symptoms without addressing root causes is expensive and temporary. Root cause analysis ensures that solutions fix what actually went wrong — not just what was most visible.</div>
+    <div class="ch-lo"><strong>Learning Outcome:</strong> Conduct a structured root cause analysis using the 5 Whys and Fishbone techniques to distinguish between symptoms and systemic causes, and identify actionable solutions at the process level.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">❓</span> The 5 Whys Technique</div>
+    <p style="font-size:14px;line-height:1.7;margin-bottom:16px;">Developed by Taiichi Ohno at Toyota, the 5 Whys asks <strong>"Why?"</strong> at least five times until you reach a root cause at the <strong>process or system level</strong> — not a person. The goal is to find what you can actually <em>change as a manager</em>.</p>
+    <div class="example-box">
+      <div class="eb-label">Worked Example</div>
+      <p><strong>Problem:</strong> Students submit incomplete assignment reports</p>
+      <p><strong>Why 1:</strong> They don't understand the required format</p>
+      <p><strong>Why 2:</strong> No clear rubric or example output was provided</p>
+      <p><strong>Why 3:</strong> Lecturers assumed students already knew the format</p>
+      <p><strong>Why 4:</strong> No standardised brief-writing module exists in the programme</p>
+      <p><strong>Root Cause:</strong> No standardised academic writing curriculum embedded in the degree structure</p>
+      <p><strong>Actionable Fix:</strong> Develop and embed a brief-writing module — not just "send students the rubric"</p>
+    </div>
+    <div class="tip-box">Stop when you reach something <strong>actionable at the management or process level</strong>. If your answer is "because that's human nature" or "due to budget constraints beyond our control," back up one level.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">🐟</span> The Fishbone (Ishikawa) Diagram — 4 Categories</div>
+    <p style="font-size:14px;line-height:1.7;margin-bottom:14px;">A visual tool that maps causes into categories. The "fish head" is your problem statement from Chapter 2; the "bones" are categories of potential causes to explore systematically.</p>
+    <div class="grid-2">
+      <div class="grid-cell"><div class="gc-head">👥 People</div><div class="gc-body">Skills gaps, workload, turnover, attitude, training quality, role clarity, management behaviour</div></div>
+      <div class="grid-cell"><div class="gc-head">⚙️ Process</div><div class="gc-body">SOPs, workflows, approval steps, communication flow, handover quality, escalation paths</div></div>
+      <div class="grid-cell"><div class="gc-head">📋 Policy</div><div class="gc-body">Rules, regulations, guidelines, enforcement gaps, compliance requirements, alignment with KPIs</div></div>
+      <div class="grid-cell"><div class="gc-head">🌐 Environment</div><div class="gc-body">Systems, tools, physical space, organisational culture, structure, technology, information access</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">📏</span> Key Rules for Effective Root Cause Analysis</div>
+    <div class="fw-row"><div class="fw-key grn">1</div><div class="fw-val">Focus on <strong>processes and systems</strong>, never on blaming individuals — people work within systems that management creates.</div></div>
+    <div class="fw-row"><div class="fw-key grn">2</div><div class="fw-val">Involve <strong>multiple stakeholders</strong> — different roles see different causes. The person doing the work often knows root causes that management misses.</div></div>
+    <div class="fw-row"><div class="fw-key grn">3</div><div class="fw-val">Use <strong>data and evidence</strong> at each Why level — not assumptions or opinions. Ask "How do we know this?"</div></div>
+    <div class="fw-row"><div class="fw-key grn">4</div><div class="fw-val">The root cause should be something you can <strong>actually change</strong> as a manager. If you can't do anything about it, it's a constraint, not a root cause.</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">📋</span> Activity 3 — Root Cause Investigation</div>
+    <div class="activity-box">
+      <div class="ab-title">Open LMS → Activity 3</div>
+      <div class="activity-tiers">
+        <div class="activity-tier"><div class="tier-badge">T1</div><div class="tier-desc"><strong>Quiz:</strong> Distinguish root causes from symptoms in given scenarios (4 MCQ)</div></div>
+        <div class="activity-tier"><div class="tier-badge t2">T2</div><div class="tier-desc"><strong>Fix:</strong> Identify where a provided 5 Whys analysis stopped too early, and extend it to true root cause</div></div>
+        <div class="activity-tier"><div class="tier-badge t3">T3</div><div class="tier-desc"><strong>Apply:</strong> Run a 5 Whys analysis on your problem from Activity 2. Identify the root cause and state what can be changed</div></div>
+        <div class="activity-tier"><div class="tier-badge t4">T4</div><div class="tier-desc"><strong>Strategic:</strong> Build a Fishbone diagram across all 4 categories for your problem. Which category contains the most high-leverage causes?</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ch-nav">
+    <button class="cta alt" style="color:var(--navy);border-color:#dce4ee;" onclick="switchChapter('2')">← Ch 2: Defining the Problem</button>
+    <button class="cta primary" onclick="switchChapter('4')">Chapter 4: Creative Ideation →</button>
+  </div>
+</div>
+
+<!-- CHAPTER 4 ───────────────────────────────────────────────── -->
+<div class="chapter" id="ch-4">
+  <div class="ch-hero">
+    <div class="ch-num">Chapter 4 of 7 · Activity 4 · 1:00–2:00 PM</div>
+    <h2>Creative Ideation</h2>
+    <div class="ch-sub">Generate Breakthrough Solutions</div>
+    <div class="ch-tagline">Creativity is not a personality trait — it is a disciplined skill. Structured creativity tools help teams break habitual thinking and generate genuinely new possibilities within realistic constraints.</div>
+    <div class="ch-lo"><strong>Learning Outcome:</strong> Apply SCAMPER and reverse brainstorming techniques to generate a minimum of five novel solution options for a real workplace challenge, evaluated against feasibility criteria.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">🔧</span> SCAMPER — Seven Creative Lenses</div>
+    <p style="font-size:14px;line-height:1.7;margin-bottom:14px;">Apply each lens to your existing process, service, or practice to generate new ideas. In the first pass, <strong>quantity beats quality</strong> — generate without judging.</p>
+    <table class="scamper-table">
+      <thead><tr><th></th><th>Action</th><th>Ask yourself…</th></tr></thead>
+      <tbody>
+        <tr><td class="sc-letter">S</td><td><strong>Substitute</strong></td><td>What can be replaced? Material, person, process, technology, rule, location, format, time</td></tr>
+        <tr><td class="sc-letter">C</td><td><strong>Combine</strong></td><td>What can be merged? Services, teams, steps, resources, functions, goals, timeframes</td></tr>
+        <tr><td class="sc-letter">A</td><td><strong>Adapt</strong></td><td>What can be borrowed or adjusted from another context, industry, or domain?</td></tr>
+        <tr><td class="sc-letter">M</td><td><strong>Modify / Magnify / Minimise</strong></td><td>What can be changed in scale, form, sequence, frequency, or intensity?</td></tr>
+        <tr><td class="sc-letter">P</td><td><strong>Put to other use</strong></td><td>Can existing assets, spaces, skills, or data serve a different or entirely new purpose?</td></tr>
+        <tr><td class="sc-letter">E</td><td><strong>Eliminate</strong></td><td>What can be removed without losing core value? What is assumed but never questioned?</td></tr>
+        <tr><td class="sc-letter">R</td><td><strong>Reverse / Rearrange</strong></td><td>What if we reversed the order, role, perspective, process flow, or expected outcome?</td></tr>
+      </tbody>
+    </table>
+    <div class="tip-box">Not every SCAMPER lens will produce a useful idea for every problem — that is entirely normal. Even two or three strong ideas from seven lenses is a great outcome.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">🔄</span> Reverse Brainstorming</div>
+    <p style="font-size:14px;line-height:1.7;margin-bottom:12px;">Ask <em>"How could we make this problem <strong>WORSE</strong>?"</em> Then <strong>invert</strong> each answer into a potential solution direction. This technique bypasses mental blocks and surfaces hidden assumptions about what <em>good</em> looks like.</p>
+    <div class="example-box">
+      <div class="eb-label">Example</div>
+      <p><strong>Problem:</strong> Staff don't attend training sessions</p>
+      <p><strong>How to make it WORSE:</strong> "Schedule training at 7am Mondays with no notice, no relevance to their role, and no recognition for attending"</p>
+      <p><strong>Inverted idea:</strong> Schedule at convenient times with 2 weeks' notice, role-specific relevance, and a recognition mechanism for participation</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">📋</span> Activity 4 — Creative Ideation Sprint</div>
+    <div class="activity-box">
+      <div class="ab-title">Open LMS → Activity 4</div>
+      <div class="activity-tiers">
+        <div class="activity-tier"><div class="tier-badge">T1</div><div class="tier-desc"><strong>Quiz:</strong> Identify which SCAMPER lens applies to given innovation examples (4 MCQ)</div></div>
+        <div class="activity-tier"><div class="tier-badge t2">T2</div><div class="tier-desc"><strong>Fix:</strong> Identify which ideas in a provided brainstorm list are solutions vs. disguised problem restatements</div></div>
+        <div class="activity-tier"><div class="tier-badge t3">T3</div><div class="tier-desc"><strong>Apply:</strong> Use SCAMPER to generate at least 5 novel solutions to your problem. For each, state which lens you used</div></div>
+        <div class="activity-tier"><div class="tier-badge t4">T4</div><div class="tier-desc"><strong>Strategic:</strong> Apply reverse brainstorming to your problem. What does the "make it worse" exercise reveal about your current default assumptions?</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ch-nav">
+    <button class="cta alt" style="color:var(--navy);border-color:#dce4ee;" onclick="switchChapter('3')">← Ch 3: Root Cause Analysis</button>
+    <button class="cta primary" onclick="switchChapter('5')">Chapter 5: Evaluating Solutions →</button>
+  </div>
+</div>
+
+<!-- CHAPTER 5 ───────────────────────────────────────────────── -->
+<div class="chapter" id="ch-5">
+  <div class="ch-hero">
+    <div class="ch-num">Chapter 5 of 7 · Activity 5 · 2:00–3:00 PM</div>
+    <h2>Evaluating Solutions</h2>
+    <div class="ch-sub">Choose the Right Option with Evidence</div>
+    <div class="ch-tagline">Good decisions are not made by the most senior person in the room — they are made through a structured process that separates evidence from bias, and criteria from politics.</div>
+    <div class="ch-lo"><strong>Learning Outcome:</strong> Evaluate solution options using the Impact-Feasibility grid and a Weighted Decision Matrix, producing a data-supported recommendation you can defend to senior leadership.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">📖</span> Case Studies — Decisions with Evidence</div>
+    <div class="case-study">
+      <div class="cs-header">Case Study — <span class="cs-org">UM · Faculty Restructuring Decision</span></div>
+      <div class="cs-body">
+        When UM deliberated over merging two faculties, the committee used a Weighted Decision Matrix with five criteria: student impact (30%), cost savings (25%), academic synergy (20%), staff welfare (15%), and accreditation risk (10%). Three merger models were scored. The winning option scored 78/100 — far from obvious until quantified. Before the matrix, committee members were advocating strongly for different options based on personal priorities. After the matrix, there was broad acceptance of the result.
+        <div class="cs-insight">Numbers clarify what opinions obscure.</div>
+        <div class="cs-discussion">Discussion: How do you currently decide between competing priorities in your unit?</div>
+      </div>
+    </div>
+    <div class="case-study">
+      <div class="cs-header">Case Study — <span class="cs-org">BCG Matrix · Harvard Business School</span></div>
+      <div class="cs-body">
+        The BCG matrix revolutionised strategic decision-making by plotting options on two axes: impact and feasibility. This simple visual framework — now used by universities globally to prioritise research programmes — prevents both reckless bets on impractical ideas <em>and</em> analysis paralysis where nothing gets decided.
+        <div class="cs-insight">Feasibility means feasibility NOW — with current resources, capability, and political will.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">📊</span> The Impact-Feasibility Grid</div>
+    <p style="font-size:14px;line-height:1.65;margin-bottom:14px;">Plot your solutions on two axes: <strong>Impact</strong> (vertical) and <strong>Feasibility</strong> (horizontal). This creates four quadrants that immediately clarify your priorities.</p>
+    <div class="impact-matrix">
+      <div class="im-cell im-tl"><div class="imc-label">🎯 Strategic Priorities</div><span class="imc-emoji">⬆️ High Impact</span><div class="imc-desc">High impact + High feasibility — Focus your resources here. These are your must-do actions <strong>now</strong>.</div></div>
+      <div class="im-cell im-tr"><div class="imc-label">🚀 Big Bets</div><span class="imc-emoji">💪 High Impact</span><div class="imc-desc">High impact + Low feasibility — Plan carefully, build capacity. These are your medium-term investments.</div></div>
+      <div class="im-cell im-bl"><div class="imc-label">⚡ Quick Wins</div><span class="imc-emoji">📉 Low Impact</span><div class="imc-desc">High feasibility + Low impact — Easy but limited return. Do last or delegate.</div></div>
+      <div class="im-cell im-br"><div class="imc-label">🗑️ Thankless Tasks</div><span class="imc-emoji">📉 Low Impact</span><div class="imc-desc">Low impact + Low feasibility — Drain resources, return very little. Deprioritise or eliminate.</div></div>
+    </div>
+    <div class="tip-box">Feasibility means feasibility <strong>now</strong> — with current resources, capability, and political will. Not "theoretically possible in ideal conditions."</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">⚖️</span> The Weighted Decision Matrix — 5 Steps</div>
+    <div class="fw-row"><div class="fw-key">1</div><div class="fw-val"><strong>List your options</strong> (the rows) — keep it to 2–4 for manageability.</div></div>
+    <div class="fw-row"><div class="fw-key">2</div><div class="fw-val"><strong>Define your criteria</strong> (the columns) — 4–6 factors that matter. Assign each a <strong>weight (% importance)</strong> that totals 100.</div></div>
+    <div class="fw-row"><div class="fw-key">3</div><div class="fw-val"><strong>Score each option</strong> per criterion (1–10). Do this independently before comparing with colleagues.</div></div>
+    <div class="fw-row"><div class="fw-key">4</div><div class="fw-val"><strong>Multiply</strong> each score by its criterion weight, then sum the results for a total score per option.</div></div>
+    <div class="fw-row"><div class="fw-key">5</div><div class="fw-val"><strong>Reflect:</strong> Does the result feel right? If not, challenge whether your weights reflect your true priorities — not whether the maths is wrong.</div></div>
+    <div class="example-box">
+      <div class="eb-label">Example — Training Vendor Selection</div>
+      <p><strong>Criteria:</strong> Quality (30%) | Cost (25%) | Reputation (25%) | Timeline (20%)</p>
+      <p><strong>Vendor A:</strong> 5×0.30 + 3×0.25 + 4×0.25 + 4×0.20 = 1.50 + 0.75 + 1.00 + 0.80 = <strong>4.05</strong></p>
+      <p><strong>Vendor B:</strong> 3×0.30 + 5×0.25 + 3×0.25 + 5×0.20 = 0.90 + 1.25 + 0.75 + 1.00 = <strong>3.90</strong></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">📋</span> Activity 5 — Choosing the Right Solution</div>
+    <div class="activity-box">
+      <div class="ab-title">Open LMS → Activity 5</div>
+      <div class="activity-tiers">
+        <div class="activity-tier"><div class="tier-badge">T1</div><div class="tier-desc"><strong>Quiz:</strong> Identify which solution selection criteria best fit different problem types (4 MCQ)</div></div>
+        <div class="activity-tier"><div class="tier-badge t2">T2</div><div class="tier-desc"><strong>Fix:</strong> Correct a flawed Impact-Feasibility matrix assessment from a provided case study — identify the error in the analysis</div></div>
+        <div class="activity-tier"><div class="tier-badge t3">T3</div><div class="tier-desc"><strong>Apply:</strong> Plot your 3 potential solutions from Activity 4 on the Impact-Feasibility Grid. Write a one-line rationale for each placement</div></div>
+        <div class="activity-tier"><div class="tier-badge t4">T4</div><div class="tier-desc"><strong>Create:</strong> Build a full Weighted Decision Matrix for your top 3 solutions with 5 criteria and percentage weightings. What does the result reveal?</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ch-nav">
+    <button class="cta alt" style="color:var(--navy);border-color:#dce4ee;" onclick="switchChapter('4')">← Ch 4: Creative Ideation</button>
+    <button class="cta primary" onclick="switchChapter('6')">Chapter 6: Communicating Solutions →</button>
+  </div>
+</div>
+
+<!-- CHAPTER 6 ───────────────────────────────────────────────── -->
+<div class="chapter" id="ch-6">
+  <div class="ch-hero">
+    <div class="ch-num">Chapter 6 of 7 · Activity 6 · 3:15–4:00 PM</div>
+    <h2>Communicating Solutions</h2>
+    <div class="ch-sub">The SCR Framework for Executive Audiences</div>
+    <div class="ch-tagline">The most rigorous analysis in the world has zero impact if it cannot be communicated clearly. Executives need decisions, not presentations — lead with the bottom line, every time.</div>
+    <div class="ch-lo"><strong>Learning Outcome:</strong> Construct and deliver a structured executive briefing using the SCR framework, with a clear recommendation, supporting evidence, and a specific call to action — in 3 minutes or less.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">📖</span> Case Studies — The Power of Structure</div>
+    <div class="case-study">
+      <div class="cs-header">Case Study — <span class="cs-org">McKinsey · Minto's Pyramid Principle</span></div>
+      <div class="cs-body">
+        Barbara Minto's Pyramid Principle states: <strong>answer first, then justify.</strong> The SCR narrative variant has become the global standard for executive briefings. SCR-structured proposals are <strong>3× more likely to receive immediate approval</strong> than narrative-first formats that build context before reaching a recommendation.
+        <div class="cs-insight">"Executives don't want stories — they want decisions."</div>
+        <div class="cs-discussion">Discussion: How do you currently present proposals? What response do you get?</div>
+      </div>
+    </div>
+    <div class="case-study">
+      <div class="cs-header">Case Study — <span class="cs-org">UKM · Strategic Plan Communication (2024)</span></div>
+      <div class="cs-body">
+        UKM trained all HoDs in SCR briefing for their 2024–2028 strategic planning cycle. When presenting new research centre proposals, teams using SCR reduced briefing time from <strong>45 minutes to 12 minutes</strong>, while approval rates for new initiatives increased from <strong>34% to 71%</strong>.
+        <div class="cs-insight">Lead with resolution. Build trust through clarity.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">📣</span> The SCR Framework</div>
+    <div class="scr-block">
+      <div class="scr-part s">
+        <div class="sp-label">S — Situation</div>
+        <p>The current, objective state of affairs. No controversy — just grounded fact that orients the reader in 1–2 sentences. This is what everyone agrees is true right now.</p>
+      </div>
+      <div class="scr-part c">
+        <div class="sp-label">C — Complication</div>
+        <p>What has changed, or what tension exists, that makes the current situation no longer adequate? This is the "however…" pivot. State it calmly and factually — not as a complaint.</p>
+      </div>
+      <div class="scr-part r">
+        <div class="sp-label">R — Resolution</div>
+        <p>Your clear recommendation — specific, actionable, with a timeline and cost estimate where possible. This is the "bottom line up front." It should stand alone without further explanation.</p>
+      </div>
+    </div>
+    <div class="tip-box">The <strong>Resolution</strong> should stand alone — if the decision-maker stops you after the R, they have everything needed to decide. Supporting analysis comes <em>after</em>, not before.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">📋</span> Full SCR Worked Example</div>
+    <div class="scr-block">
+      <div class="scr-part s"><div class="sp-label">S — Situation</div><p>"Our department currently serves 1,200 students annually with a staff-to-student ratio of 1:28, and we have operated under the same resource allocation model since 2019."</p></div>
+      <div class="scr-part c"><div class="sp-label">C — Complication</div><p>"However, since the new accreditation framework was introduced last year, our compliance rate has fallen to 67%, placing our programme at risk of downgrade in the next audit cycle."</p></div>
+      <div class="scr-part r"><div class="sp-label">R — Resolution</div><p>"We recommend establishing a Compliance Coordination Unit by Q2 2026, projected to restore our compliance rate to 95% within 18 months at an estimated cost of RM 85,000 per annum."</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">📋</span> Activity 6 — Your SCR Pitch</div>
+    <div class="activity-box">
+      <div class="ab-title">Open LMS → Activity 6</div>
+      <div class="activity-tiers">
+        <div class="activity-tier"><div class="tier-badge">T1</div><div class="tier-desc"><strong>Quiz:</strong> Identify correctly-structured SCR examples from a set of executive briefs (4 MCQ)</div></div>
+        <div class="activity-tier"><div class="tier-badge t2">T2</div><div class="tier-desc"><strong>Reorder:</strong> Reconstruct a scrambled SCR narrative into the correct S→C→R sequence</div></div>
+        <div class="activity-tier"><div class="tier-badge t3">T3</div><div class="tier-desc"><strong>Write:</strong> Compose a full SCR briefing (150–200 words) for the solution you selected in Activity 5. Use the template on this slide.</div></div>
+        <div class="activity-tier"><div class="tier-badge t4">T4</div><div class="tier-desc"><strong>Present:</strong> Develop a 3-slide executive deck using SCR to present your solution to leadership. What goes on each slide?</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ch-nav">
+    <button class="cta alt" style="color:var(--navy);border-color:#dce4ee;" onclick="switchChapter('5')">← Ch 5: Evaluating Solutions</button>
+    <button class="cta primary" onclick="switchChapter('7')">Chapter 7: Building Culture →</button>
+  </div>
+</div>
+
+<!-- CHAPTER 7 ───────────────────────────────────────────────── -->
+<div class="chapter" id="ch-7">
+  <div class="ch-hero">
+    <div class="ch-num">Chapter 7 of 7 · Activity 7 · 4:00–5:00 PM</div>
+    <h2>Building a Thinking Smart Culture</h2>
+    <div class="ch-sub">From Individual Excellence to Institutional Capability</div>
+    <div class="ch-tagline">Individual skills are not enough. Culture change requires structures, coaching, and consistent leadership behaviour — not slogans. The workshop is the 10%; the other 90% happens in your division.</div>
+    <div class="ch-lo"><strong>Learning Outcome:</strong> Design a 30-day Thinking Smart action plan using the 70-20-10 learning model, with measurable milestones and a review mechanism that embeds continuous improvement in your team.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">📖</span> Case Studies — Embedding Thinking Smart</div>
+    <div class="case-study">
+      <div class="cs-header">Case Study — <span class="cs-org">NTU Singapore · Building a Problem-Solving University</span></div>
+      <div class="cs-body">
+        NTU's 'NTU2025' strategy embedded design thinking across all 33,000 students and 400+ administrative staff using the 70-20-10 model: 70% learning through real campus challenges, 20% through mentored peer problem-solving circles, 10% through formal workshops. By Year 3, <strong>staff-initiated innovations tripled</strong>. Not because NTU ran more workshops — because the workshops triggered structures that embedded learning into daily work.
+        <div class="cs-insight">A workshop creates awareness. Structures create culture.</div>
+        <div class="cs-discussion">Discussion: What ONE structural change would most embed Thinking Smart in your division?</div>
+      </div>
+    </div>
+    <div class="case-study">
+      <div class="cs-header">Case Study — <span class="cs-org">UMPSA · Thinking Smart Initiative</span></div>
+      <div class="cs-body">
+        Today's workshop is UMPSA's first step toward institutionalising structured problem-solving. The <strong>Thinking Smart programme aims to certify 500 staff</strong> in evidence-based decision-making by 2027, creating a critical mass of change agents who embed analytical thinking into everyday operations across all divisions.
+        <div class="cs-insight">You are not just participants — you are UMPSA's first cohort of Thinking Smart practitioners.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">📈</span> The 70-20-10 Learning Model</div>
+    <div class="learning-model">
+      <div class="lm-bar"><div class="lm-pct p70">70%</div><div class="lm-content"><div class="lm-title">Learning by Doing</div><ul><li>Solving real organisational problems with today's frameworks</li><li>Leading project teams using 5W1H, Fishbone, Decision Matrix</li><li>Making evidence-based decisions daily in your division</li><li>Facilitating team problem-solving sessions</li></ul></div></div>
+      <div class="lm-bar"><div class="lm-pct p20">20%</div><div class="lm-content"><div class="lm-title">Learning from Others</div><ul><li>Peer coaching and mentoring relationships</li><li>Cross-functional problem-solving circles</li><li>Observing expert practitioners in action</li><li>Sharing structured case studies in team briefings</li></ul></div></div>
+      <div class="lm-bar"><div class="lm-pct p10">10%</div><div class="lm-content"><div class="lm-title">Formal Training</div><ul><li>Workshops like today's programme</li><li>Online courses and professional certifications</li><li>Reading frameworks, case studies, and models</li><li>Structured knowledge development programmes</li></ul></div></div>
+    </div>
+    <div class="tip-box">Research confirms: without application within <strong>48 hours</strong>, 80% of workshop learning fades within a month. Your 30-day action plan from Activity 7 is the most important output you will take from today.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">🗝️</span> Workshop Key Takeaways</div>
+    <div class="takeaway-grid">
+      <div class="tk-cell"><div class="tk-num">01</div><div class="tk-text">Smart problem-solving is a structured, learnable practice — not an innate talent.</div></div>
+      <div class="tk-cell"><div class="tk-num">02</div><div class="tk-text">Always define the right problem before generating or evaluating solutions. (5W1H)</div></div>
+      <div class="tk-cell"><div class="tk-num">03</div><div class="tk-text">Root causes are rarely where symptoms appear — dig at least 5 levels deep. (5 Whys)</div></div>
+      <div class="tk-cell"><div class="tk-num">04</div><div class="tk-text">Creativity is systematic — use SCAMPER and reverse brainstorming to unlock it.</div></div>
+      <div class="tk-cell"><div class="tk-num">05</div><div class="tk-text">Make decisions with evidence — Impact-Feasibility Grid and Decision Matrix.</div></div>
+      <div class="tk-cell"><div class="tk-num">06</div><div class="tk-text">Lead with resolution in every executive communication — the SCR framework.</div></div>
+      <div class="tk-cell"><div class="tk-num">07</div><div class="tk-text">Culture change requires structures, coaching, and consistent leadership — not slogans.</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">📋</span> Activity 7 — Your Thinking Smart Action Plan</div>
+    <div class="activity-box">
+      <div class="ab-title">Open LMS → Activity 7 · LMS open for 7 days after the workshop</div>
+      <div class="activity-tiers">
+        <div class="activity-tier"><div class="tier-badge">T1</div><div class="tier-desc"><strong>Quiz:</strong> Identify enablers and barriers to building problem-solving culture (4 MCQ)</div></div>
+        <div class="activity-tier"><div class="tier-badge t2">T2</div><div class="tier-desc"><strong>Audit:</strong> Identify 3 current practices in your division that actively hinder structured thinking</div></div>
+        <div class="activity-tier"><div class="tier-badge t3">T3</div><div class="tier-desc"><strong>Plan:</strong> Design a 30-day Thinking Smart action plan for your team using the 70-20-10 model. Be specific — name dates, people, and tools.</div></div>
+        <div class="activity-tier"><div class="tier-badge t4">T4</div><div class="tier-desc"><strong>Strategise:</strong> Draft a 1-year Thinking Smart roadmap for your division with milestones and KPIs. What does success look like after 12 months?</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ch-nav">
+    <button class="cta alt" style="color:var(--navy);border-color:#dce4ee;" onclick="switchChapter('6')">← Ch 6: Communicating Solutions</button>
+    <button class="cta primary" onclick="switchChapter('home')">📋 Back to All Chapters</button>
+  </div>
+</div>
+
+</main>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────── -->
+<footer>
+  <div class="wrap">
+    <div class="f-brand-block">
+      <div class="fb-tagline">See · Think · Explore · Marvel</div>
+      <div class="fb-name">UMPSA STEM Lab</div>
+    </div>
+    <div class="f-meta">
+      <span>© 2026 UMPSA STEM Lab · Engineering Education Research</span>
+      <a href="https://stemlab.umpsa.edu.my" target="_blank" rel="noopener" class="f-icon-btn" title="Website">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </a>
+      <a href="mailto:stemlab@umpsa.edu.my" class="f-icon-btn" title="Email">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 4 10 9 10-9"/></svg>
+      </a>
+    </div>
+    <nav class="f-links" aria-label="Footer navigation">
+      <a href="#" onclick="switchChapter('home');return false;">Home</a>
+      <a href="#" onclick="switchChapter('1');return false;">Chapter 1</a>
+      <a href="#" onclick="switchChapter('2');return false;">Chapter 2</a>
+      <a href="#" onclick="switchChapter('3');return false;">Chapter 3</a>
+      <a href="#" onclick="switchChapter('4');return false;">Chapter 4</a>
+      <a href="#" onclick="switchChapter('5');return false;">Chapter 5</a>
+      <a href="#" onclick="switchChapter('6');return false;">Chapter 6</a>
+      <a href="#" onclick="switchChapter('7');return false;">Chapter 7</a>
+    </nav>
+    <hr class="f-divider">
+    <div class="f-bottom">Thinking Smart: From Problems to Solutions · Workshop Reference Guide · LMS open for 7 days after the workshop</div>
+  </div>
+</footer>
+
+<script>
+const CHAPTERS = [
+  { ch:"1", title:"The Thinking Revolution",    sub:"Why Smart Problem-Solving Matters",           tool:"6 Pillars · PS Cycle",     time:"8:30 AM" },
+  { ch:"2", title:"Defining the Problem",        sub:"The Art of Problem Framing",                  tool:"5W1H Framework",           time:"9:30 AM" },
+  { ch:"3", title:"Root Cause Analysis",         sub:"Dig Deeper — Find What Actually Went Wrong",  tool:"5 Whys · Fishbone",        time:"10:45 AM" },
+  { ch:"4", title:"Creative Ideation",           sub:"Generate Breakthrough Solutions",             tool:"SCAMPER · Reverse Brain",  time:"1:00 PM" },
+  { ch:"5", title:"Evaluating Solutions",        sub:"Choose the Right Option with Evidence",       tool:"Impact Grid · W. Matrix",  time:"2:00 PM" },
+  { ch:"6", title:"Communicating Solutions",     sub:"SCR Framework for Executive Audiences",       tool:"SCR Framework",            time:"3:15 PM" },
+  { ch:"7", title:"Building a Thinking Smart Culture", sub:"From Individual to Institutional",    tool:"70-20-10 Model",            time:"4:00 PM" }
+];
+
+// Build overview grid
+const grid = document.getElementById('overview-grid');
+CHAPTERS.forEach(c => {
+  const card = document.createElement('div');
+  card.className = 'overview-card';
+  card.innerHTML = `<div class="oc-num">Chapter ${c.ch} · ${c.time}</div><div class="oc-title">${c.title}</div><div class="oc-sub">${c.sub}</div><div class="oc-tagline">${c.tool}</div><div class="oc-arrow">→ View chapter</div>`;
+  card.addEventListener('click', () => switchChapter(c.ch));
+  grid.appendChild(card);
+});
+
+// Build progress bar
+const cpGrid = document.getElementById('cp-grid');
+CHAPTERS.forEach(c => {
+  const cell = document.createElement('div');
+  cell.className = 'cp-cell';
+  cell.id = 'cp-' + c.ch;
+  cell.innerHTML = `<div class="cpn">Ch ${c.ch}</div><div class="cpt">${c.title.split(' ').slice(0,3).join(' ')}</div>`;
+  cell.addEventListener('click', () => switchChapter(c.ch));
+  cpGrid.appendChild(cell);
+});
+
+function switchChapter(ch) {
+  document.querySelectorAll('.chapter').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.cp-cell').forEach(el => el.classList.remove('active-ch'));
+  document.querySelectorAll('[data-nav]').forEach(el => el.classList.remove('active'));
+  document.getElementById('nav-home').classList.remove('active');
+
+  document.getElementById('ch-' + ch).classList.add('active');
+
+  if (ch === 'home') {
+    document.getElementById('nav-home').classList.add('active');
+    document.getElementById('page-hero').style.display = '';
+    document.getElementById('ch-progress-bar').style.display = '';
+  } else {
+    document.getElementById('page-hero').style.display = 'none';
+    document.getElementById('ch-progress-bar').style.display = '';
+    const cpCell = document.getElementById('cp-' + ch);
+    if (cpCell) cpCell.classList.add('active-ch');
+    const navLink = document.querySelector(`[data-nav="${ch}"]`);
+    if (navLink) navLink.classList.add('active');
+  }
+
+  document.getElementById('chapters-dropdown').removeAttribute('open');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>

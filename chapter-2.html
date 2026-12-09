@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 2: Defining the Problem | Thinking Smart Workshop</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23D4870A'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='14' font-weight='900' fill='%23fff' font-family='Arial'%3ETS%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#1E3A5F;--gold:#D4870A;--gold-lt:#F5A623;--white:#FFFFFF;
+  --lbg:#F4F7FB;--blue:#2563AB;--txt:#1A2340;--grey:#5A6472;
+  --grn:#1B7A3B;--red:#C0392B;--pur:#6B3FA0;
+  --radius:10px;--shadow:0 2px 16px rgba(30,58,95,.10);
+  --nav-h:52px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--lbg);color:var(--txt);}
+.tagline-strip{display:flex;height:40px;overflow:hidden;}
+.ts-chevron{flex:1;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#fff;position:relative;}
+.ts-chevron:not(:last-child)::after{content:'';position:absolute;right:-18px;top:0;width:0;height:0;border-top:20px solid transparent;border-bottom:20px solid transparent;z-index:5;}
+.ts-c1{background:#2563AB;z-index:4;}.ts-c1::after{border-left:18px solid #2563AB;}
+.ts-c2{background:#C0392B;z-index:3;}.ts-c2::after{border-left:18px solid #C0392B;}
+.ts-c3{background:#D4870A;z-index:2;}.ts-c3::after{border-left:18px solid #D4870A;}
+.ts-c4{background:#0D9488;z-index:1;}
+.sitenav{background:var(--navy);position:sticky;top:0;z-index:200;box-shadow:0 2px 16px rgba(0,0,0,.22);}
+.sitenav .wrap{max-width:980px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:4px;height:var(--nav-h);}
+.brand{font-size:16px;font-weight:900;color:#fff;text-decoration:none;letter-spacing:-.3px;margin-right:8px;white-space:nowrap;cursor:pointer;}
+.brand span{font-size:11px;font-weight:500;color:rgba(255,255,255,.55);display:block;letter-spacing:.2px;margin-top:-2px;}
+.nl{font-size:13px;font-weight:600;color:rgba(255,255,255,.75);text-decoration:none;padding:6px 12px;border-radius:6px;white-space:nowrap;transition:all .15s;cursor:pointer;background:none;border:none;}
+.nl:hover,.nl.active{background:rgba(255,255,255,.12);color:#fff;}
+.spacer{flex:1;}
+.navsel{position:relative;}
+.navsel summary{font-size:13px;font-weight:600;color:rgba(255,255,255,.75);padding:6px 14px 6px 12px;border-radius:6px;cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;transition:all .15s;white-space:nowrap;}
+.navsel summary::-webkit-details-marker{display:none;}
+.navsel summary::after{content:'▾';font-size:10px;color:rgba(255,255,255,.5);}
+.navsel summary:hover,.navsel[open] summary{background:rgba(255,255,255,.12);color:#fff;}
+.navmenu{position:absolute;top:calc(100% + 6px);left:0;background:#fff;border-radius:var(--radius);box-shadow:0 8px 32px rgba(0,0,0,.18);min-width:280px;padding:8px 0;z-index:300;}
+.navmenu a{display:block;padding:9px 18px;font-size:13px;color:var(--txt);text-decoration:none;transition:background .12s;}
+.navmenu a:hover{background:var(--lbg);}
+.navmenu a b{color:var(--navy);margin-right:4px;}
+.navmenu a.active{background:#fff8ed;color:var(--gold);}
+.cta{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;padding:11px 22px;border-radius:8px;text-decoration:none;transition:all .2s;cursor:pointer;border:none;}
+.cta.primary{background:var(--gold);color:#fff;}
+.cta.primary:hover{background:var(--gold-lt);}
+.cta.alt{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.25);}
+.cta.alt:hover{background:rgba(255,255,255,.2);}
+.ch-progress{max-width:980px;margin:0 auto;padding:24px 20px 0;}
+.cp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;}
+.cp-cell{background:#fff;border-radius:8px;box-shadow:var(--shadow);padding:12px 8px;text-align:center;cursor:pointer;transition:all .2s;border:2px solid transparent;}
+.cp-cell:hover{border-color:var(--gold);transform:translateY(-2px);}
+.cp-cell.active-ch{border-color:var(--gold);background:#fff8ed;}
+.cp-cell .cpn{font-size:11px;font-weight:800;color:var(--grey);text-transform:uppercase;letter-spacing:1px;}
+.cp-cell .cpt{font-size:11px;font-weight:700;color:var(--navy);margin-top:3px;line-height:1.3;}
+@media(max-width:620px){.cp-grid{grid-template-columns:repeat(4,1fr);}}
+.site-body{max-width:980px;margin:0 auto;padding:32px 20px 60px;}
+.chapter{display:block;animation:fadein .3s;}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ch-hero{background:var(--navy);color:#fff;border-radius:var(--radius);padding:28px 30px;margin-bottom:28px;position:relative;overflow:hidden;}
+.ch-hero::after{content:'';position:absolute;right:-30px;top:-30px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.04);}
+.ch-hero .ch-num{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gold-lt);margin-bottom:8px;}
+.ch-hero h2{font-size:24px;font-weight:800;line-height:1.2;margin-bottom:8px;}
+.ch-hero .ch-sub{font-size:13px;font-weight:700;color:var(--gold-lt);margin-bottom:10px;font-style:italic;}
+.ch-hero .ch-tagline{font-size:14px;color:rgba(255,255,255,.75);line-height:1.6;max-width:600px;}
+.ch-hero .ch-lo{margin-top:16px;background:rgba(255,255,255,.08);border-radius:8px;padding:14px 16px;font-size:13px;color:rgba(255,255,255,.85);line-height:1.6;}
+.ch-hero .ch-lo strong{color:var(--gold-lt);}
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin-bottom:20px;}
+.card-title{font-size:13px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid #f0e8d8;display:flex;align-items:center;gap:8px;}
+.card-title .ct-icon{font-size:17px;}
+.fw-row{display:flex;gap:12px;margin-bottom:12px;align-items:flex-start;}
+.fw-row:last-child{margin-bottom:0;}
+.fw-key{flex-shrink:0;background:var(--navy);color:#fff;font-size:12px;font-weight:800;border-radius:6px;padding:4px 11px;min-width:36px;text-align:center;margin-top:2px;letter-spacing:.5px;}
+.fw-key.grn{background:var(--grn);}
+.fw-val{font-size:14px;color:var(--txt);line-height:1.6;}
+.fw-val strong{color:var(--navy);}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px;}
+@media(max-width:540px){.grid-2{grid-template-columns:1fr;}}
+.grid-cell{background:var(--lbg);border-radius:8px;padding:14px 16px;}
+.grid-cell .gc-head{font-size:12px;font-weight:800;color:var(--navy);margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.grid-cell .gc-body{font-size:13px;color:var(--grey);line-height:1.55;}
+.example-box{background:var(--lbg);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:14px 18px;margin-top:14px;}
+.example-box .eb-label{font-size:11px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+.example-box p{font-size:13.5px;color:var(--txt);line-height:1.65;margin-bottom:6px;}
+.example-box p:last-child{margin-bottom:0;}
+.tip-box{background:#f0f7ff;border:1.5px solid #c8d8f0;border-radius:8px;padding:12px 16px;margin-top:14px;font-size:13.5px;color:var(--blue);line-height:1.6;}
+.tip-box::before{content:"💡 ";}
+.case-study{background:#fff;border:1.5px solid #e0e8f4;border-radius:var(--radius);overflow:hidden;margin-bottom:16px;}
+.cs-header{background:var(--navy);color:#fff;padding:10px 16px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;}
+.cs-header .cs-org{color:var(--gold-lt);}
+.cs-body{padding:14px 16px;font-size:13.5px;color:var(--txt);line-height:1.65;}
+.cs-body .cs-insight{font-size:13px;font-weight:800;color:var(--blue);margin-top:10px;padding:8px 12px;background:var(--lbg);border-radius:6px;}
+.cs-body .cs-discussion{font-size:13px;color:var(--grey);margin-top:10px;font-style:italic;}
+.check-list{list-style:none;margin-top:4px;}
+.check-list li{font-size:14px;color:var(--txt);line-height:1.6;margin-bottom:8px;padding-left:26px;position:relative;}
+.check-list li::before{position:absolute;left:0;top:1px;font-size:15px;}
+.check-list li.do::before{content:"✅";}
+.check-list li.dont::before{content:"❌";}
+.pillars-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px;}
+@media(max-width:540px){.pillars-grid{grid-template-columns:1fr;}}
+.pillar-cell{background:var(--lbg);border-radius:8px;padding:14px 16px;border-left:4px solid var(--gold);}
+.pillar-cell .pc-head{font-size:13px;font-weight:800;color:var(--navy);margin-bottom:5px;}
+.pillar-cell .pc-body{font-size:13px;color:var(--grey);line-height:1.5;}
+.fivew-grid{display:flex;flex-direction:column;gap:0;border-radius:var(--radius);overflow:hidden;margin-top:4px;}
+.fivew-row{display:flex;align-items:stretch;}
+.fivew-key{background:var(--navy);color:#fff;font-size:14px;font-weight:900;min-width:70px;display:flex;align-items:center;justify-content:center;padding:14px 10px;}
+.fivew-row:nth-child(even) .fivew-key{background:#2a4e78;}
+.fivew-content{flex:1;padding:14px 16px;background:#fff;border-bottom:1px solid #edf1f7;}
+.fivew-row:last-child .fivew-content{border-bottom:none;}
+.fivew-content .fc-q{font-size:13px;font-weight:800;color:var(--navy);margin-bottom:4px;}
+.fivew-content .fc-hint{font-size:13px;color:var(--grey);line-height:1.5;}
+.scamper-table{width:100%;border-collapse:collapse;margin-top:4px;}
+.scamper-table th{background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:9px 12px;text-align:left;}
+.scamper-table td{font-size:13.5px;padding:10px 12px;border-bottom:1px solid #e8edf4;vertical-align:top;}
+.scamper-table tr:last-child td{border-bottom:none;}
+.scamper-table tr:nth-child(even) td{background:#f8fafd;}
+.sc-letter{font-size:18px;font-weight:900;color:var(--navy);width:28px;}
+.impact-matrix{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:14px;border-radius:var(--radius);overflow:hidden;}
+.im-cell{padding:16px;text-align:center;}
+.im-cell .imc-label{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.im-cell .imc-emoji{font-size:22px;margin-bottom:6px;display:block;}
+.im-cell .imc-desc{font-size:12.5px;line-height:1.5;}
+.im-tl{background:#e8f5e9;}.im-tl .imc-label{color:#1B7A3B;}
+.im-tr{background:#fff3e0;}.im-tr .imc-label{color:#D4870A;}
+.im-bl{background:#fce4ec;}.im-bl .imc-label{color:#C0392B;}
+.im-br{background:#f3e5f5;}.im-br .imc-label{color:#6B3FA0;}
+.scr-block{display:flex;flex-direction:column;gap:12px;margin-top:4px;}
+.scr-part{border-radius:8px;padding:16px 18px;}
+.scr-part.s{background:#e8f0fb;border-left:4px solid var(--blue);}
+.scr-part.c{background:#fff3e0;border-left:4px solid var(--gold);}
+.scr-part.r{background:#e8f5e9;border-left:4px solid var(--grn);}
+.scr-part .sp-label{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.scr-part.s .sp-label{color:var(--blue);}
+.scr-part.c .sp-label{color:var(--gold);}
+.scr-part.r .sp-label{color:var(--grn);}
+.scr-part p{font-size:13.5px;color:var(--txt);line-height:1.6;}
+.learning-model{display:flex;flex-direction:column;gap:10px;margin-top:4px;}
+.lm-bar{display:flex;align-items:flex-start;gap:14px;background:var(--lbg);border-radius:8px;padding:14px 16px;}
+.lm-pct{font-size:28px;font-weight:900;min-width:60px;}
+.lm-content .lm-title{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:5px;}
+.lm-content ul{font-size:13px;color:var(--grey);line-height:1.6;padding-left:16px;}
+.lm-pct.p70{color:var(--navy);}
+.lm-pct.p20{color:var(--blue);}
+.lm-pct.p10{color:var(--gold);}
+.activity-box{background:var(--navy);color:#fff;border-radius:var(--radius);padding:20px 24px;margin-top:4px;}
+.activity-box .ab-title{font-size:13px;font-weight:800;color:var(--gold-lt);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;}
+.activity-tiers{display:flex;flex-direction:column;gap:8px;}
+.activity-tier{display:block;}
+.tier-badge{flex-shrink:0;background:var(--gold);color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:4px;margin-top:2px;}
+.tier-badge.t2{background:rgba(255,255,255,.2);}
+.tier-badge.t3{background:rgba(255,255,255,.3);}
+.tier-badge.t4{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);}
+.tier-desc{font-size:13px;color:rgba(255,255,255,.85);line-height:1.55;}
+.tier-desc strong{color:#fff;}
+.takeaway-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:4px;}
+.tk-cell{background:var(--lbg);border-radius:8px;padding:14px 16px;border-left:4px solid var(--gold);}
+.tk-cell .tk-num{font-size:11px;font-weight:800;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;}
+.tk-cell .tk-text{font-size:13.5px;color:var(--txt);line-height:1.6;font-weight:600;}
+/* Wrong-problem table */
+.wrp-table{overflow-x:auto;margin-top:0;border-radius:var(--radius);box-shadow:0 1px 8px rgba(30,58,95,.08);}
+.wrong-tbl{width:100%;border-collapse:collapse;min-width:620px;}
+.wrong-tbl thead tr{background:#8B2020;}
+.wrong-tbl thead th{padding:11px 14px;font-size:12px;font-weight:800;color:#fff;text-align:left;line-height:1.4;}
+.wrong-tbl tbody tr{border-bottom:1px solid #edf1f7;}
+.wrong-tbl tbody tr:nth-child(even){background:#faf5f5;}
+.wrong-tbl tbody tr:nth-child(odd){background:#fff;}
+.wt-sit{padding:12px 14px;font-size:13px;color:var(--navy);vertical-align:top;line-height:1.5;}
+.wt-think{padding:12px 14px;font-size:13px;color:var(--grey);vertical-align:top;line-height:1.5;}
+.wt-do{padding:12px 14px;font-size:13px;color:var(--txt);vertical-align:top;line-height:1.5;}
+.wt-real{padding:12px 14px;vertical-align:top;}
+.reveal-wrap{display:flex;flex-direction:column;gap:6px;}
+.reveal-hidden{font-size:13px;color:#1B7A3B;line-height:1.5;font-weight:600;display:none;animation:fadein .25s;}
+.reveal-hidden.shown{display:block;}
+.reveal-btn{background:#8B2020;color:#fff;border:none;border-radius:6px;padding:5px 12px;font-size:11px;font-weight:800;cursor:pointer;transition:all .15s;width:fit-content;font-family:inherit;}
+.reveal-btn:hover{background:#A93226;}
+.reveal-btn.done{background:#1B7A3B;cursor:default;}
+.reveal-all-btn{background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.4);border-radius:6px;padding:4px 10px;font-size:10px;font-weight:800;cursor:pointer;white-space:nowrap;transition:all .15s;font-family:inherit;flex-shrink:0;}
+.reveal-all-btn:hover{background:rgba(255,255,255,.3);}
+.reveal-all-btn.all-shown{background:rgba(27,122,59,.4);border-color:rgba(27,122,59,.6);}
+.wrong-mobile{display:none;}
+@media(max-width:640px){
+  .wrp-table{display:none;}
+  .wrong-mobile{display:flex;flex-direction:column;gap:10px;margin-top:0;}
+  .wm-card{background:#fff;border:1.5px solid #e0e8f4;border-radius:10px;overflow:hidden;}
+  .wm-sit{background:#8B2020;color:#fff;font-size:12px;font-weight:800;padding:10px 14px;}
+  .wm-body{padding:12px 14px;display:flex;flex-direction:column;gap:8px;}
+  .wm-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--grey);margin-bottom:2px;}
+  .wm-val{font-size:13px;color:var(--txt);line-height:1.5;}
+  .wm-real .wm-label{color:#8B2020;}
+}
+.ch-nav{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;}
+footer{background:#0d2318;color:rgba(255,255,255,.65);margin-top:60px;padding:40px 20px 28px;}
+footer .wrap{max-width:980px;margin:0 auto;}
+footer .f-brand-block{text-align:center;margin-bottom:28px;}
+footer .fb-tagline{font-size:14px;font-weight:700;color:rgba(255,255,255,.85);letter-spacing:.5px;margin-bottom:4px;}
+footer .fb-name{font-size:11px;font-weight:800;color:rgba(255,255,255,.45);letter-spacing:3px;text-transform:uppercase;}
+footer .f-meta{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:28px;font-size:12px;color:rgba(255,255,255,.4);}
+footer .f-icon-btn{width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,.55);text-decoration:none;transition:all .2s;flex-shrink:0;}
+footer .f-icon-btn:hover{border-color:rgba(255,255,255,.7);color:#fff;}
+footer .f-icon-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+footer .f-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin-bottom:0;}
+footer .f-links a{font-size:12.5px;color:rgba(255,255,255,.5);text-decoration:none;padding:4px 10px;transition:color .15s;white-space:nowrap;}
+footer .f-links a::after{content:'·';margin-left:10px;color:rgba(255,255,255,.2);}
+footer .f-links a:last-child::after{display:none;}
+footer .f-links a:hover{color:rgba(255,255,255,.9);}
+footer .f-divider{border:none;border-top:1px solid rgba(255,255,255,.08);margin:22px 0 16px;}
+footer .f-bottom{font-size:11px;color:rgba(255,255,255,.25);text-align:center;}
+.reg-overlay{position:fixed;inset:0;background:rgba(15,25,50,.88);z-index:999;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);}
+.reg-overlay.hidden{display:none;}
+.reg-modal{background:#fff;border-radius:16px;padding:40px;max-width:500px;width:calc(100% - 40px);box-shadow:0 32px 80px rgba(0,0,0,.4);}
+.reg-dots{display:flex;gap:7px;margin-bottom:18px;}
+.reg-dot{width:10px;height:10px;border-radius:50%;}
+.reg-modal h2{font-size:22px;font-weight:800;color:var(--navy);margin-bottom:5px;}
+.reg-sub{font-size:13px;color:var(--grey);margin-bottom:24px;line-height:1.5;}
+.rf-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.rf-full{margin-bottom:12px;}
+.reg-form label{display:block;font-size:11px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px;}
+.reg-form input,.reg-form select{width:100%;padding:10px 13px;border:1.5px solid #d8dde4;border-radius:8px;font-size:14px;color:var(--txt);outline:none;background:#fff;transition:border .15s;font-family:inherit;}
+.reg-form input:focus,.reg-form select:focus{border-color:var(--blue);}
+.reg-submit{width:100%;background:var(--navy);color:#fff;border:none;border-radius:8px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;margin-top:8px;transition:background .15s;font-family:inherit;}
+.reg-submit:hover{background:var(--blue);}
+.pc-chip{display:none;align-items:center;gap:8px;background:rgba(255,255,255,.1);border-radius:20px;padding:4px 12px 4px 6px;}
+.pc-chip.show{display:flex;}
+.pc-avatar{width:28px;height:28px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;flex-shrink:0;}
+.pc-info{line-height:1.25;}
+.pc-name{font-size:12px;font-weight:600;color:rgba(255,255,255,.9);}
+.pc-id{font-size:10px;color:rgba(255,255,255,.5);}
+.ch-complete-wrap{text-align:center;padding:24px 0 12px;border-top:1px solid rgba(30,58,95,.08);margin-top:28px;}
+.ch-complete-btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--navy);background:transparent;color:var(--navy);border-radius:8px;padding:10px 24px;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;font-family:inherit;}
+.ch-complete-btn:hover{background:var(--navy);color:#fff;}
+.ch-complete-btn.done{background:#16a34a;border-color:#16a34a;color:#fff;cursor:default;}
+.ch-complete-btn.done:hover{background:#16a34a;}
+.cp-cell.ch-done{border-top-color:#16a34a;}
+.cp-cell.ch-done .cpn{color:#16a34a;}
+html[lang="bm"] .lang-en{display:none;}
+html[lang="en"] .lang-bm{display:none;}
+.lang-toggle{display:flex;background:rgba(255,255,255,.12);border-radius:20px;padding:2px;margin-left:8px;}
+.lt-btn{font-size:11px;font-weight:800;color:rgba(255,255,255,.55);padding:4px 11px;border-radius:16px;cursor:pointer;border:none;background:transparent;letter-spacing:.5px;transition:all .2s;font-family:inherit;}
+.lt-btn.active{background:#fff;color:var(--navy);}
+/* ---- Activity 2 ---- */
+.act2-step-header{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px;}
+.act2-step-num{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.act2-step-title{font-size:14px;font-weight:800;color:var(--navy);}
+.act2-step-sub{font-size:13px;color:var(--grey);margin-top:2px;line-height:1.5;}
+.act2-cases-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+@media(max-width:580px){.act2-cases-grid{grid-template-columns:1fr;}}
+.act2-case-card{border-radius:10px;padding:14px 16px;cursor:pointer;color:#fff;position:relative;transition:all .2s;border:3px solid transparent;user-select:none;}
+.act2-case-card:hover{filter:brightness(1.12);transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,0,0,.2);}
+.act2-case-card.selected{border-color:rgba(255,255,255,.95);box-shadow:0 0 0 3px rgba(255,255,255,.25),0 6px 24px rgba(0,0,0,.25);}
+.acc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+.acc-num{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;opacity:.7;}
+.acc-check{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;flex-shrink:0;}
+.act2-case-card.selected .acc-check{background:rgba(255,255,255,.95);color:#1B7A3B;}
+.acc-title{font-size:14px;font-weight:900;margin-bottom:5px;line-height:1.3;}
+.acc-stmt{font-size:12px;opacity:.85;line-height:1.5;}
+.act2-analysis{display:none;animation:fadein .3s;}
+.act2-analysis.shown{display:block;}
+.act2-banner{border-radius:10px;padding:14px 18px;color:#fff;margin-bottom:0;}
+.act2-5w-grid{display:flex;flex-direction:column;border-radius:var(--radius);overflow:hidden;margin-top:4px;border:1.5px solid #e0e8f4;}
+.act2-dim{border-bottom:1px solid #edf1f7;background:#fff;}
+.act2-dim:last-child{border-bottom:none;}
+.act2-dim-head{display:flex;gap:12px;align-items:flex-start;padding:12px 14px 6px;}
+.act2-dim-key{flex-shrink:0;color:#fff;font-size:12px;font-weight:900;border-radius:6px;padding:5px 10px;min-width:62px;text-align:center;letter-spacing:.5px;margin-top:1px;}
+.act2-dim-q{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:3px;}
+.act2-dim-hint{font-size:12px;color:var(--grey);line-height:1.5;font-style:italic;}
+.act2-ta{display:block;width:calc(100% - 28px);margin:4px 14px 12px;padding:10px 12px;border:1.5px solid #d8dde4;border-radius:8px;font-size:13.5px;color:var(--txt);font-family:inherit;resize:vertical;outline:none;transition:border .15s;line-height:1.6;min-height:68px;}
+.act2-ta:focus{border-color:var(--blue);}
+.ps-builder{background:var(--navy);border-radius:10px;padding:20px 22px;margin-top:4px;}
+.ps-formula{font-size:15px;color:rgba(255,255,255,.9);line-height:2.6;font-weight:600;}
+.ps-blank{background:rgba(255,255,255,.12);border:none;border-bottom:2px solid rgba(255,255,255,.5);border-radius:4px 4px 0 0;padding:2px 8px;color:#fff;font-family:inherit;font-size:14px;width:120px;outline:none;transition:all .15s;vertical-align:middle;}
+.ps-blank:focus{border-bottom-color:#FFD700;background:rgba(255,255,255,.2);}
+.ps-blank::placeholder{color:rgba(255,255,255,.35);font-style:italic;font-size:11px;}
+.ps-note{font-size:12.5px;color:rgba(255,255,255,.6);margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);line-height:1.6;}
+.act2-submit-row{display:flex;align-items:center;gap:14px;padding-top:16px;margin-top:16px;border-top:1px solid rgba(30,58,95,.1);flex-wrap:wrap;}
+.act2-submit-btn{background:var(--grn);color:#fff;border:none;padding:11px 24px;border-radius:8px;font-size:13.5px;font-weight:800;cursor:pointer;transition:background .2s;font-family:inherit;}
+.act2-submit-btn:hover{background:#155d2e;}
+.act2-submit-btn:disabled{background:#9db8a0;cursor:not-allowed;}
+.act2-save-note{font-size:12.5px;color:var(--grey);}
+/* ---- Common Mistakes Animated Reveal ---- */
+@keyframes cm-slide-in{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:translateX(0)}}
+@keyframes cm-slide-in-r{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
+.cm-ctrl{display:flex;align-items:center;gap:12px;background:#f7f9fc;border:1.5px solid #e0e8f4;border-radius:9px;padding:12px 16px;margin-bottom:18px;flex-wrap:wrap;}
+.cm-reveal-btn{background:var(--navy);color:#fff;border:none;border-radius:7px;padding:9px 18px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;transition:background .15s;white-space:nowrap;}
+.cm-reveal-btn:hover{background:#2563a8;}
+.cm-reveal-btn:disabled{background:#9db8cc;cursor:not-allowed;}
+.cm-reset-btn{background:transparent;color:var(--grey);border:1.5px solid #d0d9e4;border-radius:7px;padding:8px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s;white-space:nowrap;}
+.cm-reset-btn:hover{background:#f0f7ff;border-color:var(--blue);color:var(--blue);}
+.cm-prog-wrap{flex:1;min-width:50px;height:7px;background:#dde6f0;border-radius:4px;overflow:hidden;}
+.cm-prog-fill{height:100%;background:var(--navy);border-radius:4px;width:0%;transition:width .45s ease;}
+.cm-counter{font-size:12px;font-weight:800;color:var(--grey);white-space:nowrap;min-width:48px;text-align:right;}
+.cm-hint{font-size:12px;color:var(--grey);font-style:italic;width:100%;}
+.cm-items{display:flex;flex-direction:column;gap:10px;}
+.cm-item{border-radius:10px;padding:15px 18px;display:none;}
+.cm-item.shown{display:block;}
+.cm-dont{background:#fff;border:1.5px solid #fce8e8;border-left:5px solid #C0392B;animation:cm-slide-in .4s cubic-bezier(.22,.68,0,1.2);}
+.cm-do{background:#fff;border:1.5px solid #e4f4ea;border-left:5px solid #1B7A3B;animation:cm-slide-in-r .4s cubic-bezier(.22,.68,0,1.2);}
+.cm-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.cm-ico{font-size:20px;line-height:1;flex-shrink:0;}
+.cm-lbl{font-size:14px;font-weight:900;color:var(--navy);line-height:1.3;}
+.cm-quote{background:#fef4f4;border-left:3px solid #E74C3C;border-radius:0 6px 6px 0;padding:8px 13px;font-size:13px;color:#8B1A1A;font-style:italic;margin-bottom:9px;line-height:1.6;}
+.cm-why{font-size:13px;color:var(--grey);line-height:1.6;}
+.cm-tip{background:#f0faf4;border-left:3px solid #1B7A3B;border-radius:0 6px 6px 0;padding:9px 13px;font-size:13px;color:#1B4D2E;line-height:1.6;}
+.cm-hint{font-size:11.5px;color:#8a9ab5;font-style:italic;width:100%;margin-top:4px;}
+
+/* ── T3 inline expandable panel ── */
+.t3-block{display:flex;flex-direction:column;gap:0;width:100%;}
+.t3-header{display:flex;gap:12px;align-items:flex-start;}
+.t3-actions{display:flex;gap:8px;align-items:center;flex-shrink:0;margin-top:2px;}
+.t3-toggle-btn{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:6px;font-size:11px;font-weight:800;padding:3px 10px;cursor:pointer;transition:all .2s;font-family:inherit;white-space:nowrap;}
+.t3-toggle-btn:hover{background:rgba(255,255,255,.3);}
+.t3-done-badge{display:none;background:#16a34a;color:#fff;border-radius:6px;font-size:11px;font-weight:800;padding:3px 10px;white-space:nowrap;}
+.t3-done-badge.show{display:inline-block;}
+.t3-panel{max-height:0;overflow:hidden;transition:max-height .4s ease,opacity .3s;opacity:0;margin-top:0;}
+.t3-panel.open{max-height:1200px;opacity:1;margin-top:14px;}
+.t3-inner-form{background:#fff;border-radius:8px;padding:20px 22px;}
+.t3-inner-form .fi-label{display:block;font-size:11px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px;}
+.t3-inner-form .fi-hint{font-size:12px;color:var(--grey);margin-bottom:5px;}
+.t3-inner-form textarea,.t3-inner-form input[type=text],.t3-inner-form select{width:100%;padding:11px 13px;border:2px solid #d8e4f0;border-radius:7px;font-size:14px;color:var(--txt);font-family:inherit;line-height:1.6;transition:border .15s;outline:none;background:#fff;}
+.t3-inner-form select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%231E3A5F' d='M6 8L0 0h12z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:36px;cursor:pointer;}
+.t3-inner-form textarea{resize:vertical;min-height:84px;}
+.t3-inner-form textarea:focus,.t3-inner-form input:focus,.t3-inner-form select:focus{border-color:var(--blue);}
+.t3-inner-form .fi{margin-bottom:16px;}
+.t3-inner-form .fi-topic-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+@media(max-width:540px){.t3-inner-form .fi-topic-row{grid-template-columns:1fr;}}
+.sc-hint{margin-top:7px;background:#eef4ff;border-left:3px solid var(--blue);border-radius:0 6px 6px 0;padding:8px 12px;font-size:12.5px;color:#374151;line-height:1.5;}
+.tx-inner{background:#fff;border-radius:8px;padding:20px 22px;}
+.quiz-q{margin-bottom:22px;}
+.quiz-q-num{font-size:10px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.quiz-q-text{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:12px;line-height:1.5;}
+.quiz-opts{display:flex;flex-direction:column;gap:8px;}
+.quiz-opt{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;border:2px solid #d8e4f0;border-radius:8px;cursor:pointer;transition:all .15s;font-size:13.5px;color:var(--txt);line-height:1.5;}
+.quiz-opt:hover{border-color:var(--blue);background:#f0f6ff;}
+.quiz-opt.selected{border-color:var(--blue);background:#f0f6ff;}
+.quiz-opt.correct{border-color:#16a34a;background:#f0fdf4;color:#166534;}
+.quiz-opt.wrong{border-color:#dc2626;background:#fef2f2;color:#991b1b;}
+.quiz-opt .opt-key{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.quiz-opt.correct .opt-key{background:#16a34a;}
+.quiz-opt.wrong .opt-key{background:#dc2626;}
+.quiz-feedback{font-size:12.5px;margin-top:8px;padding:8px 12px;border-radius:6px;display:none;line-height:1.5;}
+.quiz-feedback.show-ok{display:block;background:#f0fdf4;color:#166534;border-left:3px solid #16a34a;}
+.quiz-feedback.show-err{display:block;background:#fef2f2;color:#991b1b;border-left:3px solid #dc2626;}
+.quiz-score-banner{text-align:center;padding:14px 16px;border-radius:8px;margin-bottom:16px;font-weight:800;font-size:15px;}
+.quiz-score-banner.pass{background:#f0fdf4;color:#166534;border:2px solid #86efac;}
+.quiz-score-banner.fail{background:#fef2f2;color:#991b1b;border:2px solid #fca5a5;}
+.quiz-retry-btn{background:transparent;border:2px solid var(--navy);color:var(--navy);border-radius:7px;padding:8px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:8px;}
+.quiz-retry-btn:hover{background:var(--navy);color:#fff;}
+.ro-scenario{background:#eef4ff;border-radius:8px;padding:12px 15px;margin-bottom:16px;font-size:13px;color:var(--navy);line-height:1.6;}
+.ro-scenario strong{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--blue);margin-bottom:4px;}
+.ro-instructions{font-size:13px;color:var(--grey);margin-bottom:12px;line-height:1.5;}
+.ro-blocks{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.ro-block{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:2px solid #d8e4f0;border-radius:8px;cursor:pointer;transition:all .2s;font-size:13.5px;color:var(--txt);line-height:1.6;}
+.ro-block:hover{border-color:var(--blue);background:#f8faff;}
+.ro-block.picked{border-color:var(--blue);background:#eff6ff;}
+.ro-num{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px;opacity:0;transition:opacity .2s;}
+.ro-block.picked .ro-num{opacity:1;}
+.ro-result{padding:10px 14px;border-radius:8px;margin-bottom:12px;font-size:13.5px;font-weight:700;display:none;}
+.ro-result.ok{background:#f0fdf4;color:#166534;border:2px solid #86efac;display:block;}
+.ro-result.err{background:#fef2f2;color:#991b1b;border:2px solid #fca5a5;display:block;}
+.slide-plans{display:flex;flex-direction:column;gap:14px;margin-bottom:18px;}
+.slide-card{border:2px solid #d8e4f0;border-radius:10px;overflow:hidden;}
+.slide-card-head{padding:10px 15px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#fff;}
+.slide-card-head.s-head{background:var(--blue);}
+.slide-card-head.c-head{background:var(--gold);}
+.slide-card-head.r-head{background:var(--grn);}
+.slide-card-body{padding:12px 15px;}
+.slide-card-hint{font-size:12px;color:var(--grey);margin-bottom:8px;line-height:1.4;}
+.slide-card-body textarea{width:100%;padding:10px 12px;border:2px solid #d8e4f0;border-radius:7px;font-size:13.5px;color:var(--txt);font-family:inherit;resize:vertical;min-height:70px;line-height:1.6;transition:border .15s;outline:none;}
+.slide-card-body textarea:focus{border-color:var(--blue);}
+.slide-ask{background:#fff9e6;border:2px solid var(--gold);border-radius:10px;padding:14px 16px;margin-bottom:16px;}
+.slide-ask label{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--gold);margin-bottom:6px;}
+.slide-ask input{width:100%;padding:10px 12px;border:2px solid #fde68a;border-radius:7px;font-size:14px;color:var(--txt);font-family:inherit;outline:none;transition:border .15s;}
+.slide-ask input:focus{border-color:var(--gold);}
+.scr-label-s{background:#e8f0fb;color:var(--blue);border-radius:4px;padding:2px 7px;font-size:11px;font-weight:800;margin-left:6px;}
+.scr-label-c{background:#fff3e0;color:var(--gold);border-radius:4px;padding:2px 7px;font-size:11px;font-weight:800;margin-left:6px;}
+.scr-label-r{background:#e8f5e9;color:var(--grn);border-radius:4px;padding:2px 7px;font-size:11px;font-weight:800;margin-left:6px;}
+.char-count{font-size:11px;color:var(--grey);text-align:right;margin-top:4px;}
+.submit-btn{width:100%;background:var(--navy);color:#fff;border:none;border-radius:8px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px;}
+.submit-btn:hover:not(:disabled){background:var(--blue);transform:translateY(-1px);}
+.submit-btn:disabled{background:#94a3b8;cursor:default;}
+.submit-btn .btn-spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;display:none;}
+.submit-btn.loading .btn-spinner{display:block;}
+.submit-btn.loading .btn-text{display:none;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.success-banner{display:none;background:#e8f5e9;border:2px solid #86efac;border-radius:8px;padding:16px 18px;margin-top:16px;text-align:center;}
+.success-banner .sb-icon{font-size:28px;margin-bottom:6px;}
+.success-banner .sb-title{font-size:15px;font-weight:800;color:var(--grn);margin-bottom:4px;}
+.success-banner .sb-sub{font-size:13px;color:#166534;line-height:1.5;}
+
+/* ── Tier container structure ── */
+.tiers-intro{background:var(--navy);border-radius:var(--radius);padding:16px 20px;color:#fff;margin-bottom:4px;}
+.tiers-intro h3{font-size:16px;font-weight:800;color:var(--gold-lt);margin-bottom:6px;}
+.tiers-intro p{font-size:13px;color:rgba(255,255,255,.85);line-height:1.6;}
+.tier-header{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:8px;background:var(--navy);cursor:pointer;user-select:none;transition:background .15s;}
+.tier-header:hover{background:#1a3360;}
+.tier-title{flex:1;min-width:0;}
+.tier-title strong{display:block;font-size:14px;font-weight:800;color:#fff;line-height:1.3;}
+.tier-toggle{flex-shrink:0;color:rgba(255,255,255,.7);font-size:12px;transition:transform .3s;}
+.tier-panel{padding:16px 0 4px;}
+.tier-status-badge{flex-shrink:0;font-size:11px;font-weight:800;padding:2px 8px;border-radius:4px;display:none;}
+.tier-status-badge.done{display:inline-block;background:#16a34a;color:#fff;}
+.tier-status-badge.partial{display:inline-block;background:var(--gold);color:#fff;}
+/* ── T1 Quiz ── */
+.quiz-container{background:#fff;border-radius:8px;padding:20px 22px;}
+.quiz-q{margin-bottom:22px;}
+.quiz-q-num{font-size:10px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.quiz-q-text{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:12px;line-height:1.5;}
+.quiz-opts{display:flex;flex-direction:column;gap:8px;}
+.quiz-opt{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;border:2px solid #d8e4f0;border-radius:8px;cursor:pointer;transition:all .15s;font-size:13.5px;color:var(--txt);line-height:1.5;}
+.quiz-opt:hover{border-color:var(--blue);background:#f0f6ff;}
+.quiz-opt.selected{border-color:var(--blue);background:#f0f6ff;}
+.quiz-opt.correct{border-color:#16a34a;background:#f0fdf4;color:#166534;}
+.quiz-opt.wrong{border-color:#dc2626;background:#fef2f2;color:#991b1b;}
+.quiz-opt .opt-key{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.quiz-opt.correct .opt-key{background:#16a34a;}
+.quiz-opt.wrong .opt-key{background:#dc2626;}
+.quiz-feedback{font-size:12.5px;margin-top:8px;padding:8px 12px;border-radius:6px;display:none;line-height:1.5;}
+.quiz-feedback.show-ok{display:block;background:#f0fdf4;color:#166534;border-left:3px solid #16a34a;}
+.quiz-feedback.show-err{display:block;background:#fef2f2;color:#991b1b;border-left:3px solid #dc2626;}
+.quiz-actions{padding-top:16px;border-top:1px solid #edf1f7;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.btn-submit{background:var(--grn);color:#fff;border:none;padding:11px 24px;border-radius:8px;font-size:13.5px;font-weight:800;cursor:pointer;transition:background .2s;font-family:inherit;}
+.btn-submit:hover:not(:disabled){background:#155d2e;}
+.btn-submit:disabled{background:#9db8a0;cursor:not-allowed;}
+.quiz-score-row{font-size:14px;font-weight:700;color:var(--navy);}
+/* ── T2 Reorder ── */
+.ro-container{background:#fff;border-radius:8px;padding:20px 22px;}
+.ro-scenario{background:#eef4ff;border-radius:8px;padding:12px 15px;margin-bottom:16px;font-size:13px;color:var(--navy);line-height:1.6;}
+.ro-scenario strong{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--blue);margin-bottom:4px;}
+.ro-instructions{font-size:13px;color:var(--grey);margin-bottom:12px;line-height:1.5;}
+.ro-blocks{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.ro-block{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:2px solid #d8e4f0;border-radius:8px;cursor:pointer;transition:all .2s;font-size:13.5px;color:var(--txt);line-height:1.6;}
+.ro-block:hover{border-color:var(--blue);background:#f8faff;}
+.ro-block.picked{border-color:var(--blue);background:#eff6ff;}
+.ro-num{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px;opacity:0;transition:opacity .2s;}
+.ro-block.picked .ro-num{opacity:1;}
+.ro-label{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--blue);margin-bottom:3px;}
+.ro-result{padding:10px 14px;border-radius:8px;margin-bottom:12px;font-size:13.5px;font-weight:700;display:none;}
+.ro-result.ok{background:#f0fdf4;color:#166534;border:2px solid #86efac;display:block;}
+.ro-result.err{background:#fef2f2;color:#991b1b;border:2px solid #fca5a5;display:block;}
+.btn-reset{background:transparent;border:2px solid var(--navy);color:var(--navy);border-radius:7px;padding:8px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;}
+.btn-reset:hover{background:var(--navy);color:#fff;}
+/* ── T3 SCR Writing ── */
+.t3-block{display:flex;flex-direction:column;gap:12px;background:#fff;border-radius:8px;padding:20px 22px;}
+.t3-label{display:block;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px;line-height:1.4;}
+.t3-select,.t3-input{width:100%;padding:11px 13px;border:2px solid #d8e4f0;border-radius:7px;font-size:14px;color:var(--txt);font-family:inherit;line-height:1.6;transition:border .15s;outline:none;background:#fff;box-sizing:border-box;}
+.t3-select:focus,.t3-input:focus{border-color:var(--blue);}
+.t3-hint{margin-top:4px;background:#eef4ff;border-left:3px solid var(--blue);border-radius:0 6px 6px 0;padding:8px 12px;font-size:12.5px;color:#374151;line-height:1.5;}
+.t3-textarea{display:block;width:100%;padding:11px 13px;border:2px solid #d8e4f0;border-radius:7px;font-size:13.5px;color:var(--txt);font-family:inherit;line-height:1.6;resize:vertical;outline:none;transition:border .15s;min-height:80px;box-sizing:border-box;}
+.t3-textarea:focus{border-color:var(--blue);}
+.t3-count{font-size:11px;color:var(--grey);text-align:right;margin-top:3px;}
+.t3-submit{width:100%;padding:12px 24px;font-size:14px;}
+.act-success{background:#e8f5e9;border:2px solid #86efac;border-radius:8px;padding:14px 18px;margin-top:12px;font-size:14px;font-weight:700;color:#166534;text-align:center;}
+/* ── T4 Slide Planning ── */
+.t4-container{background:#fff;border-radius:8px;padding:20px 22px;}
+.t4-intro{font-size:13.5px;color:var(--grey);margin-bottom:18px;line-height:1.6;}
+.t4-slides{display:flex;flex-direction:column;gap:14px;margin-bottom:18px;}
+.t4-slide{border:2px solid #d8e4f0;border-radius:10px;overflow:hidden;}
+.t4-slide-num{padding:10px 16px;background:var(--navy);font-size:12px;font-weight:800;color:var(--gold-lt);text-transform:uppercase;letter-spacing:.8px;}
+.t4-label{display:block;font-size:12.5px;color:var(--grey);padding:10px 16px 6px;line-height:1.4;}
+.t4-textarea{display:block;width:calc(100% - 32px);margin:0 16px 10px;padding:10px 12px;border:2px solid #d8e4f0;border-radius:7px;font-size:13.5px;color:var(--txt);font-family:inherit;resize:vertical;min-height:70px;line-height:1.6;transition:border .15s;outline:none;}
+.t4-textarea:focus{border-color:var(--blue);}
+.t4-ask-block{background:#fff9e6;border:2px solid var(--gold);border-radius:10px;padding:14px 16px;margin-bottom:16px;}
+.t4-submit{width:100%;padding:12px 24px;font-size:14px;}
+
+</style>
+</head>
+<body>
+
+<div class="tagline-strip" aria-hidden="true">
+  <div class="ts-chevron ts-c1"><span class="lang-en">SEE</span><span class="lang-bm">LIHAT</span></div>
+  <div class="ts-chevron ts-c2"><span class="lang-en">THINK</span><span class="lang-bm">FIKIR</span></div>
+  <div class="ts-chevron ts-c3"><span class="lang-en">EXPLORE</span><span class="lang-bm">TEROKAI</span></div>
+  <div class="ts-chevron ts-c4"><span class="lang-en">MARVEL</span><span class="lang-bm">KAGUM</span></div>
+</div>
+
+<div class="reg-overlay" id="reg-overlay">
+  <div class="reg-modal">
+    <div class="reg-dots">
+      <div class="reg-dot" style="background:#2563AB"></div>
+      <div class="reg-dot" style="background:#C0392B"></div>
+      <div class="reg-dot" style="background:#D4870A"></div>
+      <div class="reg-dot" style="background:#0D9488"></div>
+    </div>
+    <h2><span class="lang-en">Thinking Smart Workshop</span><span class="lang-bm">Bengkel Pemikiran Pintar</span></h2>
+    <p class="reg-sub"><span class="lang-en">Please register to access the interactive reference guide. Your chapter progress will be saved automatically.</span><span class="lang-bm">Sila daftar untuk mengakses panduan rujukan interaktif ini. Kemajuan bab anda akan disimpan secara automatik.</span></p>
+    <form class="reg-form" id="reg-form" onsubmit="handleRegister(event)">
+      <div class="rf-full"><label><span class="lang-en">Full Name *</span><span class="lang-bm">Nama Penuh *</span></label><input type="text" id="rf-name" required placeholder="e.g. Dr. Ahmad Bin Ali"></div>
+      <div class="rf-row">
+        <div><label><span class="lang-en">Staff / Employee ID *</span><span class="lang-bm">No. Staf / Pekerja *</span></label><input type="text" id="rf-id" required placeholder="e.g. P12345"></div>
+        <div><label><span class="lang-en">Gender</span><span class="lang-bm">Jantina</span></label><select id="rf-gender"><option value="">— Select —</option><option value="Male">Male</option><option value="Female">Female</option></select></div>
+      </div>
+      <div class="rf-full"><label><span class="lang-en">Email *</span><span class="lang-bm">E-mel *</span></label><input type="email" id="rf-email" required placeholder="you@institution.edu.my"></div>
+      <div class="rf-row">
+        <div><label><span class="lang-en">Institution / Organisation</span><span class="lang-bm">Institusi / Organisasi</span></label><input type="text" id="rf-institution" placeholder="e.g. UMPSA"></div>
+        <div><label><span class="lang-en">Department / Unit</span><span class="lang-bm">Jabatan / Unit</span></label><input type="text" id="rf-dept" placeholder="e.g. HR Division"></div>
+      </div>
+      <button type="submit" class="reg-submit"><span class="lang-en">▶ Enter Workshop</span><span class="lang-bm">▶ Masuk Bengkel</span></button>
+    </form>
+  </div>
+</div>
+
+<nav class="sitenav" aria-label="Main navigation">
+  <div class="wrap">
+    <a class="brand" href="index.html">UMPSA STEM Lab <span><span class="lang-en">Thinking Smart Workshop</span><span class="lang-bm">Bengkel Pemikiran Pintar</span></span></a>
+    <a class="nl" href="index.html" id="nav-home"><span class="lang-en">Overview</span><span class="lang-bm">Gambaran</span></a>
+    <details class="navsel" id="chapters-dropdown">
+      <summary><span class="lang-en">Chapters</span><span class="lang-bm">Bab</span></summary>
+      <div class="navmenu" role="menu">
+        <a href="chapter-1.html" data-nav="1"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 1:</b> <span class="lang-en">The Thinking Revolution</span><span class="lang-bm">Revolusi Pemikiran</span></a>
+        <a href="chapter-2.html" class="active" data-nav="2"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 2:</b> <span class="lang-en">Defining the Problem</span><span class="lang-bm">Mendefinisikan Masalah</span></a>
+        <a href="chapter-3.html" data-nav="3"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 3:</b> <span class="lang-en">Root Cause Analysis</span><span class="lang-bm">Analisis Punca Akar</span></a>
+        <a href="chapter-4.html" data-nav="4"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 4:</b> <span class="lang-en">Creative Ideation</span><span class="lang-bm">Ideasi Kreatif</span></a>
+        <a href="chapter-5.html" data-nav="5"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 5:</b> <span class="lang-en">Evaluating Solutions</span><span class="lang-bm">Menilai Penyelesaian</span></a>
+        <a href="chapter-6.html" data-nav="6"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 6:</b> <span class="lang-en">Communicating Solutions</span><span class="lang-bm">Berkomunikasi Penyelesaian</span></a>
+        <a href="chapter-7.html" data-nav="7"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 7:</b> <span class="lang-en">Building a Thinking Smart Culture</span><span class="lang-bm">Membina Budaya Pemikiran Pintar</span></a>
+      </div>
+    </details>
+    <div class="spacer"></div>
+    <div class="lang-toggle">
+      <button class="lt-btn active" id="lt-en" onclick="setLang('en')">EN</button>
+      <button class="lt-btn" id="lt-bm" onclick="setLang('bm')">BM</button>
+    </div>
+    <div class="pc-chip" id="pc-chip">
+      <div class="pc-avatar" id="pc-avatar">?</div>
+      <div class="pc-info">
+        <div class="pc-name" id="pc-name">—</div>
+        <div class="pc-id" id="pc-id">—</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="ch-progress" id="ch-progress-bar">
+  <div class="cp-grid" id="cp-grid"></div>
+</div>
+
+<main class="site-body">
+  <div class="chapter">
+
+  <div class="ch-hero">
+    <div class="ch-num"><span class="lang-en">Chapter 2 of 7 · Activity 2 · 9:30–10:30 AM</span><span class="lang-bm">Bab 2 daripada 7 · Aktiviti 2 · 9:30–10:30 PG</span></div>
+    <h2><span class="lang-en">Defining the Problem</span><span class="lang-bm">Mendefinisikan Masalah</span></h2>
+    <div class="ch-sub"><span class="lang-en">The Art of Problem Framing</span><span class="lang-bm">Seni Pembingkaian Masalah</span></div>
+    <div class="ch-tagline"><span class="lang-en">"If I had an hour to solve a problem, I'd spend 55 minutes thinking about the problem and 5 minutes thinking about solutions." — Albert Einstein. Most solutions fail not because they were executed poorly, but because teams were solving the wrong problem entirely.</span><span class="lang-bm">"Jika saya mempunyai satu jam untuk menyelesaikan masalah, saya akan menghabiskan 55 minit memikirkan masalah itu dan 5 minit memikirkan penyelesaian." — Albert Einstein. Kebanyakan penyelesaian gagal bukan kerana dilaksanakan dengan buruk, tetapi kerana pasukan sedang menyelesaikan masalah yang salah.</span></div>
+    <div class="ch-lo"><strong><span class="lang-en">Learning Outcome:</span><span class="lang-bm">Hasil Pembelajaran:</span></strong> <span class="lang-en">Apply the 5W1H framework to construct a clear, evidence-based problem statement that separates symptoms from root issues and guides effective decision-making.</span><span class="lang-bm">Gunakan rangka kerja 5W1H untuk membina pernyataan masalah yang jelas dan berasaskan bukti yang memisahkan gejala daripada isu utama dan membimbing pembuatan keputusan yang berkesan.</span></div>
+  </div>
+
+  <!-- CARD 1: The Problem Iceberg -->
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">🧊</span> <span class="lang-en">The Problem Iceberg — Seeing What's Below the Surface</span><span class="lang-bm">Gunung Ais Masalah — Melihat Apa Yang Di Bawah Permukaan</span></div>
+    <p style="font-size:14px;color:var(--grey);line-height:1.65;margin-bottom:14px;"><span class="lang-en">What organisations react to is usually only the visible tip — the symptom. The real problem sits below, hidden from immediate view. Defining a problem well means diving beneath the surface before proposing any solution.</span><span class="lang-bm">Apa yang organisasi bertindak balas biasanya hanyalah bahagian yang kelihatan — simptom. Masalah sebenar terletak di bawah, tersembunyi dari pandangan segera. Mendefinisikan masalah dengan baik bermakna menyelami ke bawah permukaan sebelum mencadangkan sebarang penyelesaian.</span></p>
+
+    <!-- Iceberg SVG -->
+    <svg viewBox="0 0 560 260" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif" style="width:100%;max-width:560px;display:block;margin:0 auto 16px;">
+      <!-- Sea surface -->
+      <rect x="0" y="110" width="560" height="150" fill="#1A5276" opacity="0.15" rx="0"/>
+      <line x1="0" y1="110" x2="560" y2="110" stroke="#1A5276" stroke-width="2" stroke-dasharray="6,4" opacity="0.5"/>
+      <!-- Above surface label -->
+      <text x="14" y="104" font-size="9" font-weight="800" fill="#1A5276" letter-spacing="1" opacity="0.6">VISIBLE</text>
+      <!-- Below surface label -->
+      <text x="14" y="130" font-size="9" font-weight="800" fill="#1A5276" letter-spacing="1" opacity="0.6">HIDDEN</text>
+
+      <!-- Ice above water (tip) -->
+      <polygon points="280,8 340,108 220,108" fill="#2E86C1" opacity="0.85"/>
+      <!-- Ice below water (bulk) -->
+      <polygon points="220,110 340,110 390,200 170,200" fill="#1A5276" opacity="0.75"/>
+
+      <!-- SYMPTOM label (above water) -->
+      <rect x="354" y="38" width="150" height="38" rx="6" fill="#2E86C1" opacity="0.9"/>
+      <text x="429" y="54" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">SYMPTOM</text>
+      <text x="429" y="68" text-anchor="middle" font-size="9" fill="rgba(255,255,255,0.85)">What you see &amp; react to</text>
+      <line x1="354" y1="57" x2="343" y2="66" stroke="#2E86C1" stroke-width="1.5"/>
+
+      <!-- Hidden layers (below water) -->
+      <rect x="398" y="128" width="148" height="30" rx="6" fill="#1E3A5F" opacity="0.9"/>
+      <text x="472" y="143" text-anchor="middle" font-size="10" font-weight="800" fill="#F5A623">Visible Behaviour</text>
+      <text x="472" y="154" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.75)">Complaints, delays, errors</text>
+      <line x1="398" y1="143" x2="362" y2="143" stroke="#F5A623" stroke-width="1.5"/>
+
+      <rect x="398" y="162" width="148" height="30" rx="6" fill="#1E3A5F" opacity="0.9"/>
+      <text x="472" y="177" text-anchor="middle" font-size="10" font-weight="800" fill="#F5A623">Underlying Cause</text>
+      <text x="472" y="188" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.75)">System, process, or culture</text>
+      <line x1="398" y1="177" x2="380" y2="177" stroke="#F5A623" stroke-width="1.5"/>
+
+      <rect x="10" y="162" width="148" height="30" rx="6" fill="#1E3A5F" opacity="0.9"/>
+      <text x="84" y="177" text-anchor="middle" font-size="10" font-weight="800" fill="#F5A623">Root Problem</text>
+      <text x="84" y="188" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.75)">Why the system allows it</text>
+      <line x1="158" y1="177" x2="178" y2="177" stroke="#F5A623" stroke-width="1.5"/>
+
+      <text x="280" y="248" text-anchor="middle" font-size="9" fill="#888" font-style="italic">Problem framing requires going below the surface — not reacting to what floats up</text>
+    </svg>
+
+    <div class="grid-2">
+      <div class="grid-cell">
+        <div class="gc-head">🚨 <span class="lang-en">Reacting to the tip</span><span class="lang-bm">Bertindak balas kepada bahagian atas</span></div>
+        <div class="gc-body"><span class="lang-en">"Staff are always late to meetings." → Buy better scheduling software. → Problem persists.</span><span class="lang-bm">"Kakitangan selalu lambat ke mesyuarat." → Beli perisian penjadualan yang lebih baik. → Masalah berterusan.</span></div>
+      </div>
+      <div class="grid-cell">
+        <div class="gc-head">✅ <span class="lang-en">Defining the real problem</span><span class="lang-bm">Mendefinisikan masalah sebenar</span></div>
+        <div class="gc-body"><span class="lang-en">"Senior staff feel their time is undervalued when meetings start without agenda or time limits." → Address meeting culture. → Lateness drops.</span><span class="lang-bm">"Kakitangan kanan berasa masa mereka tidak dihargai apabila mesyuarat bermula tanpa agenda." → Atasi budaya mesyuarat. → Kelewatan berkurang.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 2: 5W1H Framework -->
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">🔍</span> <span class="lang-en">The 5W1H Problem Framing Tool</span><span class="lang-bm">Alat Pembingkaian Masalah 5W1H</span></div>
+    <p style="font-size:14px;color:var(--grey);line-height:1.65;margin-bottom:14px;"><span class="lang-en">Work through all six dimensions before writing your problem statement. Each lens reveals a different aspect of the problem — missing even one can lead you to solve the wrong thing.</span><span class="lang-bm">Lalui kesemua enam dimensi sebelum menulis pernyataan masalah anda. Setiap perspektif mendedahkan aspek yang berbeza — terlepas satu pun boleh menyebabkan anda menyelesaikan perkara yang salah.</span></div>
+    <div class="fivew-grid">
+      <div class="fivew-row">
+        <div class="fivew-key">WHO</div>
+        <div class="fivew-content">
+          <div class="fc-q"><span class="lang-en">Who is affected? Who causes it? Who cares most about resolution?</span><span class="lang-bm">Siapa yang terjejas? Siapa yang menyebabkannya? Siapa yang paling peduli?</span></div>
+          <div class="fc-hint"><span class="lang-en">These are often different people. Distinguish between the person experiencing the problem and the person whose behaviour creates it.</span><span class="lang-bm">Ini sering orang yang berbeza. Bezakan antara orang yang mengalami masalah dan orang yang tingkah lakunya mencipta masalah itu.</span></div>
+        </div>
+      </div>
+      <div class="fivew-row">
+        <div class="fivew-key">WHAT</div>
+        <div class="fivew-content">
+          <div class="fc-q"><span class="lang-en">What exactly is happening? What observable evidence exists?</span><span class="lang-bm">Apa yang berlaku sebenarnya? Apakah bukti yang boleh diperhatikan?</span></div>
+          <div class="fc-hint"><span class="lang-en">What is the gap between the current state and the desired state? Express in measurable terms — a number, percentage, or frequency.</span><span class="lang-bm">Apakah jurang antara keadaan semasa dan keadaan yang diingini? Nyatakan dalam istilah yang boleh diukur — nombor, peratusan, atau kekerapan.</span></div>
+        </div>
+      </div>
+      <div class="fivew-row">
+        <div class="fivew-key">WHEN</div>
+        <div class="fivew-content">
+          <div class="fc-q"><span class="lang-en">When does it occur? Is it recurring, seasonal, or event-triggered?</span><span class="lang-bm">Bilakah ia berlaku? Adakah ia berulang, bermusim, atau dicetuskan oleh peristiwa?</span></div>
+          <div class="fc-hint"><span class="lang-en">Since when has it been a problem? Has it worsened over time? Timing often reveals root causes.</span><span class="lang-bm">Sejak bilakah ia menjadi masalah? Adakah ia semakin buruk? Masa sering mendedahkan punca akar.</span></div>
+        </div>
+      </div>
+      <div class="fivew-row">
+        <div class="fivew-key">WHERE</div>
+        <div class="fivew-content">
+          <div class="fc-q"><span class="lang-en">Where does it manifest? Which unit, process, system, or location?</span><span class="lang-bm">Di manakah ia berlaku? Unit, proses, sistem, atau lokasi mana?</span></div>
+          <div class="fc-hint"><span class="lang-en">Is it organisation-wide or isolated to a specific context? A problem limited to one location is very different from a systemic one.</span><span class="lang-bm">Adakah ia menyeluruh atau terhad kepada konteks tertentu? Masalah yang terhad di satu lokasi sangat berbeza daripada yang sistemik.</span></div>
+        </div>
+      </div>
+      <div class="fivew-row">
+        <div class="fivew-key">WHY</div>
+        <div class="fivew-content">
+          <div class="fc-q"><span class="lang-en">Why does it matter? What is the impact if left unresolved?</span><span class="lang-bm">Mengapa ia penting? Apakah kesannya jika tidak diselesaikan?</span></div>
+          <div class="fc-hint"><span class="lang-en">What are the consequences for stakeholders and the institution? This establishes urgency and justifies the investment of solving it.</span><span class="lang-bm">Apakah akibatnya bagi pemegang taruh dan institusi? Ini menetapkan keperluan mendesak dan membenarkan pelaburan untuk menyelesaikannya.</span></div>
+        </div>
+      </div>
+      <div class="fivew-row">
+        <div class="fivew-key">HOW</div>
+        <div class="fivew-content">
+          <div class="fc-q"><span class="lang-en">How is it currently managed? What has already been tried?</span><span class="lang-bm">Bagaimana ia diuruskan sekarang? Apakah yang telah dicuba?</span></div>
+          <div class="fc-hint"><span class="lang-en">How has the problem evolved despite prior attempts? Previous failures are important data — they tell you what doesn't work.</span><span class="lang-bm">Bagaimana masalah telah berkembang walaupun ada usaha sebelumnya? Kegagalan lepas adalah data penting — ia memberitahu anda apa yang tidak berkesan.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tip-box"><span class="lang-en">Use all 6 dimensions before writing your final problem statement. Missing even one weakens your analysis and may lead to solving the wrong problem.</span><span class="lang-bm">Gunakan kesemua 6 dimensi sebelum menulis pernyataan masalah akhir anda. Terlepas satu pun melemahkan analisis anda dan mungkin membawa kepada penyelesaian masalah yang salah.</span></div>
+  </div>
+
+  <!-- CARD 3: Problem Statement Formula -->
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">✍️</span> <span class="lang-en">The Problem Statement Formula</span><span class="lang-bm">Formula Pernyataan Masalah</span></div>
+    <p style="font-size:14px;color:var(--grey);line-height:1.65;margin-bottom:16px;"><span class="lang-en">A good problem statement is specific, measurable, and free of solutions. Use this formula to structure yours after completing your 5W1H analysis.</span><span class="lang-bm">Pernyataan masalah yang baik adalah spesifik, boleh diukur, dan bebas daripada penyelesaian. Gunakan formula ini untuk menyusun pernyataan anda selepas melengkapkan analisis 5W1H.</span></div>
+
+    <!-- Formula visual -->
+    <div style="background:var(--navy);border-radius:10px;padding:18px 20px;margin-bottom:16px;">
+      <div style="font-size:11px;font-weight:800;color:var(--gold-lt);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;">📐 <span class="lang-en">The Formula</span><span class="lang-bm">Formula</span></div>
+      <div style="font-size:14px;color:#fff;line-height:2;font-style:italic;">
+        <span style="background:rgba(212,135,10,0.3);padding:2px 6px;border-radius:4px;color:var(--gold-lt);font-style:normal;font-weight:700;">[WHO]</span>
+        <span style="color:rgba(255,255,255,0.7);"> experience/face </span>
+        <span style="background:rgba(37,99,171,0.4);padding:2px 6px;border-radius:4px;color:#93C3EE;font-style:normal;font-weight:700;">[WHAT problem]</span>
+        <span style="color:rgba(255,255,255,0.7);"> in </span>
+        <span style="background:rgba(27,122,59,0.4);padding:2px 6px;border-radius:4px;color:#7ECFA0;font-style:normal;font-weight:700;">[WHERE/WHEN context]</span>
+        <span style="color:rgba(255,255,255,0.7);">, resulting in </span>
+        <span style="background:rgba(192,57,43,0.4);padding:2px 6px;border-radius:4px;color:#EF9A9A;font-style:normal;font-weight:700;">[measurable impact]</span>
+        <span style="color:rgba(255,255,255,0.7);">. Despite </span>
+        <span style="background:rgba(107,63,160,0.4);padding:2px 6px;border-radius:4px;color:#CE93D8;font-style:normal;font-weight:700;">[previous attempts]</span>
+        <span style="color:rgba(255,255,255,0.7);">, the problem </span>
+        <span style="color:#fff;font-weight:700;">persists because [underlying gap].</span>
+      </div>
+    </div>
+
+    <!-- Before/After examples -->
+    <div style="font-size:12px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;"><span class="lang-en">Before & After — Reframing in Action</span><span class="lang-bm">Sebelum & Selepas — Pembingkaian Semula dalam Tindakan</span></div>
+
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <!-- Example 1 -->
+      <div style="border:1.5px solid #e0e8f4;border-radius:8px;overflow:hidden;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;">
+          <div style="padding:12px 14px;background:#fef2f2;border-right:1px solid #e0e8f4;">
+            <div style="font-size:10px;font-weight:800;color:var(--red);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">❌ <span class="lang-en">Weak</span><span class="lang-bm">Lemah</span></div>
+            <div style="font-size:13px;color:var(--txt);line-height:1.6;font-style:italic;">"<span class="lang-en">Staff attendance at training is low.</span><span class="lang-bm">Kehadiran kakitangan ke latihan adalah rendah.</span>"</div>
+          </div>
+          <div style="padding:12px 14px;background:#f0fdf4;">
+            <div style="font-size:10px;font-weight:800;color:var(--grn);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">✅ <span class="lang-en">Strong</span><span class="lang-bm">Kuat</span></div>
+            <div style="font-size:13px;color:var(--txt);line-height:1.6;font-style:italic;">"<span class="lang-en">HR officers in Sector B attend fewer than 40% of mandatory training sessions (2023–2024), resulting in compliance gaps, because training is scheduled during peak service hours with no replacement cover.</span><span class="lang-bm">Pegawai HR di Sektor B menghadiri kurang daripada 40% sesi latihan wajib (2023–2024), mengakibatkan jurang pematuhan, kerana latihan dijadualkan semasa waktu perkhidmatan puncak tanpa pengganti.</span>"</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Example 2 -->
+      <div style="border:1.5px solid #e0e8f4;border-radius:8px;overflow:hidden;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;">
+          <div style="padding:12px 14px;background:#fef2f2;border-right:1px solid #e0e8f4;">
+            <div style="font-size:10px;font-weight:800;color:var(--red);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">❌ <span class="lang-en">Weak</span><span class="lang-bm">Lemah</span></div>
+            <div style="font-size:13px;color:var(--txt);line-height:1.6;font-style:italic;">"<span class="lang-en">Communication in our department is poor.</span><span class="lang-bm">Komunikasi dalam jabatan kami adalah lemah.</span>"</div>
+          </div>
+          <div style="padding:12px 14px;background:#f0fdf4;">
+            <div style="font-size:10px;font-weight:800;color:var(--grn);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">✅ <span class="lang-en">Strong</span><span class="lang-bm">Kuat</span></div>
+            <div style="font-size:13px;color:var(--txt);line-height:1.6;font-style:italic;">"<span class="lang-en">Front-line staff in the Registrar's Office miss critical deadline reminders at least twice a month because announcements are issued only via email, which 60% of frontline staff do not check during service hours.</span><span class="lang-bm">Kakitangan barisan hadapan di Pejabat Pendaftar terlepas peringatan tarikh akhir kritikal sekurang-kurangnya dua kali sebulan kerana pengumuman hanya dihantar melalui e-mel, yang 60% kakitangan tidak semak semasa waktu perkhidmatan.</span>"</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Example 3 -->
+      <div style="border:1.5px solid #e0e8f4;border-radius:8px;overflow:hidden;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;">
+          <div style="padding:12px 14px;background:#fef2f2;border-right:1px solid #e0e8f4;">
+            <div style="font-size:10px;font-weight:800;color:var(--red);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">❌ <span class="lang-en">Contains solution</span><span class="lang-bm">Mengandungi penyelesaian</span></div>
+            <div style="font-size:13px;color:var(--txt);line-height:1.6;font-style:italic;">"<span class="lang-en">We need a new system to track leave applications because the current process is confusing.</span><span class="lang-bm">Kami memerlukan sistem baharu untuk menjejak permohonan cuti kerana proses semasa mengelirukan.</span>"</div>
+          </div>
+          <div style="padding:12px 14px;background:#f0fdf4;">
+            <div style="font-size:10px;font-weight:800;color:var(--grn);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">✅ <span class="lang-en">Problem-only</span><span class="lang-bm">Hanya masalah</span></div>
+            <div style="font-size:13px;color:var(--txt);line-height:1.6;font-style:italic;">"<span class="lang-en">Leave processing for 200+ staff takes an average of 12 working days — 3× longer than the SOP target — causing staffing gaps and HR overtime, because approval steps are undocumented and vary by supervisor.</span><span class="lang-bm">Pemprosesan cuti untuk 200+ kakitangan mengambil purata 12 hari bekerja — 3× lebih lama daripada sasaran SOP — menyebabkan jurang kakitangan dan lebih masa HR, kerana langkah kelulusan tidak didokumentasikan dan berbeza mengikut penyelia.</span>"</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 4: Malaysian Case Studies -->
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">📖</span> <span class="lang-en">Evidence — When Reframing Changed Everything</span><span class="lang-bm">Bukti — Apabila Pembingkaian Semula Mengubah Segalanya</span></div>
+
+    <div class="case-study">
+      <div class="cs-header">Kajian Kes — <span class="cs-org">KPM · Reframing School Dropout</span></div>
+      <div class="cs-body">
+        <span class="lang-en">The Ministry of Education's initial framing: <em>"Students are dropping out of school."</em> After structured problem analysis, the real problem emerged: <em>"Students in B40 families in rural Sabah and Sarawak disengage by Form 2 because transport costs and irregular income make daily attendance economically impossible for their households."</em> This reframe redirected the solution from disciplinary action toward targeted financial assistance and boarding school expansion — reducing dropout rates in affected zones by over <strong>30%</strong> within three years.</span>
+        <span class="lang-bm">Pembingkaian awal Kementerian Pendidikan Malaysia: <em>"Pelajar gugur sekolah."</em> Selepas analisis masalah berstruktur, masalah sebenar muncul: <em>"Pelajar dalam keluarga B40 di luar bandar Sabah dan Sarawak keluar pada Tingkatan 2 kerana kos pengangkutan dan pendapatan tidak tetap menjadikan kehadiran harian mustahil secara ekonomi."</em> Pembingkaian semula ini mengalihkan penyelesaian daripada tindakan tatatertib kepada bantuan kewangan yang disasarkan — mengurangkan kadar keciciran lebih <strong>30%</strong> dalam tiga tahun.</span>
+
+        <!-- SVG: Reframing flow -->
+        <svg viewBox="0 0 500 70" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif" style="width:100%;margin:12px 0 4px;display:block;">
+          <rect x="2" y="10" width="140" height="50" rx="8" fill="#C0392B" opacity="0.9"/>
+          <text x="72" y="30" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">SYMPTOM FRAMING</text>
+          <text x="72" y="44" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.85)">"Students drop out"</text>
+          <text x="72" y="56" text-anchor="middle" font-size="7.5" fill="rgba(255,255,255,0.7)">→ Disciplinary response</text>
+
+          <polygon points="158,35 148,28 148,42" fill="#D4870A"/>
+          <text x="176" y="39" text-anchor="middle" font-size="18" fill="#D4870A">⟳</text>
+
+          <rect x="196" y="10" width="140" height="50" rx="8" fill="#1E3A5F" opacity="0.9"/>
+          <text x="266" y="30" text-anchor="middle" font-size="9" font-weight="800" fill="#F5A623">5W1H ANALYSIS</text>
+          <text x="266" y="44" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.85)">WHO + WHAT + WHERE + WHY</text>
+          <text x="266" y="56" text-anchor="middle" font-size="7.5" fill="rgba(255,255,255,0.7)">Evidence-based framing</text>
+
+          <polygon points="352,35 342,28 342,42" fill="#D4870A"/>
+
+          <rect x="358" y="10" width="140" height="50" rx="8" fill="#1B7A3B" opacity="0.9"/>
+          <text x="428" y="30" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">REAL PROBLEM</text>
+          <text x="428" y="44" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.85)">Economic barrier to attendance</text>
+          <text x="428" y="56" text-anchor="middle" font-size="7.5" fill="rgba(255,255,255,0.7)">→ Targeted, effective solution</text>
+        </svg>
+
+        <div class="cs-insight"><span class="lang-en">The right problem statement points directly to the right solution space.</span><span class="lang-bm">Pernyataan masalah yang betul menunjuk terus ke ruang penyelesaian yang betul.</span></div>
+        <div class="cs-discussion"><span class="lang-en">Discussion: In your own organisation, what "solutions" have been tried repeatedly without results — and what might the real problem actually be?</span><span class="lang-bm">Perbincangan: Dalam organisasi anda, apakah "penyelesaian" yang telah dicuba berulang kali tanpa hasil — dan apakah masalah sebenarnya?</span></div>
+      </div>
+    </div>
+
+    <div class="case-study">
+      <div class="cs-header">Kajian Kes — <span class="cs-org">Stanford d.school · The Wallet Project</span></div>
+      <div class="cs-body">
+        <span class="lang-en">Stanford's design thinking exercise asks teams to redesign a partner's wallet. Teams that interviewed users before sketching created designs <strong>4× more likely to be adopted</strong> than those who went straight to sketching. The act of deep questioning — asking WHO really uses this, WHAT frustrates them, and WHY they carry what they carry — changed <em>what problem they were actually solving</em>. Most teams that skipped the questioning designed a "better wallet" for their own assumptions, not for their partner's real life.</span>
+        <span class="lang-bm">Latihan pemikiran reka bentuk Stanford meminta pasukan mereka bentuk semula dompet rakan kongsi. Pasukan yang menemu ramah pengguna sebelum melukis mencipta reka bentuk <strong>4× lebih berkemungkinan diterima pakai</strong> berbanding yang terus melukis. Tindakan bertanya secara mendalam — bertanya SIAPA yang benar-benar menggunakannya, APA yang mengecewakan mereka, dan MENGAPA mereka membawa apa yang mereka bawa — mengubah <em>masalah yang sebenarnya mereka selesaikan</em>.</span>
+        <div class="cs-insight"><span class="lang-en">Asking better questions is itself the first step of problem-solving.</span><span class="lang-bm">Bertanya soalan yang lebih baik adalah langkah pertama penyelesaian masalah itu sendiri.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 5: Common Mistakes — Animated Facilitator Reveal -->
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">⚠️</span> <span class="lang-en">Common Mistakes in Problem Framing</span><span class="lang-bm">Kesilapan Lazim dalam Pembingkaian Masalah</span></div>
+
+    <!-- Facilitator control bar -->
+    <div class="cm-ctrl">
+      <button class="cm-reveal-btn" id="cm-reveal-btn" onclick="cmRevealNext()">
+        <span class="lang-en">▶ Reveal next (1 of 6)</span><span class="lang-bm">▶ Dedah seterusnya (1 daripada 6)</span>
+      </button>
+      <div class="cm-prog-wrap"><div class="cm-prog-fill" id="cm-prog-fill"></div></div>
+      <div class="cm-counter" id="cm-counter">0 / 6</div>
+      <button class="cm-reset-btn" id="cm-reset-btn" onclick="cmReset()" style="display:none">
+        <span class="lang-en">↺ Reset</span><span class="lang-bm">↺ Mula semula</span>
+      </button>
+      <div class="cm-hint"><span class="lang-en">Discuss each point with your group before clicking.</span><span class="lang-bm">Bincangkan setiap perkara dengan kumpulan anda sebelum mengklik.</span></div>
+    </div>
+
+    <!-- Items — hidden until revealed one by one -->
+    <div class="cm-items">
+
+      <!-- 1 ❌ Embedding a solution -->
+      <div class="cm-item cm-dont" id="cm-item-0">
+        <div class="cm-head">
+          <div class="cm-ico">❌</div>
+          <div class="cm-lbl"><span class="lang-en">Embedding a solution</span><span class="lang-bm">Menyematkan penyelesaian</span></div>
+        </div>
+        <div class="cm-quote"><span class="lang-en">"We need to buy new software to fix our data problem."</span><span class="lang-bm">"Kami perlu membeli perisian baharu untuk menyelesaikan masalah data kami."</span></div>
+        <div class="cm-why"><span class="lang-en">This locks you into one solution before you have understood the problem. What if the real issue is a process, not a tool?</span><span class="lang-bm">Ini mengunci anda kepada satu penyelesaian sebelum anda memahami masalah. Bagaimana jika isu sebenar adalah proses, bukan alat?</span></div>
+      </div>
+
+      <!-- 2 ❌ Describing only a symptom -->
+      <div class="cm-item cm-dont" id="cm-item-1">
+        <div class="cm-head">
+          <div class="cm-ico">❌</div>
+          <div class="cm-lbl"><span class="lang-en">Describing only a symptom</span><span class="lang-bm">Hanya menerangkan simptom</span></div>
+        </div>
+        <div class="cm-quote"><span class="lang-en">"Staff are stressed."</span><span class="lang-bm">"Kakitangan tertekan."</span></div>
+        <div class="cm-why"><span class="lang-en">This tells us something is wrong but nothing about what, where, in whom, or when. Dig one level deeper using 5W1H.</span><span class="lang-bm">Ini memberitahu kita ada yang tidak kena tetapi tiada maklumat tentang apa, di mana, siapa, atau bila. Galilah satu peringkat lebih dalam menggunakan 5W1H.</span></div>
+      </div>
+
+      <!-- 3 ❌ Being too broad -->
+      <div class="cm-item cm-dont" id="cm-item-2">
+        <div class="cm-head">
+          <div class="cm-ico">❌</div>
+          <div class="cm-lbl"><span class="lang-en">Being too broad</span><span class="lang-bm">Terlalu umum / luas</span></div>
+        </div>
+        <div class="cm-quote"><span class="lang-en">"Communication in our organisation is poor."</span><span class="lang-bm">"Komunikasi dalam organisasi kami lemah."</span></div>
+        <div class="cm-why"><span class="lang-en">A problem this wide cannot be solved — it can only be studied indefinitely. Narrow it: which communication, between whom, in which process, and over what period?</span><span class="lang-bm">Masalah seluas ini tidak boleh diselesaikan — ia hanya boleh dikaji tanpa henti. Sempitkan: komunikasi yang mana, antara siapa, dalam proses yang mana, dan dalam tempoh berapa?</span></div>
+      </div>
+
+      <!-- 4 ❌ Assigning blame -->
+      <div class="cm-item cm-dont" id="cm-item-3">
+        <div class="cm-head">
+          <div class="cm-ico">❌</div>
+          <div class="cm-lbl"><span class="lang-en">Assigning blame</span><span class="lang-bm">Menyalahkan pihak tertentu</span></div>
+        </div>
+        <div class="cm-quote"><span class="lang-en">"The finance team is the problem."</span><span class="lang-bm">"Pasukan kewangan adalah masalahnya."</span></div>
+        <div class="cm-why"><span class="lang-en">Problem statements describe a <em>situation</em>, not a person or department. Blame closes minds; a neutral statement opens them. Focus on what happens, not who caused it.</span><span class="lang-bm">Pernyataan masalah menerangkan sebuah <em>situasi</em>, bukan orang atau jabatan. Menyalahkan menutup minda; kenyataan neutral membukanya. Fokus pada apa yang berlaku, bukan siapa yang menyebabkannya.</span></div>
+      </div>
+
+      <!-- 5 ✅ Write for a stranger -->
+      <div class="cm-item cm-do" id="cm-item-4">
+        <div class="cm-head">
+          <div class="cm-ico">✅</div>
+          <div class="cm-lbl"><span class="lang-en">Write for a stranger</span><span class="lang-bm">Tulis untuk orang luar</span></div>
+        </div>
+        <div class="cm-tip"><span class="lang-en">A strong problem statement can be read by someone with <strong>zero background</strong> in your organisation and they will immediately understand the gap, who it affects, the context, and why it persists — with no follow-up questions needed.</span><span class="lang-bm">Pernyataan masalah yang kukuh boleh dibaca oleh seseorang yang <strong>tiada latar belakang</strong> dalam organisasi anda dan mereka akan segera memahami jurang, siapa yang terjejas, konteks, dan mengapa ia berterusan — tanpa perlu mana-mana soalan lanjutan.</span></div>
+      </div>
+
+      <!-- 6 ✅ Include a measurable baseline -->
+      <div class="cm-item cm-do" id="cm-item-5">
+        <div class="cm-head">
+          <div class="cm-ico">✅</div>
+          <div class="cm-lbl"><span class="lang-en">Include a measurable baseline</span><span class="lang-bm">Sertakan garis dasar yang boleh diukur</span></div>
+        </div>
+        <div class="cm-tip"><span class="lang-en">A number, percentage, or frequency anchors the problem in reality and makes success measurable. Compare: <em>"Attendance is low"</em> vs <em>"Attendance has been below 40% for three consecutive programmes in Q3 2026."</em> — only the second one tells you when you have solved it.</span><span class="lang-bm">Nombor, peratusan, atau kekerapan mengikat masalah kepada realiti dan menjadikan kejayaan boleh diukur. Bandingkan: <em>"Kehadiran rendah"</em> vs <em>"Kehadiran di bawah 40% untuk tiga program berturut-turut pada S3 2026."</em> — hanya yang kedua memberitahu anda bila masalah telah diselesaikan.</span></div>
+      </div>
+
+    </div><!-- /cm-items -->
+  </div>
+
+  <!-- CARD 6: Wrong Problem Table -->
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">🎯</span> <span class="lang-en">What Happens When You Solve the Wrong Problem — Efficiently?</span><span class="lang-bm">Apa Berlaku Apabila Anda Menyelesaikan Masalah Yang Salah — Dengan Cekap?</span></div>
+
+    <div style="background:var(--navy);border-radius:10px;padding:16px 20px;margin-bottom:18px;">
+      <p style="font-size:14px;color:rgba(255,255,255,.85);line-height:1.65;margin:0;">
+        <span class="lang-en">Efficiency without accuracy is wasted effort. The six situations below are common in Malaysian public institutions. Each one was "solved" — but the problem kept coming back. <strong style="color:var(--gold-lt);">Discussion:</strong> Before you reveal the actual problem, talk to your neighbour — what do <em>you</em> think the real issue might be?</span>
+        <span class="lang-bm">Kecekapan tanpa ketepatan adalah usaha yang sia-sia. Enam situasi di bawah adalah biasa dalam institusi awam Malaysia. Setiap satu telah "diselesaikan" — tetapi masalah terus berulang. <strong style="color:var(--gold-lt);">Perbincangan:</strong> Sebelum anda mendedahkan masalah sebenar, berbincanglah dengan rakan sebelah anda — apakah yang anda fikir isu sebenarnya?</span>
+      </p>
+    </div>
+
+    <!-- Desktop table, mobile cards -->
+    <div class="wrp-table">
+      <table class="wrong-tbl">
+        <thead>
+          <tr>
+            <th style="width:18%"><span class="lang-en">Situation</span><span class="lang-bm">Situasi</span></th>
+            <th style="width:24%"><span class="lang-en">What people think the problem is</span><span class="lang-bm">Apa yang orang fikir masalahnya</span></th>
+            <th style="width:26%"><span class="lang-en">What they do efficiently</span><span class="lang-bm">Apa yang dilakukan dengan cekap</span></th>
+            <th style="width:32%">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <span><span class="lang-en">What the actual problem might be</span><span class="lang-bm">Apakah masalah sebenarnya</span></span>
+                <button class="reveal-all-btn" id="reveal-all-btn" onclick="toggleAllReveals()">
+                  <span class="lang-en">Reveal all</span><span class="lang-bm">Dedah semua</span>
+                </button>
+              </div>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="wrong-tbl-body">
+          <!-- Row 1 -->
+          <tr>
+            <td class="wt-sit"><strong><span class="lang-en">1. Long cafeteria queue</span><span class="lang-bm">1. Barisan kafeteria yang panjang</span></strong></td>
+            <td class="wt-think"><span class="lang-en">The cafeteria has too few cashiers.</span><span class="lang-bm">Kafeteria mempunyai terlalu sedikit juruwang.</span></td>
+            <td class="wt-do"><span class="lang-en">Add two more cashiers.</span><span class="lang-bm">Tambah dua juruwang lagi.</span></td>
+            <td class="wt-real">
+              <div class="reveal-wrap">
+                <div class="reveal-hidden" id="r1">
+                  <span class="lang-en">Food preparation or payment processing is the real bottleneck.</span>
+                  <span class="lang-bm">Penyediaan makanan atau pemprosesan pembayaran adalah kesesakan sebenar.</span>
+                </div>
+                <button class="reveal-btn" onclick="reveal('r1',this)"><span class="lang-en">💡 Reveal</span><span class="lang-bm">💡 Dedah</span></button>
+              </div>
+            </td>
+          </tr>
+          <!-- Row 2 -->
+          <tr>
+            <td class="wt-sit"><strong><span class="lang-en">2. Low programme attendance</span><span class="lang-bm">2. Kehadiran program yang rendah</span></strong></td>
+            <td class="wt-think"><span class="lang-en">Staff are not interested in training.</span><span class="lang-bm">Kakitangan tidak berminat dengan latihan.</span></td>
+            <td class="wt-do"><span class="lang-en">Spend more money on promotion and send more reminders.</span><span class="lang-bm">Belanjakan lebih banyak wang untuk promosi dan hantar lebih banyak peringatan.</span></td>
+            <td class="wt-real">
+              <div class="reveal-wrap">
+                <div class="reveal-hidden" id="r2">
+                  <span class="lang-en">Programme timing clashes with teaching, meetings or other commitments.</span>
+                  <span class="lang-bm">Masa program bercanggah dengan pengajaran, mesyuarat atau komitmen lain.</span>
+                </div>
+                <button class="reveal-btn" onclick="reveal('r2',this)"><span class="lang-en">💡 Reveal</span><span class="lang-bm">💡 Dedah</span></button>
+              </div>
+            </td>
+          </tr>
+          <!-- Row 3 -->
+          <tr>
+            <td class="wt-sit"><strong><span class="lang-en">3. Student complaints</span><span class="lang-bm">3. Aduan pelajar</span></strong></td>
+            <td class="wt-think"><span class="lang-en">Students do not read announcements.</span><span class="lang-bm">Pelajar tidak membaca pengumuman.</span></td>
+            <td class="wt-do"><span class="lang-en">Send more WhatsApp messages and emails.</span><span class="lang-bm">Hantar lebih banyak mesej WhatsApp dan e-mel.</span></td>
+            <td class="wt-real">
+              <div class="reveal-wrap">
+                <div class="reveal-hidden" id="r3">
+                  <span class="lang-en">Information is unclear, inconsistent or difficult to find.</span>
+                  <span class="lang-bm">Maklumat tidak jelas, tidak konsisten atau sukar dicari.</span>
+                </div>
+                <button class="reveal-btn" onclick="reveal('r3',this)"><span class="lang-en">💡 Reveal</span><span class="lang-bm">💡 Dedah</span></button>
+              </div>
+            </td>
+          </tr>
+          <!-- Row 4 -->
+          <tr>
+            <td class="wt-sit"><strong><span class="lang-en">4. Full campus parking</span><span class="lang-bm">4. Tempat letak kereta penuh</span></strong></td>
+            <td class="wt-think"><span class="lang-en">There are insufficient parking spaces.</span><span class="lang-bm">Terdapat ruang letak kereta yang tidak mencukupi.</span></td>
+            <td class="wt-do"><span class="lang-en">Propose building another car park.</span><span class="lang-bm">Cadangkan pembinaan kawasan letak kereta baharu.</span></td>
+            <td class="wt-real">
+              <div class="reveal-wrap">
+                <div class="reveal-hidden" id="r4">
+                  <span class="lang-en">Poor parking allocation or inefficient use of existing spaces.</span>
+                  <span class="lang-bm">Peruntukan tempat letak kereta yang lemah atau penggunaan ruang sedia ada yang tidak cekap.</span>
+                </div>
+                <button class="reveal-btn" onclick="reveal('r4',this)"><span class="lang-en">💡 Reveal</span><span class="lang-bm">💡 Dedah</span></button>
+              </div>
+            </td>
+          </tr>
+          <!-- Row 5 -->
+          <tr>
+            <td class="wt-sit"><strong><span class="lang-en">5. Slow administrative process</span><span class="lang-bm">5. Proses pentadbiran yang lambat</span></strong></td>
+            <td class="wt-think"><span class="lang-en">Staff are not working fast enough.</span><span class="lang-bm">Kakitangan tidak bekerja cukup pantas.</span></td>
+            <td class="wt-do"><span class="lang-en">Introduce stricter deadlines and performance monitoring.</span><span class="lang-bm">Perkenalkan tarikh akhir yang lebih ketat dan pemantauan prestasi.</span></td>
+            <td class="wt-real">
+              <div class="reveal-wrap">
+                <div class="reveal-hidden" id="r5">
+                  <span class="lang-en">The process involves unnecessary approval stages and duplicated paperwork.</span>
+                  <span class="lang-bm">Proses ini melibatkan peringkat kelulusan yang tidak perlu dan pertindihan kertas kerja.</span>
+                </div>
+                <button class="reveal-btn" onclick="reveal('r5',this)"><span class="lang-en">💡 Reveal</span><span class="lang-bm">💡 Dedah</span></button>
+              </div>
+            </td>
+          </tr>
+          <!-- Row 6 -->
+          <tr>
+            <td class="wt-sit"><strong><span class="lang-en">6. Poor meeting participation</span><span class="lang-bm">6. Penyertaan mesyuarat yang lemah</span></strong></td>
+            <td class="wt-think"><span class="lang-en">Staff are not interested in contributing.</span><span class="lang-bm">Kakitangan tidak berminat untuk menyumbang.</span></td>
+            <td class="wt-do"><span class="lang-en">Introduce compulsory attendance and longer discussion sessions.</span><span class="lang-bm">Perkenalkan kehadiran wajib dan sesi perbincangan yang lebih lama.</span></td>
+            <td class="wt-real">
+              <div class="reveal-wrap">
+                <div class="reveal-hidden" id="r6">
+                  <span class="lang-en">Participants do not receive meeting materials in advance or feel their input is not considered.</span>
+                  <span class="lang-bm">Peserta tidak menerima bahan mesyuarat lebih awal atau berasa sumbangan mereka tidak dipertimbangkan.</span>
+                </div>
+                <button class="reveal-btn" onclick="reveal('r6',this)"><span class="lang-en">💡 Reveal</span><span class="lang-bm">💡 Dedah</span></button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Mobile cards (shown below 640px) -->
+    <div class="wrong-mobile" id="wrong-mobile">
+      <!-- JS renders these on small screens -->
+    </div>
+
+    <div class="tip-box" style="margin-top:16px;"><span class="lang-en">Notice the pattern: in every case, the "efficient" solution addresses what <em>looks</em> like the problem — not what <em>causes</em> it. The 5W1H tool you just learned is what separates these two.</span><span class="lang-bm">Perhatikan coraknya: dalam setiap kes, penyelesaian "cekap" menangani apa yang <em>kelihatan</em> seperti masalah — bukan apa yang <em>menyebabkannya</em>. Alat 5W1H yang anda baru pelajari itulah yang memisahkan kedua-duanya.</span></div>
+  </div>
+
+  <!-- CARD 7: Activity 2 — Full Interactive -->
+  <div class="card" id="act2-card">
+    <div class="card-title"><span class="ct-icon">🔍</span> <span class="lang-en">Activity 2 — The Mystery Case: Frame the Real Problem</span><span class="lang-bm">Aktiviti 2 — Kes Misteri: Bingkaikan Masalah Sebenar</span></div>
+
+    <!-- Instructions -->
+    <div style="background:#f0f7ff;border:1.5px solid #c8d8f0;border-radius:8px;padding:14px 18px;margin-bottom:20px;">
+      <div style="font-size:11px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:1px;margin-bottom:7px;">📌 <span class="lang-en">How this works</span><span class="lang-bm">Cara kerja aktiviti ini</span></div>
+      <ol style="font-size:13.5px;color:var(--txt);line-height:1.9;padding-left:20px;margin:0;">
+        <li><span class="lang-en"><strong>Pick one mystery case</strong> to investigate — your facilitator may assign one to you.</span><span class="lang-bm"><strong>Pilih satu kes misteri</strong> untuk disiasat — fasilitator anda mungkin menugaskan satu kepada anda.</span></li>
+        <li><span class="lang-en"><strong>Apply 5W1H</strong> to uncover what is really happening beneath the surface.</span><span class="lang-bm"><strong>Gunakan 5W1H</strong> untuk mendedahkan apa yang sebenarnya berlaku di bawah permukaan.</span></li>
+        <li><span class="lang-en"><strong>Build your problem statement</strong> using the formula — keep it precise and evidence-based.</span><span class="lang-bm"><strong>Bina pernyataan masalah anda</strong> menggunakan formula — pastikan tepat dan berasaskan bukti.</span></li>
+        <li><span class="lang-en"><strong>Submit</strong> to share your analysis with the facilitator.</span><span class="lang-bm"><strong>Hantar</strong> untuk berkongsi analisis anda dengan fasilitator.</span></li>
+      </ol>
+    </div>
+
+    <!-- STEP 1: Pick a case -->
+    <div class="act2-step-header">
+      <div class="act2-step-num">1</div>
+      <div>
+        <div class="act2-step-title"><span class="lang-en">Pick your mystery case</span><span class="lang-bm">Pilih kes misteri anda</span></div>
+        <div class="act2-step-sub"><span class="lang-en">Ten cases from UMPSA campus life — each one hides a deeper problem waiting to be found.</span><span class="lang-bm">Sepuluh kes dari kehidupan kampus UMPSA — setiap satu menyembunyikan masalah yang lebih mendalam.</span></div>
+      </div>
+    </div>
+
+    <div class="act2-cases-grid" id="act2-cases-grid"></div>
+
+    <!-- STEP 2 & 3: Analysis + Formula (shown after case selected) -->
+    <div class="act2-analysis" id="act2-analysis">
+
+      <!-- Selected case banner -->
+      <div class="act2-banner" id="act2-banner"></div>
+
+      <!-- STEP 2: 5W1H -->
+      <div class="act2-step-header" style="margin-top:22px;">
+        <div class="act2-step-num">2</div>
+        <div>
+          <div class="act2-step-title"><span class="lang-en">Apply 5W1H — What is really happening?</span><span class="lang-bm">Gunakan 5W1H — Apa yang sebenarnya berlaku?</span></div>
+          <div class="act2-step-sub"><span class="lang-en">Work through each dimension carefully before writing your problem statement.</span><span class="lang-bm">Lalui setiap dimensi dengan teliti sebelum menulis pernyataan masalah anda.</span></div>
+        </div>
+      </div>
+
+      <div class="act2-5w-grid">
+        <div class="act2-dim">
+          <div class="act2-dim-head">
+            <div class="act2-dim-key" style="background:#1A5276;">WHO</div>
+            <div>
+              <div class="act2-dim-q"><span class="lang-en">Who is affected? Who might be causing or contributing to it?</span><span class="lang-bm">Siapa yang terjejas? Siapa yang mungkin menyebabkan atau menyumbang kepadanya?</span></div>
+              <div class="act2-dim-hint"><span class="lang-en">Think about different groups — students, staff, specific units, management.</span><span class="lang-bm">Fikirkan kumpulan berbeza — pelajar, kakitangan, unit tertentu, pengurusan.</span></div>
+            </div>
+          </div>
+          <textarea class="act2-ta" id="act2-who" placeholder="e.g. Front-line HR officers, their supervisors, and the HR Manager who reviews outputs…" oninput="act2AutoSave('who',this.value)" rows="3"></textarea>
+        </div>
+        <div class="act2-dim">
+          <div class="act2-dim-head">
+            <div class="act2-dim-key" style="background:#1E5799;">WHAT</div>
+            <div>
+              <div class="act2-dim-q"><span class="lang-en">What exactly is happening? What observable evidence or data tells you this is a problem?</span><span class="lang-bm">Apa yang berlaku sebenarnya? Apakah bukti atau data yang menunjukkan ini adalah masalah?</span></div>
+              <div class="act2-dim-hint"><span class="lang-en">What is the measurable gap between what should happen and what does happen?</span><span class="lang-bm">Apakah jurang yang boleh diukur antara apa yang sepatutnya berlaku dan apa yang berlaku?</span></div>
+            </div>
+          </div>
+          <textarea class="act2-ta" id="act2-what" placeholder="e.g. Attendance rate is 35% — 65 percentage points below the registration rate across the last 4 programmes…" oninput="act2AutoSave('what',this.value)" rows="3"></textarea>
+        </div>
+        <div class="act2-dim">
+          <div class="act2-dim-head">
+            <div class="act2-dim-key" style="background:#1A7A3B;">WHEN</div>
+            <div>
+              <div class="act2-dim-q"><span class="lang-en">When does it occur? Is it at a specific time, day, or during a certain period?</span><span class="lang-bm">Bilakah ia berlaku? Adakah pada masa, hari, atau tempoh tertentu?</span></div>
+              <div class="act2-dim-hint"><span class="lang-en">Look for patterns — daily, weekly, at peak hours, or only during certain conditions?</span><span class="lang-bm">Cari corak — setiap hari, mingguan, waktu puncak, atau hanya dalam keadaan tertentu?</span></div>
+            </div>
+          </div>
+          <textarea class="act2-ta" id="act2-when" placeholder="e.g. Consistently across all three programmes held this year, all scheduled on Monday mornings…" oninput="act2AutoSave('when',this.value)" rows="3"></textarea>
+        </div>
+        <div class="act2-dim">
+          <div class="act2-dim-head">
+            <div class="act2-dim-key" style="background:#7D3C98;">WHERE</div>
+            <div>
+              <div class="act2-dim-q"><span class="lang-en">Where does it manifest? Which location, department, system, or process?</span><span class="lang-bm">Di manakah ia berlaku? Lokasi, jabatan, sistem, atau proses yang mana?</span></div>
+              <div class="act2-dim-hint"><span class="lang-en">Is it specific to one area or widespread? A localised problem may need a very different solution.</span><span class="lang-bm">Adakah ia khusus di satu kawasan atau meluas? Masalah setempat mungkin memerlukan penyelesaian berbeza.</span></div>
+            </div>
+          </div>
+          <textarea class="act2-ta" id="act2-where" placeholder="e.g. All programmes run by the HR Unit — does not appear to affect other faculties or units…" oninput="act2AutoSave('where',this.value)" rows="3"></textarea>
+        </div>
+        <div class="act2-dim">
+          <div class="act2-dim-head">
+            <div class="act2-dim-key" style="background:#A93226;">WHY</div>
+            <div>
+              <div class="act2-dim-q"><span class="lang-en">Why does it matter? What are the consequences if the problem stays unresolved?</span><span class="lang-bm">Mengapa ini penting? Apakah akibatnya jika masalah ini tidak diselesaikan?</span></div>
+              <div class="act2-dim-hint"><span class="lang-en">Think about impact on people, processes, resources, and the institution's mission.</span><span class="lang-bm">Fikirkan kesan ke atas orang, proses, sumber, dan misi institusi.</span></div>
+            </div>
+          </div>
+          <textarea class="act2-ta" id="act2-why" placeholder="e.g. Training budget is wasted, compliance gaps increase, and staff miss development opportunities critical for promotion…" oninput="act2AutoSave('why',this.value)" rows="3"></textarea>
+        </div>
+        <div class="act2-dim">
+          <div class="act2-dim-head">
+            <div class="act2-dim-key" style="background:#C97119;">HOW</div>
+            <div>
+              <div class="act2-dim-q"><span class="lang-en">How has it been handled so far? What solutions have already been tried?</span><span class="lang-bm">Bagaimana ia diuruskan setakat ini? Apakah penyelesaian yang telah dicuba?</span></div>
+              <div class="act2-dim-hint"><span class="lang-en">What hasn't worked? Previous failed attempts are important clues about where the real problem lies.</span><span class="lang-bm">Apa yang tidak berkesan? Percubaan sebelumnya yang gagal adalah petunjuk tentang di mana masalah sebenar berada.</span></div>
+            </div>
+          </div>
+          <textarea class="act2-ta" id="act2-how" placeholder="e.g. Reminder emails sent 1 week and 1 day before — attendance did not improve. Venue was changed — no effect…" oninput="act2AutoSave('how',this.value)" rows="3"></textarea>
+        </div>
+      </div>
+
+      <!-- STEP 3: Problem Statement Formula -->
+      <div class="act2-step-header" style="margin-top:22px;">
+        <div class="act2-step-num">3</div>
+        <div>
+          <div class="act2-step-title"><span class="lang-en">Build your problem statement</span><span class="lang-bm">Bina pernyataan masalah anda</span></div>
+          <div class="act2-step-sub"><span class="lang-en">Synthesise your 5W1H answers into one precise, evidence-based sentence.</span><span class="lang-bm">Sintesis jawapan 5W1H anda menjadi satu ayat yang tepat dan berasaskan bukti.</span></div>
+        </div>
+      </div>
+
+      <div class="ps-builder">
+        <div class="ps-formula lang-en">
+          The problem is&nbsp;<input class="ps-blank" id="ps-b1-en" placeholder="describe the gap…" oninput="act2AutoSave('ps_b1',this.value)">&nbsp;affecting&nbsp;<input class="ps-blank" id="ps-b2-en" placeholder="who…" oninput="act2AutoSave('ps_b2',this.value)">&nbsp;during&nbsp;<input class="ps-blank" id="ps-b3-en" placeholder="when / where…" oninput="act2AutoSave('ps_b3',this.value)">&nbsp;because&nbsp;<input class="ps-blank" id="ps-b4-en" placeholder="root cause…" oninput="act2AutoSave('ps_b4',this.value)">.
+        </div>
+        <div class="ps-formula lang-bm">
+          Masalah ini ialah&nbsp;<input class="ps-blank" id="ps-b1-bm" placeholder="terangkan jurang…" oninput="act2AutoSave('ps_b1',this.value)">&nbsp;yang memberi kesan kepada&nbsp;<input class="ps-blank" id="ps-b2-bm" placeholder="siapa…" oninput="act2AutoSave('ps_b2',this.value)">&nbsp;semasa&nbsp;<input class="ps-blank" id="ps-b3-bm" placeholder="bila / di mana…" oninput="act2AutoSave('ps_b3',this.value)">&nbsp;kerana&nbsp;<input class="ps-blank" id="ps-b4-bm" placeholder="punca akar…" oninput="act2AutoSave('ps_b4',this.value)">.
+        </div>
+        <div class="ps-note">💡 <span class="lang-en"><strong>Strong statement test:</strong> A stranger should read this and immediately understand the gap, who is affected, the context, and why the problem persists — without needing to ask you any questions.</span><span class="lang-bm"><strong>Ujian pernyataan kukuh:</strong> Orang luar sepatutnya membaca ini dan segera memahami jurang, siapa yang terjejas, konteks, dan mengapa masalah ini berterusan — tanpa perlu bertanya apa-apa soalan kepada anda.</span></div>
+      </div>
+
+      <!-- Submit -->
+      <div class="act2-submit-row">
+        <button class="act2-submit-btn" id="act2-submit-btn" onclick="act2Submit()">📤 <span class="lang-en">Submit my analysis</span><span class="lang-bm">Hantar analisis saya</span></button>
+        <span class="act2-save-note" id="act2-saved-note"></span>
+      </div>
+
+    </div><!-- /act2-analysis -->
+  </div><!-- /card act2 -->
+
+  
+          <div class="activity-tiers" id="activity-tiers">
+            <div class="tiers-intro">
+              <h3><span class="lang-en">🎯 Chapter 2 — Tiered Activities</span><span class="lang-bm">🎯 Bab 2 — Aktiviti Berperingkat</span></h3>
+              <p><span class="lang-en">Complete each tier to deepen your understanding. Each tier unlocks after the previous one.</span><span class="lang-bm">Lengkapkan setiap peringkat untuk memperdalam pemahaman anda. Setiap peringkat dibuka selepas yang sebelumnya.</span></p>
+            </div>
+
+            <!-- ── TIER 1: Quiz ── -->
+            <div class="activity-tier" id="tier-1">
+              <div class="tier-header" onclick="togglePanel('t1')">
+                <span class="tier-badge t1">T1</span>
+                <div class="tier-title">
+                  <strong><span class="lang-en">Knowledge Check — Quiz</span><span class="lang-bm">Semakan Pengetahuan — Kuiz</span></strong>
+                  <span class="tier-desc"><span class="lang-en">Test your understanding of key concepts</span><span class="lang-bm">Uji pemahaman anda tentang konsep utama</span></span>
+                </div>
+                <span id="t1-badge" class="tier-status-badge"></span>
+                <span class="tier-toggle">▶</span>
+              </div>
+              <div class="tier-panel" id="t1-panel" style="display:none">
+                <div class="quiz-container">
+
+            <div class="quiz-q" id="t1-q1">
+              <div class="quiz-q-num"><span class="lang-en">Question 1 of 4</span><span class="lang-bm">Soalan 1 daripada 4</span></div>
+              <div class="quiz-q-text"><span class="lang-en">What is the PRIMARY purpose of the <strong>5W1H framework</strong> in problem solving?</span><span class="lang-bm">Apakah tujuan UTAMA <strong>rangka kerja 5W1H</strong> dalam penyelesaian masalah?</span></div>
+              <div class="quiz-opts" id="t1-q1-opts">
+              <div class="quiz-opt" onclick="selectOpt('t1','q1',0)"><span class="opt-key">A</span><span class="lang-en">To generate as many solutions as possible in the shortest time.</span><span class="lang-bm">Untuk menjana sebanyak mungkin penyelesaian dalam masa yang paling singkat.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q1',1)"><span class="opt-key">B</span><span class="lang-en">To assign tasks to team members based on their area of expertise.</span><span class="lang-bm">Untuk menugaskan tugas kepada ahli pasukan berdasarkan bidang kepakaran mereka.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q1',2)"><span class="opt-key">C</span><span class="lang-en">To systematically explore every dimension of a problem through six key questions.</span><span class="lang-bm">Untuk meneroka setiap dimensi masalah secara sistematik melalui enam soalan utama.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q1',3)"><span class="opt-key">D</span><span class="lang-en">To evaluate the feasibility and cost of proposed solutions.</span><span class="lang-bm">Untuk menilai kebolehlaksanaan dan kos penyelesaian yang dicadangkan.</span></div>
+              </div>
+              <div class="quiz-feedback" id="t1-q1-fb"></div>
+            </div>
+            <div class="quiz-q" id="t1-q2">
+              <div class="quiz-q-num"><span class="lang-en">Question 2 of 4</span><span class="lang-bm">Soalan 2 daripada 4</span></div>
+              <div class="quiz-q-text"><span class="lang-en">Which two 5W1H questions should you answer <strong>FIRST</strong> when defining a problem?</span><span class="lang-bm">Dua soalan 5W1H manakah yang perlu anda jawab <strong>PERTAMA</strong> apabila mendefinisikan masalah?</span></div>
+              <div class="quiz-opts" id="t1-q2-opts">
+              <div class="quiz-opt" onclick="selectOpt('t1','q2',0)"><span class="opt-key">A</span><span class="lang-en">Why and How — to identify causes and solutions straight away.</span><span class="lang-bm">Mengapa dan Bagaimana — untuk mengenal pasti punca dan penyelesaian serta-merta.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q2',1)"><span class="opt-key">B</span><span class="lang-en">What and Who — to scope what is happening and who is affected before exploring causes.</span><span class="lang-bm">Apa dan Siapa — untuk menetapkan skop apa yang berlaku dan siapa yang terjejas sebelum meneroka punca.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q2',2)"><span class="opt-key">C</span><span class="lang-en">Where and When — to pinpoint the exact location and timing of the problem.</span><span class="lang-bm">Di mana dan Bila — untuk menentukan lokasi dan masa yang tepat bagi masalah.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q2',3)"><span class="opt-key">D</span><span class="lang-en">How and Where — to understand the process and location of the issue.</span><span class="lang-bm">Bagaimana dan Di mana — untuk memahami proses dan lokasi isu.</span></div>
+              </div>
+              <div class="quiz-feedback" id="t1-q2-fb"></div>
+            </div>
+            <div class="quiz-q" id="t1-q3">
+              <div class="quiz-q-num"><span class="lang-en">Question 3 of 4</span><span class="lang-bm">Soalan 3 daripada 4</span></div>
+              <div class="quiz-q-text"><span class="lang-en">Which 5W1H question is MOST useful for <strong>uncovering the root cause</strong> of a problem?</span><span class="lang-bm">Soalan 5W1H manakah yang PALING berguna untuk <strong>mendedahkan punca akar</strong> masalah?</span></div>
+              <div class="quiz-opts" id="t1-q3-opts">
+              <div class="quiz-opt" onclick="selectOpt('t1','q3',0)"><span class="opt-key">A</span><span class="lang-en">What — it describes the nature and scope of the problem.</span><span class="lang-bm">Apa — ia menerangkan sifat dan skop masalah.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q3',1)"><span class="opt-key">B</span><span class="lang-en">Where — it locates where the problem occurs most often.</span><span class="lang-bm">Di mana — ia mengenal pasti di mana masalah paling kerap berlaku.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q3',2)"><span class="opt-key">C</span><span class="lang-en">Why — when asked iteratively it reveals root causes rather than just symptoms.</span><span class="lang-bm">Mengapa — apabila ditanya secara berulang ia mendedahkan punca akar dan bukan sekadar gejala.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q3',3)"><span class="opt-key">D</span><span class="lang-en">When — it identifies the timing pattern and frequency of the problem.</span><span class="lang-bm">Bila — ia mengenal pasti corak masa dan kekerapan masalah.</span></div>
+              </div>
+              <div class="quiz-feedback" id="t1-q3-fb"></div>
+            </div>
+            <div class="quiz-q" id="t1-q4">
+              <div class="quiz-q-num"><span class="lang-en">Question 4 of 4</span><span class="lang-bm">Soalan 4 daripada 4</span></div>
+              <div class="quiz-q-text"><span class="lang-en">A project manager uses only "What" and "When" to define a problem. What is the MAIN risk?</span><span class="lang-bm">Seorang pengurus projek hanya menggunakan "Apa" dan "Bila" untuk mendefinisikan masalah. Apakah RISIKO UTAMA?</span></div>
+              <div class="quiz-opts" id="t1-q4-opts">
+              <div class="quiz-opt" onclick="selectOpt('t1','q4',0)"><span class="opt-key">A</span><span class="lang-en">The report will be too long and complex for decision-makers to read.</span><span class="lang-bm">Laporan akan terlalu panjang dan kompleks untuk dibaca oleh pembuat keputusan.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q4',1)"><span class="opt-key">B</span><span class="lang-en">The team will spend too much time gathering unnecessary data.</span><span class="lang-bm">Pasukan akan menghabiskan terlalu banyak masa mengumpulkan data yang tidak perlu.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q4',2)"><span class="opt-key">C</span><span class="lang-en">Decision-makers will have an incomplete picture — missing causes, affected people, and potential solutions.</span><span class="lang-bm">Pembuat keputusan akan mempunyai gambaran yang tidak lengkap — kehilangan punca, orang yang terjejas, dan penyelesaian yang berpotensi.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q4',3)"><span class="opt-key">D</span><span class="lang-en">The problem will be solved too quickly without proper validation.</span><span class="lang-bm">Masalah akan diselesaikan terlalu cepat tanpa pengesahan yang betul.</span></div>
+              </div>
+              <div class="quiz-feedback" id="t1-q4-fb"></div>
+            </div>
+                  <div class="quiz-actions">
+                    <button class="btn-submit" onclick="submitT1Quiz(2)" id="t1-submit-btn" disabled>
+                      <span class="lang-en">Submit Quiz</span><span class="lang-bm">Hantar Kuiz</span>
+                    </button>
+                    <div class="quiz-score-row" id="t1-score-row" style="display:none">
+                      <span id="t1-score-label"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ── TIER 2: Reorder ── -->
+            <div class="activity-tier" id="tier-2">
+              <div class="tier-header" onclick="togglePanel('t2')">
+                <span class="tier-badge t2">T2</span>
+                <div class="tier-title">
+                  <strong><span class="lang-en">Sequence Challenge — Put It in Order</span><span class="lang-bm">Cabaran Urutan — Susun Mengikut Urutan</span></strong>
+                  <span class="tier-desc"><span class="lang-en">Arrange the steps in the correct sequence</span><span class="lang-bm">Susun langkah-langkah mengikut urutan yang betul</span></span>
+                </div>
+                <span id="t2-badge" class="tier-status-badge"></span>
+                <span class="tier-toggle">▶</span>
+              </div>
+              <div class="tier-panel" id="t2-panel" style="display:none">
+                <div class="ro-container">
+                  <div class="ro-scenario">
+                    <strong><span class="lang-en">Scenario</span><span class="lang-bm">Senario</span></strong>
+                    <span class="lang-en">Late assignment submissions have spiked in a university computer lab. Apply the 5W1H framework in the correct order: first define WHAT is happening, then identify WHO and WHEN, then explore WHY.</span>
+                    <span class="lang-bm">Penghantaran tugasan lewat telah melonjak di makmal komputer universiti. Gunakan rangka kerja 5W1H dalam urutan yang betul: dahulu definisikan APA yang berlaku, kemudian kenal pasti SIAPA dan BILA, kemudian terokai MENGAPA.</span>
+                  </div>
+                  <p class="ro-instructions"><span class="lang-en">👆 Tap each block in order: first WHAT (A), then WHO+WHEN (C), then WHY (B).</span><span class="lang-bm">👆 Ketik setiap blok mengikut urutan: dahulu APA (A), kemudian SIAPA+BILA (C), kemudian MENGAPA (B).</span></p>
+                  <div class="ro-blocks" id="ro-blocks">
+              <div class="ro-block" id="ro-b0" onclick="pickBlock(0)">
+                <div class="ro-num" id="ro-n0">—</div>
+                <div>
+                  <span class="ro-label"><span class="lang-en">Block A</span><span class="lang-bm">Blok A</span></span>
+                  <span class="lang-en">"WHAT: Students in the university computer lab are unable to submit assignments on time. 60% of submissions in the past month were late — up from 15% the previous month."</span>
+                  <span class="lang-bm">"APA: Pelajar di makmal komputer universiti tidak dapat menghantar tugasan tepat pada masanya. 60% penghantaran dalam bulan lepas lewat — naik dari 15% bulan sebelumnya."</span>
+                </div>
+              </div>
+              <div class="ro-block" id="ro-b1" onclick="pickBlock(1)">
+                <div class="ro-num" id="ro-n1">—</div>
+                <div>
+                  <span class="ro-label"><span class="lang-en">Block B</span><span class="lang-bm">Blok B</span></span>
+                  <span class="lang-en">"WHY: Applying 5 Whys reveals the root cause — the IT department updated the access policy 5 weeks ago to restrict off-campus logins without notifying students or academic staff. The policy change, not student behaviour, is driving the late submissions."</span>
+                  <span class="lang-bm">"MENGAPA: Menggunakan 5 Whys mendedahkan punca akar — jabatan IT mengemas kini polisi akses 5 minggu lalu untuk menyekat log masuk luar kampus tanpa memaklumkan pelajar atau staf akademik. Perubahan polisi, bukan tingkah laku pelajar, yang menyebabkan penghantaran lewat."</span>
+                </div>
+              </div>
+              <div class="ro-block" id="ro-b2" onclick="pickBlock(2)">
+                <div class="ro-num" id="ro-n2">—</div>
+                <div>
+                  <span class="ro-label"><span class="lang-en">Block C</span><span class="lang-bm">Blok C</span></span>
+                  <span class="lang-en">"WHO + WHEN: The problem affects 3rd-year Engineering students (120 students across 4 sections). It started exactly 5 weeks ago, coinciding with a system update. Night-shift students are most affected as they access the system off-campus."</span>
+                  <span class="lang-bm">"SIAPA + BILA: Masalah mempengaruhi pelajar Kejuruteraan tahun ke-3 (120 pelajar merentasi 4 seksyen). Ia bermula tepat 5 minggu lalu, bertepatan dengan kemas kini sistem. Pelajar syif malam paling terjejas kerana mereka mengakses sistem di luar kampus."</span>
+                </div>
+              </div>
+                  </div>
+                  <div class="ro-result" id="ro-result"></div>
+                  <button class="btn-reset" onclick="resetReorder()" id="ro-reset-btn" style="display:none">
+                    <span class="lang-en">↺ Try Again</span><span class="lang-bm">↺ Cuba Lagi</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- ── TIER 3: SCR Writing ── -->
+            <div class="activity-tier" id="tier-3">
+              <div class="tier-header" onclick="toggleT3Panel()">
+                <span class="tier-badge t3">T3</span>
+                <div class="tier-title">
+                  <strong><span class="lang-en">SCR Writing — Situation · Complication · Resolution</span><span class="lang-bm">Penulisan SCR — Situasi · Komplikasi · Resolusi</span></strong>
+                  <span class="tier-desc"><span class="lang-en">Write an SCR brief about applying 5W1H to define a problem clearly and completely in your workplace.</span><span class="lang-bm">Tulis taklimat SCR tentang menggunakan 5W1H untuk mendefinisikan masalah dengan jelas dan lengkap di tempat kerja anda.</span></span>
+                </div>
+                <span id="t3-badge" class="tier-status-badge"></span>
+                <span class="tier-toggle">▶</span>
+              </div>
+              <div class="tier-panel t3-panel" id="t3-panel" style="display:none">
+                <div class="t3-block">
+                  <label class="t3-label"><span class="lang-en">Select your scenario</span><span class="lang-bm">Pilih senario anda</span></label>
+                  <select class="t3-select" id="act2-topic" onchange="showScenarioHint(this.value)">
+                    <option value=""><span class="lang-en">— Choose your scenario —</span></option>
+              <option value="1">The Office Pantry Problem / Masalah Pantri Pejabat</option>
+              <option value="2">The Never-Ending WhatsApp Group / Kumpulan WhatsApp Tidak Berkesudahan</option>
+              <option value="3">The 15-Minute Lunch Break / Waktu Makan Tengah Hari 15 Minit</option>
+              <option value="4">The Parking Puzzle / Teka-teki Tempat Letak Kereta</option>
+              <option value="5">The Rainy-Day Event / Acara Hari Hujan</option>
+              <option value="6">The Empty Seminar Room / Bilik Seminar Kosong</option>
+              <option value="7">The Low-Participation Programme / Program Penyertaan Rendah</option>
+              <option value="8">The SPM Paper Leak Issue / Isu Bocor Kertas SPM</option>
+              <option value="9">The Viral WhatsApp Message / Mesej WhatsApp Viral</option>
+              <option value="10">The Two-Hour Meeting / Mesyuarat Dua Jam</option>
+                  </select>
+                  <div class="t3-hint" id="act2-sc-hint" style="display:none"></div>
+                </div>
+                <div class="t3-block">
+                  <label class="t3-label"><span class="lang-en">Your role / position</span><span class="lang-bm">Peranan / jawatan anda</span></label>
+                  <input type="text" class="t3-input" id="act2-role" placeholder="e.g. Unit Head / Ketua Unit">
+                </div>
+                <div class="t3-block">
+                  <label class="t3-label">📍 <strong><span class="lang-en">S — Situation</span><span class="lang-bm">S — Situasi</span></strong><br>
+                    <small><span class="lang-en">Set the context. What is the background? Who is involved? (40–60 words)</span><span class="lang-bm">Tetapkan konteks. Apakah latar belakangnya? Siapa yang terlibat? (40–60 patah perkataan)</span></small>
+                  </label>
+                  <textarea class="t3-textarea" id="act2-s" rows="4" oninput="updateCount('act2-s','act2-s-count',40,60)" placeholder="Describe the situation..."></textarea>
+                  <div class="t3-count" id="act2-s-count">0 / 40–60 words</div>
+                </div>
+                <div class="t3-block">
+                  <label class="t3-label">⚡ <strong><span class="lang-en">C — Complication</span><span class="lang-bm">C — Komplikasi</span></strong><br>
+                    <small><span class="lang-en">What is the problem or challenge? What makes it urgent or significant? (40–60 words)</span><span class="lang-bm">Apakah masalah atau cabarannya? Apakah yang menjadikannya mendesak atau signifikan? (40–60 patah perkataan)</span></small>
+                  </label>
+                  <textarea class="t3-textarea" id="act2-c" rows="4" oninput="updateCount('act2-c','act2-c-count',40,60)" placeholder="Describe the complication..."></textarea>
+                  <div class="t3-count" id="act2-c-count">0 / 40–60 words</div>
+                </div>
+                <div class="t3-block">
+                  <label class="t3-label">✅ <strong><span class="lang-en">R — Resolution</span><span class="lang-bm">R — Resolusi</span></strong><br>
+                    <small><span class="lang-en">What is your proposed solution or action plan? How does it address the complication? (40–60 words)</span><span class="lang-bm">Apakah cadangan penyelesaian atau pelan tindakan anda? Bagaimana ia menangani komplikasi? (40–60 patah perkataan)</span></small>
+                  </label>
+                  <textarea class="t3-textarea" id="act2-r" rows="4" oninput="updateCount('act2-r','act2-r-count',40,60)" placeholder="Describe the resolution..."></textarea>
+                  <div class="t3-count" id="act2-r-count">0 / 40–60 words</div>
+                </div>
+                <button class="btn-submit t3-submit" id="act2-submit-btn" onclick="submitActivity2()">
+                  <span class="lang-en">Submit SCR Brief</span><span class="lang-bm">Hantar Taklimat SCR</span>
+                </button>
+                <div class="act-success" id="act2-success" style="display:none">
+                  <span class="lang-en">✅ Your SCR brief has been submitted!</span><span class="lang-bm">✅ Taklimat SCR anda telah dihantar!</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- ── TIER 4: Slide Planning ── -->
+            <div class="activity-tier" id="tier-4">
+              <div class="tier-header" onclick="togglePanel('t4')">
+                <span class="tier-badge t4">T4</span>
+                <div class="tier-title">
+                  <strong><span class="lang-en">Slide Planning — Present Your Solution</span><span class="lang-bm">Perancangan Slaid — Bentangkan Penyelesaian Anda</span></strong>
+                  <span class="tier-desc"><span class="lang-en">Design a 3-slide deck presenting a well-defined problem using the 5W1H framework and your recommended next step.</span><span class="lang-bm">Reka set slaid 3 slaid membentangkan masalah yang didefinisikan dengan baik menggunakan rangka kerja 5W1H dan langkah seterusnya yang disyorkan.</span></span>
+                </div>
+                <span id="t4-badge" class="tier-status-badge"></span>
+                <span class="tier-toggle">▶</span>
+              </div>
+              <div class="tier-panel" id="t4-panel" style="display:none">
+                <div class="t4-container">
+                  <p class="t4-intro"><span class="lang-en">Plan a 3-slide deck to present your analysis and recommendation. Think about what each slide should communicate.</span><span class="lang-bm">Rancang set slaid 3 slaid untuk membentangkan analisis dan cadangan anda. Fikirkan apa yang perlu dikomunikasikan oleh setiap slaid.</span></p>
+                  <div class="t4-slides">
+                    <div class="t4-slide">
+                      <div class="t4-slide-num"><span class="lang-en">Slide 1 — The Problem</span><span class="lang-bm">Slaid 1 — Masalah</span></div>
+                      <label class="t4-label"><span class="lang-en">What situation or problem will you present? What is the evidence?</span><span class="lang-bm">Situasi atau masalah apakah yang akan anda bentangkan? Apakah buktnya?</span></label>
+                      <textarea class="t4-textarea" id="act2-t4-s" rows="3" oninput="updateCount('act2-t4-s','act2-t4-s-count',20,50)" placeholder="Slide 1 key points..."></textarea>
+                      <div class="t3-count" id="act2-t4-s-count">0 / 20–50 words</div>
+                    </div>
+                    <div class="t4-slide">
+                      <div class="t4-slide-num"><span class="lang-en">Slide 2 — The Analysis</span><span class="lang-bm">Slaid 2 — Analisis</span></div>
+                      <label class="t4-label"><span class="lang-en">What is the core complication or root cause? What insight does your analysis reveal?</span><span class="lang-bm">Apakah komplikasi teras atau punca akar? Apakah pandangan yang didedahkan oleh analisis anda?</span></label>
+                      <textarea class="t4-textarea" id="act2-t4-c" rows="3" oninput="updateCount('act2-t4-c','act2-t4-c-count',20,50)" placeholder="Slide 2 key points..."></textarea>
+                      <div class="t3-count" id="act2-t4-c-count">0 / 20–50 words</div>
+                    </div>
+                    <div class="t4-slide">
+                      <div class="t4-slide-num"><span class="lang-en">Slide 3 — The Recommendation</span><span class="lang-bm">Slaid 3 — Cadangan</span></div>
+                      <label class="t4-label"><span class="lang-en">What action do you recommend? What is the expected outcome or next step?</span><span class="lang-bm">Tindakan apa yang anda syorkan? Apakah hasil yang dijangkakan atau langkah seterusnya?</span></label>
+                      <textarea class="t4-textarea" id="act2-t4-r" rows="3" oninput="updateCount('act2-t4-r','act2-t4-r-count',20,50)" placeholder="Slide 3 key points..."></textarea>
+                      <div class="t3-count" id="act2-t4-r-count">0 / 20–50 words</div>
+                    </div>
+                  </div>
+                  <div class="t4-ask-block">
+                    <label class="t4-label"><span class="lang-en">What is the ONE ask you would make to your audience?</span><span class="lang-bm">Apakah SATU permintaan yang anda ingin buat kepada audiens anda?</span></label>
+                    <input type="text" class="t3-input" id="act2-t4-ask" placeholder="e.g. Approve the budget / Luluskan bajet">
+                  </div>
+                  <button class="btn-submit t4-submit" onclick="submitT4(2)">
+                    <span class="lang-en">Submit Slide Plan</span><span class="lang-bm">Hantar Pelan Slaid</span>
+                  </button>
+                  <div class="act-success" id="t4-success" style="display:none">
+                    <span class="lang-en">✅ Your slide plan has been saved!</span><span class="lang-bm">✅ Pelan slaid anda telah disimpan!</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- ═══ END TIER ACTIVITIES ═══ -->
+<div class="ch-nav">
+    <div class="ch-complete-wrap">
+      <button class="ch-complete-btn" id="cc-2" onclick="markComplete('2')"><span class="lang-en">✓ Mark Chapter 2 as Read</span><span class="lang-bm">✓ Tandakan Bab 2 Selesai Dibaca</span></button>
+    </div>
+    <button class="cta alt" style="color:var(--navy);border-color:#dce4ee;" onclick="switchChapter('1')"><span class="lang-en">← Ch 1: The Thinking Revolution</span><span class="lang-bm">← Bab 1: Revolusi Pemikiran</span></button>
+    <button class="cta primary" onclick="switchChapter('3')"><span class="lang-en">Chapter 3: Root Cause Analysis →</span><span class="lang-bm">Bab 3: Analisis Punca Akar →</span></button>
+  </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-brand-block">
+      <div class="fb-tagline"><span class="lang-en">See · Think · Explore · Marvel</span><span class="lang-bm">Lihat · Fikir · Terokai · Kagum</span></div>
+      <div class="fb-name">UMPSA STEM Lab</div>
+    </div>
+    <div class="f-meta">
+      <span>© 2026 Nurul Hazlina Noordin · UMPSA STEM Lab Engineering Education Initiative</span>
+      <a href="https://ee.ump.edu.my/hazlina/#portfolio" target="_blank" rel="noopener" class="f-icon-btn" title="Website">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </a>
+      <a href="mailto:hazlina@umpsa.edu.my" class="f-icon-btn" title="Email">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 4 10 9 10-9"/></svg>
+      </a>
+    </div>
+    <nav class="f-links" aria-label="Footer navigation">
+      <a href="index.html"><span class="lang-en">Home</span><span class="lang-bm">Utama</span></a>
+      <a href="chapter-1.html"><span class="lang-en">Chapter 1</span><span class="lang-bm">Bab 1</span></a>
+      <a href="chapter-2.html"><span class="lang-en">Chapter 2</span><span class="lang-bm">Bab 2</span></a>
+      <a href="chapter-3.html"><span class="lang-en">Chapter 3</span><span class="lang-bm">Bab 3</span></a>
+      <a href="chapter-4.html"><span class="lang-en">Chapter 4</span><span class="lang-bm">Bab 4</span></a>
+      <a href="chapter-5.html"><span class="lang-en">Chapter 5</span><span class="lang-bm">Bab 5</span></a>
+      <a href="chapter-6.html"><span class="lang-en">Chapter 6</span><span class="lang-bm">Bab 6</span></a>
+      <a href="chapter-7.html"><span class="lang-en">Chapter 7</span><span class="lang-bm">Bab 7</span></a>
+    </nav>
+    <hr class="f-divider">
+    <p class="f-bottom">UMPSA STEM Lab Engineering Education Initiative · Thinking Smart Workshop</p>
+  </div>
+</footer>
+
+<script>const THIS_CHAPTER = '2';</script>
+<script src="shared.js"></script>
+<script>
+// ---- Wrong-problem reveal logic ----
+var WRONG_IDS = ['r1','r2','r3','r4','r5','r6'];
+var WRONG_DATA = [
+  {
+    sit_en:'1. Long cafeteria queue', sit_bm:'1. Barisan kafeteria yang panjang',
+    think_en:'The cafeteria has too few cashiers.', think_bm:'Kafeteria mempunyai terlalu sedikit juruwang.',
+    do_en:'Add two more cashiers.', do_bm:'Tambah dua juruwang lagi.',
+    real_en:'Food preparation or payment processing is the real bottleneck.',
+    real_bm:'Penyediaan makanan atau pemprosesan pembayaran adalah kesesakan sebenar.'
+  },
+  {
+    sit_en:'2. Low programme attendance', sit_bm:'2. Kehadiran program yang rendah',
+    think_en:'Staff are not interested in training.', think_bm:'Kakitangan tidak berminat dengan latihan.',
+    do_en:'Spend more money on promotion and send more reminders.',
+    do_bm:'Belanjakan lebih banyak wang untuk promosi dan hantar lebih banyak peringatan.',
+    real_en:'Programme timing clashes with teaching, meetings or other commitments.',
+    real_bm:'Masa program bercanggah dengan pengajaran, mesyuarat atau komitmen lain.'
+  },
+  {
+    sit_en:'3. Student complaints', sit_bm:'3. Aduan pelajar',
+    think_en:'Students do not read announcements.', think_bm:'Pelajar tidak membaca pengumuman.',
+    do_en:'Send more WhatsApp messages and emails.',
+    do_bm:'Hantar lebih banyak mesej WhatsApp dan e-mel.',
+    real_en:'Information is unclear, inconsistent or difficult to find.',
+    real_bm:'Maklumat tidak jelas, tidak konsisten atau sukar dicari.'
+  },
+  {
+    sit_en:'4. Full campus parking', sit_bm:'4. Tempat letak kereta penuh',
+    think_en:'There are insufficient parking spaces.', think_bm:'Terdapat ruang letak kereta yang tidak mencukupi.',
+    do_en:'Propose building another car park.', do_bm:'Cadangkan pembinaan kawasan letak kereta baharu.',
+    real_en:'Poor parking allocation or inefficient use of existing spaces.',
+    real_bm:'Peruntukan tempat letak kereta yang lemah atau penggunaan ruang sedia ada yang tidak cekap.'
+  },
+  {
+    sit_en:'5. Slow administrative process', sit_bm:'5. Proses pentadbiran yang lambat',
+    think_en:'Staff are not working fast enough.', think_bm:'Kakitangan tidak bekerja cukup pantas.',
+    do_en:'Introduce stricter deadlines and performance monitoring.',
+    do_bm:'Perkenalkan tarikh akhir yang lebih ketat dan pemantauan prestasi.',
+    real_en:'The process involves unnecessary approval stages and duplicated paperwork.',
+    real_bm:'Proses ini melibatkan peringkat kelulusan yang tidak perlu dan pertindihan kertas kerja.'
+  },
+  {
+    sit_en:'6. Poor meeting participation', sit_bm:'6. Penyertaan mesyuarat yang lemah',
+    think_en:'Staff are not interested in contributing.', think_bm:'Kakitangan tidak berminat untuk menyumbang.',
+    do_en:'Introduce compulsory attendance and longer discussion sessions.',
+    do_bm:'Perkenalkan kehadiran wajib dan sesi perbincangan yang lebih lama.',
+    real_en:'Participants do not receive meeting materials in advance or feel their input is not considered.',
+    real_bm:'Peserta tidak menerima bahan mesyuarat lebih awal atau berasa sumbangan mereka tidak dipertimbangkan.'
+  }
+];
+
+function reveal(id, btn) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.classList.add('shown');
+  if (btn) { btn.textContent = '✓'; btn.classList.add('done'); btn.disabled = true; }
+  checkAllRevealed();
+}
+
+function checkAllRevealed() {
+  var allDone = WRONG_IDS.every(function(id) {
+    var el = document.getElementById(id);
+    return el && el.classList.contains('shown');
+  });
+  var btn = document.getElementById('reveal-all-btn');
+  if (btn && allDone) btn.classList.add('all-shown');
+}
+
+function toggleAllReveals() {
+  var allDone = WRONG_IDS.every(function(id) {
+    return document.getElementById(id) && document.getElementById(id).classList.contains('shown');
+  });
+  if (!allDone) {
+    // Reveal all
+    WRONG_IDS.forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.add('shown');
+      var row = el && el.closest('td');
+      var btn = row && row.querySelector('.reveal-btn');
+      if (btn) { btn.textContent = '✓'; btn.classList.add('done'); btn.disabled = true; }
+    });
+    var allBtn = document.getElementById('reveal-all-btn');
+    if (allBtn) { allBtn.classList.add('all-shown'); }
+  } else {
+    // Hide all again (facilitator reset)
+    WRONG_IDS.forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.remove('shown');
+      var row = el && el.closest('td');
+      var btn = row && row.querySelector('.reveal-btn');
+      if (btn) {
+        var lang = document.documentElement.lang;
+        btn.textContent = lang === 'bm' ? '💡 Dedah' : '💡 Reveal';
+        btn.classList.remove('done'); btn.disabled = false;
+      }
+    });
+    var allBtn = document.getElementById('reveal-all-btn');
+    if (allBtn) allBtn.classList.remove('all-shown');
+  }
+}
+
+// Build mobile cards
+(function buildMobileCards() {
+  var container = document.getElementById('wrong-mobile');
+  if (!container) return;
+  WRONG_DATA.forEach(function(d, i) {
+    var lang = document.documentElement.lang === 'bm' ? 'bm' : 'en';
+    var id = 'rm' + (i+1);
+    var html = '<div class="wm-card">'
+      + '<div class="wm-sit">' + (lang==='bm'?d.sit_bm:d.sit_en) + '</div>'
+      + '<div class="wm-body">'
+      + '<div><div class="wm-label">' + (lang==='bm'?'Apa yang orang fikir':'What people think') + '</div>'
+      + '<div class="wm-val">' + (lang==='bm'?d.think_bm:d.think_en) + '</div></div>'
+      + '<div><div class="wm-label">' + (lang==='bm'?'Apa yang dilakukan':'What they do') + '</div>'
+      + '<div class="wm-val">' + (lang==='bm'?d.do_bm:d.do_en) + '</div></div>'
+      + '<div class="wm-real"><div class="wm-label">' + (lang==='bm'?'Masalah sebenar':'Actual problem') + '</div>'
+      + '<div class="reveal-hidden" id="' + id + '">' + (lang==='bm'?d.real_bm:d.real_en) + '</div>'
+      + '<button class="reveal-btn" onclick="reveal(\'' + id + '\',this)">' + (lang==='bm'?'💡 Dedah':'💡 Reveal') + '</button>'
+      + '</div></div></div>';
+    container.insertAdjacentHTML('beforeend', html);
+  });
+})();
+
+// ======================================================
+// ACTIVITY 2 — Mystery Case: Frame the Real Problem
+// ======================================================
+var ACT2_COLORS = [
+  '#1A5276','#1E8449','#7D3C98','#0E6B75','#A93226',
+  '#B7770D','#1A237E','#A63062','#455A64','#1B6B3A'
+];
+
+var ACT2_CASES = [
+  {title_en:'The Missing Participants',title_bm:'Peserta Yang Hilang',
+   stmt_en:'100 staff registered for a programme, but only 35 showed up on the day.',
+   stmt_bm:'100 kakitangan mendaftar untuk program, tetapi hanya 35 hadir pada hari program.'},
+  {title_en:'The Parking Mystery',title_bm:'Misteri Tempat Letak Kereta',
+   stmt_en:'Staff and students complain that parking is always full, even when spaces visibly appear empty.',
+   stmt_bm:'Kakitangan dan pelajar mengadu tempat letak kereta sentiasa penuh, walaupun ruang kelihatan kosong.'},
+  {title_en:'The Silent WhatsApp Group',title_bm:'Kumpulan WhatsApp Yang Senyap',
+   stmt_en:'Important announcements are posted to the group, but many staff claim they never received the information.',
+   stmt_bm:'Pengumuman penting dihantar ke kumpulan, tetapi ramai kakitangan mendakwa tidak menerima maklumat tersebut.'},
+  {title_en:'The Disappearing Food',title_bm:'Makanan Yang Hilang',
+   stmt_en:'Food ordered for 50 people runs out before the event ends, even though only 40 were expected to attend.',
+   stmt_bm:'Makanan yang dipesan untuk 50 orang habis sebelum majlis berakhir, walaupun hanya 40 orang dijangka hadir.'},
+  {title_en:'The Never-Ending Queue',title_bm:'Barisan Tanpa Penghujung',
+   stmt_en:'Students complain about long queues at the university cafeteria, especially during the lunch hour.',
+   stmt_bm:'Pelajar mengadu tentang barisan panjang di kafeteria universiti, terutama semasa waktu makan tengah hari.'},
+  {title_en:'The Broken Feedback Loop',title_bm:'Maklum Balas Yang Tidak Didengar',
+   stmt_en:'Students submit feedback forms every semester, but consistently report that nothing ever changes as a result.',
+   stmt_bm:'Pelajar menghantar borang maklum balas setiap semester, tetapi melaporkan bahawa tiada perubahan berlaku.'},
+  {title_en:'The Overtime Office',title_bm:'Pejabat Lebih Masa',
+   stmt_en:'Staff in one administrative unit consistently work past 6pm every week, yet backlogs and complaints remain unchanged.',
+   stmt_bm:'Kakitangan di satu unit pentadbiran sentiasa bekerja melewati 6 petang setiap minggu, namun tunggakan dan aduan tetap sama.'},
+  {title_en:'The Repeating Error',title_bm:'Kesilapan Berulang',
+   stmt_en:'The same data entry mistake appears in monthly reports despite being identified and corrected multiple times.',
+   stmt_bm:'Kesilapan kemasukan data yang sama muncul dalam laporan bulanan walaupun telah dikenal pasti dan diperbetulkan berkali-kali.'},
+  {title_en:'The Empty Booking',title_bm:'Tempahan Kosong',
+   stmt_en:'A training room is booked weeks in advance but is frequently found empty and unused on the scheduled day.',
+   stmt_bm:'Bilik latihan ditempah berminggu-minggu lebih awal tetapi kerap didapati kosong dan tidak digunakan pada hari yang dijadualkan.'},
+  {title_en:'The Lost File',title_bm:'Fail Yang Hilang',
+   stmt_en:'Documents submitted at the admin counter take 2–3 weeks to reach the correct processing department.',
+   stmt_bm:'Dokumen yang diserahkan di kaunter pentadbiran mengambil masa 2–3 minggu untuk sampai ke jabatan pemprosesan yang betul.'}
+];
+
+var act2SelIdx = -1;
+
+function act2BuildCards() {
+  var grid = document.getElementById('act2-cases-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  var lang = document.documentElement.lang === 'bm' ? 'bm' : 'en';
+  ACT2_CASES.forEach(function(c, i) {
+    var isSel = act2SelIdx === i;
+    var card = document.createElement('div');
+    card.className = 'act2-case-card' + (isSel ? ' selected' : '');
+    card.style.background = ACT2_COLORS[i];
+    card.setAttribute('onclick', 'act2SelectCase(' + i + ')');
+    card.innerHTML = '<div class="acc-top">'
+      + '<div class="acc-num">Mystery ' + (i + 1) + ' of ' + ACT2_CASES.length + '</div>'
+      + '<div class="acc-check">' + (isSel ? '✓' : '') + '</div>'
+      + '</div>'
+      + '<div class="acc-title">🔍 ' + (lang === 'bm' ? c.title_bm : c.title_en) + '</div>'
+      + '<div class="acc-stmt">' + (lang === 'bm' ? c.stmt_bm : c.stmt_en) + '</div>';
+    grid.appendChild(card);
+  });
+}
+
+function act2SelectCase(idx) {
+  act2SelIdx = idx;
+  localStorage.setItem('act2_case_idx', String(idx));
+
+  // Update card visuals
+  var cards = document.querySelectorAll('.act2-case-card');
+  cards.forEach(function(c, i) {
+    c.classList.toggle('selected', i === idx);
+    var chk = c.querySelector('.acc-check');
+    if (chk) chk.textContent = i === idx ? '✓' : '';
+  });
+
+  // Update banner
+  var banner = document.getElementById('act2-banner');
+  var c = ACT2_CASES[idx];
+  if (banner && c) {
+    var lang = document.documentElement.lang === 'bm' ? 'bm' : 'en';
+    banner.style.background = ACT2_COLORS[idx];
+    banner.innerHTML = '<div style="font-size:10px;font-weight:800;opacity:.65;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:4px;">Now investigating</div>'
+      + '<div style="font-size:17px;font-weight:900;margin-bottom:5px;">🔍 ' + (lang === 'bm' ? c.title_bm : c.title_en) + '</div>'
+      + '<div style="font-size:13px;opacity:.85;line-height:1.5;">' + (lang === 'bm' ? c.stmt_bm : c.stmt_en) + '</div>';
+  }
+
+  // Show analysis section
+  var analysis = document.getElementById('act2-analysis');
+  if (analysis) {
+    analysis.classList.add('shown');
+    setTimeout(function() {
+      analysis.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  }
+}
+
+function act2AutoSave(key, val) {
+  localStorage.setItem('act2_' + key, val);
+  // Keep EN/BM blanks in sync
+  if (key === 'ps_b1' || key === 'ps_b2' || key === 'ps_b3' || key === 'ps_b4') {
+    var n = key.slice(-1);
+    var en = document.getElementById('ps-b' + n + '-en');
+    var bm = document.getElementById('ps-b' + n + '-bm');
+    if (en && en !== document.activeElement) en.value = val;
+    if (bm && bm !== document.activeElement) bm.value = val;
+  }
+}
+
+function act2RestoreSaved() {
+  var savedIdx = localStorage.getItem('act2_case_idx');
+  if (savedIdx !== null && parseInt(savedIdx) >= 0) {
+    act2SelIdx = parseInt(savedIdx);
+    act2BuildCards();
+    act2SelectCase(act2SelIdx);
+    // Restore field values
+    ['who','what','when','where','why','how'].forEach(function(k) {
+      var val = localStorage.getItem('act2_' + k) || '';
+      var el = document.getElementById('act2-' + k);
+      if (el) el.value = val;
+    });
+    ['1','2','3','4'].forEach(function(n) {
+      var val = localStorage.getItem('act2_ps_b' + n) || '';
+      var en = document.getElementById('ps-b' + n + '-en');
+      var bm = document.getElementById('ps-b' + n + '-bm');
+      if (en) en.value = val;
+      if (bm) bm.value = val;
+    });
+  } else {
+    act2BuildCards();
+  }
+}
+
+/* ── Common Mistakes Animated Reveal ───────────────────── */
+var CM_TOTAL = 6;
+var cmShown  = 0;
+
+function cmRevealNext() {
+  if (cmShown >= CM_TOTAL) return;
+  var item = document.getElementById('cm-item-' + cmShown);
+  if (item) item.classList.add('shown');
+  cmShown++;
+  cmUpdateUI();
+}
+
+function cmReset() {
+  for (var i = 0; i < CM_TOTAL; i++) {
+    var item = document.getElementById('cm-item-' + i);
+    if (item) item.classList.remove('shown');
+  }
+  cmShown = 0;
+  var resetBtn = document.getElementById('cm-reset-btn');
+  if (resetBtn) resetBtn.style.display = 'none';
+  cmUpdateUI();
+}
+
+function cmUpdateUI() {
+  var btn      = document.getElementById('cm-reveal-btn');
+  var resetBtn = document.getElementById('cm-reset-btn');
+  var counter  = document.getElementById('cm-counter');
+  var fill     = document.getElementById('cm-prog-fill');
+  var lang     = document.documentElement.lang === 'bm' ? 'bm' : 'en';
+
+  if (counter) counter.textContent = cmShown + ' / ' + CM_TOTAL;
+  if (fill)    fill.style.width = (cmShown / CM_TOTAL * 100) + '%';
+
+  if (btn) {
+    if (cmShown >= CM_TOTAL) {
+      btn.disabled = true;
+      btn.innerHTML = lang === 'bm'
+        ? '<span class="lang-en" style="display:none">✓ All revealed</span><span class="lang-bm">✓ Semua telah didedahkan</span>'
+        : '<span class="lang-en">✓ All revealed</span><span class="lang-bm" style="display:none">✓ Semua telah didedahkan</span>';
+      if (resetBtn) resetBtn.style.display = '';
+    } else {
+      btn.disabled = false;
+      var next = cmShown + 1;
+      btn.innerHTML = lang === 'bm'
+        ? '<span class="lang-en" style="display:none">▶ Reveal next (' + next + ' of ' + CM_TOTAL + ')</span><span class="lang-bm">▶ Dedah seterusnya (' + next + ' daripada ' + CM_TOTAL + ')</span>'
+        : '<span class="lang-en">▶ Reveal next (' + next + ' of ' + CM_TOTAL + ')</span><span class="lang-bm" style="display:none">▶ Dedah seterusnya (' + next + ' daripada ' + CM_TOTAL + ')</span>';
+    }
+  }
+}
+/* ── end Common Mistakes ────────────────────────────────── */
+
+function act2Submit() {
+  var btn  = document.getElementById('act2-submit-btn');
+  var note = document.getElementById('act2-saved-note');
+  var idx  = act2SelIdx >= 0 ? act2SelIdx : parseInt(localStorage.getItem('act2_case_idx') || '0');
+  var c    = ACT2_CASES[idx] || {};
+
+  var participant = {};
+  try { participant = JSON.parse(localStorage.getItem('ts_workshop_participant') || '{}'); } catch(e) {}
+
+  var getPsVal = function(n) {
+    return localStorage.getItem('act2_ps_b' + n)
+      || (document.getElementById('ps-b' + n + '-en') || {}).value || '';
+  };
+
+  var payload = {
+    event: 'ch2_act2_submit',
+    chapter: '2',
+    timestamp: new Date().toISOString(),
+    name: participant.name || '',
+    staff_id: participant.staff_id || '',
+    email: participant.email || '',
+    gender: participant.gender || '',
+    institution: participant.institution || '',
+    department: participant.department || '',
+    case_num: idx + 1,
+    case_title: c.title_en || '',
+    case_statement: c.stmt_en || '',
+    who:   (document.getElementById('act2-who')   || {}).value || '',
+    what:  (document.getElementById('act2-what')  || {}).value || '',
+    when:  (document.getElementById('act2-when')  || {}).value || '',
+    where: (document.getElementById('act2-where') || {}).value || '',
+    why:   (document.getElementById('act2-why')   || {}).value || '',
+    how:   (document.getElementById('act2-how')   || {}).value || '',
+    ps_b1: getPsVal('1'),
+    ps_b2: getPsVal('2'),
+    ps_b3: getPsVal('3'),
+    ps_b4: getPsVal('4'),
+    problem_statement: 'The problem is ' + (getPsVal('1') || '___')
+      + ' affecting ' + (getPsVal('2') || '___')
+      + ' during ' + (getPsVal('3') || '___')
+      + ' because ' + (getPsVal('4') || '___') + '.'
+  };
+
+  localStorage.setItem('act2_last_submit', JSON.stringify({ timestamp: payload.timestamp, case_num: payload.case_num }));
+
+  if (typeof GAS_URL !== 'undefined' && GAS_URL.startsWith('https://')) {
+    btn.disabled = true;
+    btn.innerHTML = '⏳ Submitting…';
+    fetch(GAS_URL, {
+      method: 'POST', mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function() {
+      btn.disabled = false;
+      btn.innerHTML = '✅ <span class="lang-en">Submitted!</span><span class="lang-bm">Dihantar!</span>';
+      note.textContent = '✓ Analysis submitted to facilitator';
+      setTimeout(function() {
+        btn.innerHTML = '📤 <span class="lang-en">Submit my analysis</span><span class="lang-bm">Hantar analisis saya</span>';
+        note.textContent = '';
+      }, 5000);
+    }).catch(function() {
+      btn.disabled = false;
+      btn.innerHTML = '📤 <span class="lang-en">Submit my analysis</span><span class="lang-bm">Hantar analisis saya</span>';
+      note.textContent = '⚠ Could not reach server — responses saved locally';
+      setTimeout(function() { note.textContent = ''; }, 4000);
+    });
+  } else {
+    note.textContent = '💾 Saved locally — submission enabled after GAS setup';
+    setTimeout(function() { note.textContent = ''; }, 4000);
+  }
+}
+
+// Init on DOM ready
+document.addEventListener('DOMContentLoaded', function() {
+  act2RestoreSaved();
+});
+
+  // ═══ TIER ACTIVITIES — CH2 ═══════════════════════════════════════════
+  (function() {
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbxpVhFHKNlaEeFlPo7TC5X2EOjXA0oGrLJGRXVwTjqU0242rpFjonT0QgIzOnQ9cU7s/exec';
+    function tsPost(payload) {
+      const p = JSON.parse(localStorage.getItem('ts_workshop_participant') || '{}');
+      fetch(GAS_URL, {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.assign({ staff_id: p.staff_id, name: p.name, department: p.department, timestamp: new Date().toISOString() }, payload))
+      }).catch(()=>{});
+    }
+
+    // ── T1 Quiz ──
+    const T1_ANSWERS = {q1:2, q2:1, q3:2, q4:2};
+    const T1_FEEDBACK_EN = [{ ok:'Correct! 5W1H ensures you explore every dimension of a problem — Who, What, When, Where, Why, and How.', err:'Not quite. 5W1H is a systematic exploration tool (C) — it covers all six angles, not just one or two.' }, { ok:'Correct! Defining WHAT is happening and WHO is affected gives you the scope before diving into causes.', err:'Not quite. Starting with WHAT and WHO (B) scopes the problem first. HOW is for solutions, not problem definition.' }, { ok:'Correct! WHY drills into causes — especially when asked iteratively (like 5 Whys), it reveals root causes, not just symptoms.', err:'Not quite. While WHAT, WHERE, and WHEN help define and locate the problem, WHY (C) is what uncovers its root cause.' }, { ok:'Correct! A complete 5W1H report covers all six dimensions — it gives decision-makers the full picture.', err:'Not quite. Option C applies all six questions (C) for the most complete picture. Using only some questions leaves gaps for decision-makers.' }];
+    const T1_FEEDBACK_BM = [{ ok:'Betul! 5W1H memastikan anda meneroka setiap dimensi masalah — Siapa, Apa, Bila, Di mana, Mengapa, dan Bagaimana.', err:'Belum tepat. 5W1H ialah alat penerokaan sistematik (C) — ia merangkumi kesemua enam sudut, bukan hanya satu atau dua.' }, { ok:'Betul! Mendefinisikan APA yang berlaku dan SIAPA yang terjejas memberi anda skop sebelum menyelidiki punca.', err:'Belum tepat. Bermula dengan APA dan SIAPA (B) menentukan skop masalah dahulu. BAGAIMANA adalah untuk penyelesaian, bukan definisi masalah.' }, { ok:'Betul! MENGAPA menggali punca — terutamanya apabila ditanya berulang kali (seperti 5 Whys), ia mendedahkan punca akar, bukan hanya gejala.', err:'Belum tepat. Walaupun APA, DI MANA, dan BILA membantu mendefinisikan dan mencari masalah, MENGAPA (C) yang mendedahkan punca akarnya.' }, { ok:'Betul! Laporan 5W1H yang lengkap merangkumi kesemua enam dimensi — ia memberi pembuat keputusan gambaran penuh.', err:'Belum tepat. Pilihan C menggunakan kesemua enam soalan (C) untuk gambaran yang paling lengkap. Menggunakan hanya sebahagian soalan meninggalkan jurang untuk pembuat keputusan.' }];
+    const NUM_Q = 4;
+    let t1Selections = {};
+    let t1Submitted = false;
+    const getLang = () => document.documentElement.lang || localStorage.getItem('ts_lang') || 'en';
+
+    window.selectOpt = function(tier, qid, idx) {
+      if (tier !== 't1' || t1Submitted) return;
+      t1Selections[qid] = idx;
+      const opts = document.querySelectorAll('#t1-' + qid + '-opts .quiz-opt');
+      opts.forEach((el, i) => {
+        el.classList.toggle('selected', i === idx);
+      });
+      document.getElementById('t1-submit-btn').disabled = Object.keys(t1Selections).length < NUM_Q;
+    };
+
+    window.submitT1Quiz = function(chNum) {
+      if (t1Submitted) return;
+      t1Submitted = true;
+      document.getElementById('t1-submit-btn').disabled = true;
+      let score = 0;
+      const lang = getLang();
+      for (let i = 1; i <= NUM_Q; i++) {
+        const qid = 'q' + i;
+        const sel = t1Selections[qid];
+        const correct = T1_ANSWERS[qid];
+        const isOk = sel === correct;
+        if (isOk) score++;
+        const fb = document.getElementById('t1-' + qid + '-fb');
+        const fbData = lang === 'bm' ? T1_FEEDBACK_BM[i-1] : T1_FEEDBACK_EN[i-1];
+        fb.innerHTML = isOk
+          ? '<span class="fb-ok">✅ ' + fbData.ok + '</span>'
+          : '<span class="fb-err">❌ ' + fbData.err + '</span>';
+        fb.style.display = 'block';
+        const opts = document.querySelectorAll('#t1-' + qid + '-opts .quiz-opt');
+        opts.forEach((el, i2) => {
+          if (i2 === correct) el.classList.add('correct');
+          else if (i2 === sel && sel !== correct) el.classList.add('wrong');
+        });
+      }
+      const pct = Math.round(score / NUM_Q * 100);
+      const scoreRow = document.getElementById('t1-score-row');
+      scoreRow.style.display = 'block';
+      scoreRow.innerHTML = lang === 'bm'
+        ? '<span class="score-' + (pct >= 75 ? 'good' : 'low') + '">📊 ' + score + '/' + NUM_Q + ' betul (' + pct + '%)</span>'
+        : '<span class="score-' + (pct >= 75 ? 'good' : 'low') + '">📊 ' + score + '/' + NUM_Q + ' correct (' + pct + '%)</span>';
+      const badge = document.getElementById('t1-badge');
+      badge.textContent = pct >= 75 ? '✅ Done' : '⚠️ ' + pct + '%';
+      badge.className = 'tier-status-badge ' + (pct >= 75 ? 'done' : 'partial');
+      tsPost({ event: 'act2_t1', chapter: '2', t1_score: score, t1_pct: pct, t1_done: true });
+    };
+
+    // ── T2 Reorder ──
+    const RO_CORRECT = [0, 2, 1];
+    let roOrder = [];
+    let roLocked = false;
+
+    window.pickBlock = function(idx) {
+      if (roLocked) return;
+      const block = document.getElementById('ro-b' + idx);
+      if (block.classList.contains('selected') || block.classList.contains('placed')) return;
+      roOrder.push(idx);
+      const num = document.getElementById('ro-n' + idx);
+      num.textContent = roOrder.length;
+      block.classList.add('placed');
+      if (roOrder.length === RO_CORRECT.length) checkReorder();
+    };
+
+    function checkReorder() {
+      roLocked = true;
+      const lang = getLang();
+      const isOk = roOrder.every((v, i) => v === RO_CORRECT[i]);
+      const result = document.getElementById('ro-result');
+      if (isOk) {
+        result.innerHTML = '<span class="ro-ok">✅ ' + (lang === 'bm' ? 'Betul! Urutan tepat.' : 'Correct! Perfect sequence.') + '</span>';
+        result.className = 'ro-result ok';
+        const badge = document.getElementById('t2-badge');
+        badge.textContent = '✅ Done';
+        badge.className = 'tier-status-badge done';
+        document.getElementById('ro-reset-btn').style.display = 'none';
+        tsPost({ event: 'act2_t2', chapter: '2', t2_done: true, t2_order: roOrder.join(',') });
+      } else {
+        result.innerHTML = '<span class="ro-err">❌ ' + (lang === 'bm' ? 'Urutan tidak tepat. Cuba lagi.' : 'Sequence incorrect. Try again.') + '</span>';
+        result.className = 'ro-result err';
+        document.getElementById('ro-reset-btn').style.display = 'inline-block';
+        const badge = document.getElementById('t2-badge');
+        badge.textContent = '⚠️';
+        badge.className = 'tier-status-badge partial';
+      }
+    }
+
+    window.resetReorder = function() {
+      roOrder = [];
+      roLocked = false;
+      const n_blocks = RO_CORRECT.length;
+      for (let i = 0; i < n_blocks; i++) {
+        const block = document.getElementById('ro-b' + i);
+        block.classList.remove('placed','selected');
+        document.getElementById('ro-n' + i).textContent = '—';
+      }
+      document.getElementById('ro-result').innerHTML = '';
+      document.getElementById('ro-result').className = 'ro-result';
+      document.getElementById('ro-reset-btn').style.display = 'none';
+    };
+
+    // ── Tier panel toggles ──
+    window.togglePanel = function(tier) {
+      const panel = document.getElementById(tier + '-panel');
+      const toggle = document.querySelector('#tier-' + (tier==='t1'?1:tier==='t2'?2:4) + ' .tier-toggle');
+      if (!panel) return;
+      const open = panel.style.display !== 'none';
+      panel.style.display = open ? 'none' : 'block';
+      if (toggle) toggle.textContent = open ? '▶' : '▼';
+    };
+
+    window.toggleT3Panel = function() {
+      const panel = document.getElementById('t3-panel');
+      const toggle = document.querySelector('#tier-3 .tier-toggle');
+      if (!panel) return;
+      const open = panel.style.display !== 'none';
+      panel.style.display = open ? 'none' : 'block';
+      if (toggle) toggle.textContent = open ? '▶' : '▼';
+    };
+
+    // ── Scenario hints ──
+    const SCENARIO_HINTS = {
+  '1': { en: 'Canteen is meant to be a shared relaxation space. What policies, times, or behaviours are creating conflict?', bm: 'Pantri dimaksudkan sebagai ruang santai bersama. Polisi, waktu, atau tingkah laku apakah yang mewujudkan konflik?' },
+  '2': { en: 'What is the purpose of a work WhatsApp group? When does it stop serving that purpose?', bm: 'Apakah tujuan kumpulan WhatsApp kerja? Bilakah ia berhenti memenuhi tujuan tersebut?' },
+  '3': { en: 'Is 15 minutes actually enough for a proper break? What systemic factors are behind this constraint?', bm: 'Adakah 15 minit benar-benar cukup untuk rehat yang baik? Apakah faktor sistemik di sebalik kekangan ini?' },
+  '4': { en: 'How do people decide who deserves a parking spot? What is the actual demand vs supply?', bm: 'Bagaimana orang memutuskan siapa yang layak mendapat tempat letak kereta? Apakah permintaan sebenar berbanding bekalan?' },
+  '5': { en: 'What would a \'successful\' rainy-day event look like? What can be planned vs adapted in real time?', bm: 'Bagaimana rupa \'acara hari hujan yang berjaya\'? Apa yang boleh dirancang berbanding disesuaikan dalam masa nyata?' },
+  '6': { en: 'Why is the room empty? Is it a promotion problem, a relevance problem, or something else?', bm: 'Mengapa bilik itu kosong? Adakah masalah promosi, masalah relevansi, atau sesuatu yang lain?' },
+  '7': { en: 'Who should be participating and why aren\'t they? Is the barrier awareness, timing, relevance, or motivation?', bm: 'Siapa yang sepatutnya menyertai dan mengapa mereka tidak hadir? Adakah halangnya kesedaran, masa, relevansi, atau motivasi?' },
+  '8': { en: 'How does misinformation spread? What structures help contain it quickly and credibly?', bm: 'Bagaimana maklumat salah tersebar? Struktur apakah yang membantu mengekangnya dengan cepat dan boleh dipercayai?' },
+  '9': { en: 'What makes a message \'go viral\'? What are the responsibilities of a civil servant when this happens?', bm: 'Apakah yang menjadikan mesej \'viral\'? Apakah tanggungjawab penjawat awam apabila ini berlaku?' },
+  '10': { en: 'What would a \'necessary\' 2-hour meeting look like? What makes meetings expand beyond what\'s needed?', bm: 'Bagaimana rupa mesyuarat 2 jam yang \'perlu\'? Apakah yang menyebabkan mesyuarat mengembang melebihi keperluan?' }
+};
+    window.showScenarioHint = function(val) {
+      const hintDiv = document.getElementById('act2-sc-hint');
+      if (!hintDiv) return;
+      if (!val || !SCENARIO_HINTS[val]) { hintDiv.style.display='none'; return; }
+      const lang = getLang();
+      const hint = SCENARIO_HINTS[val];
+      hintDiv.innerHTML = '💡 ' + (lang==='bm' ? hint.bm : hint.en);
+      hintDiv.style.display = 'block';
+    };
+
+    // ── Word counter ──
+    window.updateCount = function(textId, countId, min, max) {
+      const ta = document.getElementById(textId);
+      const cd = document.getElementById(countId);
+      if (!ta || !cd) return;
+      const words = ta.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+      let cls = '';
+      if (words < min) cls = 'count-low';
+      else if (words > max) cls = 'count-over';
+      else cls = 'count-ok';
+      cd.textContent = words + ' / ' + min + '–' + max + ' words';
+      cd.className = 't3-count ' + cls;
+    };
+
+    // ── T3 Submit ──
+    window.submitActivity2 = function() {
+      const topic = document.getElementById('act2-topic').value;
+      const role  = document.getElementById('act2-role').value.trim();
+      const s     = document.getElementById('act2-s').value.trim();
+      const c     = document.getElementById('act2-c').value.trim();
+      const r     = document.getElementById('act2-r').value.trim();
+      if (!topic || !role || !s || !c || !r) {
+        const lang = getLang();
+        alert(lang === 'bm' ? 'Sila lengkapkan semua medan.' : 'Please complete all fields.');
+        return;
+      }
+      const btn = document.getElementById('act2-submit-btn');
+      btn.disabled = true;
+      tsPost({ event: 'activity_submit', chapter: '2', scenario: topic, role: role, t3_situation: s, t3_complication: c, t3_resolution: r, t3_done: true });
+      document.getElementById('act2-success').style.display = 'block';
+      const badge = document.getElementById('t3-badge');
+      badge.textContent = '✅ Done';
+      badge.className = 'tier-status-badge done';
+    };
+
+    // ── T4 Submit ──
+    window.submitT4 = function(chNum) {
+      const s   = document.getElementById('act' + chNum + '-t4-s').value.trim();
+      const c   = document.getElementById('act' + chNum + '-t4-c').value.trim();
+      const r   = document.getElementById('act' + chNum + '-t4-r').value.trim();
+      const ask = document.getElementById('act' + chNum + '-t4-ask').value.trim();
+      if (!s || !c || !r) {
+        const lang = getLang();
+        alert(lang === 'bm' ? 'Sila lengkapkan ketiga-tiga slaid.' : 'Please complete all three slides.');
+        return;
+      }
+      tsPost({ event: 'act' + chNum + '_t4', chapter: String(chNum), t4_situation: s, t4_complication: c, t4_resolution: r, t4_ask: ask, t4_done: true });
+      document.getElementById('t4-success').style.display = 'block';
+      const badge = document.getElementById('t4-badge');
+      badge.textContent = '✅ Done';
+      badge.className = 'tier-status-badge done';
+    };
+
+    // Auto-populate T3 scenario from Ch1 localStorage if available
+    (function() {
+      const saved = localStorage.getItem('act1_sc_title');
+      if (saved) {
+        const sel = document.getElementById('act2-topic');
+        if (sel) {
+          for (let i = 0; i < sel.options.length; i++) {
+            if (sel.options[i].text.startsWith(saved.split('/')[0].trim())) {
+              sel.selectedIndex = i;
+              showScenarioHint(sel.value);
+              break;
+            }
+          }
+        }
+      }
+    })();
+  })();
+  // ═══ END TIER ACTIVITIES — CH2 ═══════════════════════════════════════
+
+</script>
+</body>
+</html>

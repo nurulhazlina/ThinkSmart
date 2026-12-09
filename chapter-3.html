@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 3: Root Cause Analysis | Thinking Smart Workshop</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23D4870A'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='14' font-weight='900' fill='%23fff' font-family='Arial'%3ETS%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#1E3A5F;--gold:#D4870A;--gold-lt:#F5A623;--white:#FFFFFF;
+  --lbg:#F4F7FB;--blue:#2563AB;--txt:#1A2340;--grey:#5A6472;
+  --grn:#1B7A3B;--red:#C0392B;--pur:#6B3FA0;
+  --radius:10px;--shadow:0 2px 16px rgba(30,58,95,.10);
+  --nav-h:52px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--lbg);color:var(--txt);}
+.tagline-strip{display:flex;height:40px;overflow:hidden;}
+.ts-chevron{flex:1;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#fff;position:relative;}
+.ts-chevron:not(:last-child)::after{content:'';position:absolute;right:-18px;top:0;width:0;height:0;border-top:20px solid transparent;border-bottom:20px solid transparent;z-index:5;}
+.ts-c1{background:#2563AB;z-index:4;}.ts-c1::after{border-left:18px solid #2563AB;}
+.ts-c2{background:#C0392B;z-index:3;}.ts-c2::after{border-left:18px solid #C0392B;}
+.ts-c3{background:#D4870A;z-index:2;}.ts-c3::after{border-left:18px solid #D4870A;}
+.ts-c4{background:#0D9488;z-index:1;}
+.sitenav{background:var(--navy);position:sticky;top:0;z-index:200;box-shadow:0 2px 16px rgba(0,0,0,.22);}
+.sitenav .wrap{max-width:980px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:4px;height:var(--nav-h);}
+.brand{font-size:16px;font-weight:900;color:#fff;text-decoration:none;letter-spacing:-.3px;margin-right:8px;white-space:nowrap;cursor:pointer;}
+.brand span{font-size:11px;font-weight:500;color:rgba(255,255,255,.55);display:block;letter-spacing:.2px;margin-top:-2px;}
+.nl{font-size:13px;font-weight:600;color:rgba(255,255,255,.75);text-decoration:none;padding:6px 12px;border-radius:6px;white-space:nowrap;transition:all .15s;cursor:pointer;background:none;border:none;}
+.nl:hover,.nl.active{background:rgba(255,255,255,.12);color:#fff;}
+.spacer{flex:1;}
+.navsel{position:relative;}
+.navsel summary{font-size:13px;font-weight:600;color:rgba(255,255,255,.75);padding:6px 14px 6px 12px;border-radius:6px;cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;transition:all .15s;white-space:nowrap;}
+.navsel summary::-webkit-details-marker{display:none;}
+.navsel summary::after{content:'▾';font-size:10px;color:rgba(255,255,255,.5);}
+.navsel summary:hover,.navsel[open] summary{background:rgba(255,255,255,.12);color:#fff;}
+.navmenu{position:absolute;top:calc(100% + 6px);left:0;background:#fff;border-radius:var(--radius);box-shadow:0 8px 32px rgba(0,0,0,.18);min-width:280px;padding:8px 0;z-index:300;}
+.navmenu a{display:block;padding:9px 18px;font-size:13px;color:var(--txt);text-decoration:none;transition:background .12s;}
+.navmenu a:hover{background:var(--lbg);}
+.navmenu a b{color:var(--navy);margin-right:4px;}
+.navmenu a.active{background:#fff8ed;color:var(--gold);}
+.cta{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;padding:11px 22px;border-radius:8px;text-decoration:none;transition:all .2s;cursor:pointer;border:none;}
+.cta.primary{background:var(--gold);color:#fff;}
+.cta.primary:hover{background:var(--gold-lt);}
+.cta.alt{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.25);}
+.cta.alt:hover{background:rgba(255,255,255,.2);}
+.ch-progress{max-width:980px;margin:0 auto;padding:24px 20px 0;}
+.cp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;}
+.cp-cell{background:#fff;border-radius:8px;box-shadow:var(--shadow);padding:12px 8px;text-align:center;cursor:pointer;transition:all .2s;border:2px solid transparent;}
+.cp-cell:hover{border-color:var(--gold);transform:translateY(-2px);}
+.cp-cell.active-ch{border-color:var(--gold);background:#fff8ed;}
+.cp-cell .cpn{font-size:11px;font-weight:800;color:var(--grey);text-transform:uppercase;letter-spacing:1px;}
+.cp-cell .cpt{font-size:11px;font-weight:700;color:var(--navy);margin-top:3px;line-height:1.3;}
+@media(max-width:620px){.cp-grid{grid-template-columns:repeat(4,1fr);}}
+.site-body{max-width:980px;margin:0 auto;padding:32px 20px 60px;}
+.chapter{display:block;animation:fadein .3s;}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ch-hero{background:var(--navy);color:#fff;border-radius:var(--radius);padding:28px 30px;margin-bottom:28px;position:relative;overflow:hidden;}
+.ch-hero::after{content:'';position:absolute;right:-30px;top:-30px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.04);}
+.ch-hero .ch-num{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gold-lt);margin-bottom:8px;}
+.ch-hero h2{font-size:24px;font-weight:800;line-height:1.2;margin-bottom:8px;}
+.ch-hero .ch-sub{font-size:13px;font-weight:700;color:var(--gold-lt);margin-bottom:10px;font-style:italic;}
+.ch-hero .ch-tagline{font-size:14px;color:rgba(255,255,255,.75);line-height:1.6;max-width:600px;}
+.ch-hero .ch-lo{margin-top:16px;background:rgba(255,255,255,.08);border-radius:8px;padding:14px 16px;font-size:13px;color:rgba(255,255,255,.85);line-height:1.6;}
+.ch-hero .ch-lo strong{color:var(--gold-lt);}
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin-bottom:20px;}
+.card-title{font-size:13px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid #f0e8d8;display:flex;align-items:center;gap:8px;}
+.card-title .ct-icon{font-size:17px;}
+.fw-row{display:flex;gap:12px;margin-bottom:12px;align-items:flex-start;}
+.fw-row:last-child{margin-bottom:0;}
+.fw-key{flex-shrink:0;background:var(--navy);color:#fff;font-size:12px;font-weight:800;border-radius:6px;padding:4px 11px;min-width:36px;text-align:center;margin-top:2px;letter-spacing:.5px;}
+.fw-val{font-size:14px;color:var(--txt);line-height:1.6;}
+.fw-val strong{color:var(--navy);}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px;}
+@media(max-width:540px){.grid-2{grid-template-columns:1fr;}}
+.grid-cell{background:var(--lbg);border-radius:8px;padding:14px 16px;}
+.grid-cell .gc-head{font-size:12px;font-weight:800;color:var(--navy);margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.grid-cell .gc-body{font-size:13px;color:var(--grey);line-height:1.55;}
+.tip-box{background:#f0f7ff;border:1.5px solid #c8d8f0;border-radius:8px;padding:12px 16px;margin-top:14px;font-size:13.5px;color:var(--blue);line-height:1.6;}
+.tip-box::before{content:"💡 ";}
+.check-list{list-style:none;margin-top:4px;}
+.check-list li{font-size:14px;color:var(--txt);line-height:1.6;margin-bottom:8px;padding-left:26px;position:relative;}
+.check-list li::before{position:absolute;left:0;top:1px;font-size:15px;}
+.check-list li.do::before{content:"✅";}
+.check-list li.dont::before{content:"❌";}
+.ch-nav{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;}
+footer{background:#0d2318;color:rgba(255,255,255,.65);margin-top:60px;padding:40px 20px 28px;}
+footer .wrap{max-width:980px;margin:0 auto;}
+footer .f-brand-block{text-align:center;margin-bottom:28px;}
+footer .fb-tagline{font-size:14px;font-weight:700;color:rgba(255,255,255,.85);letter-spacing:.5px;margin-bottom:4px;}
+footer .fb-name{font-size:11px;font-weight:800;color:rgba(255,255,255,.45);letter-spacing:3px;text-transform:uppercase;}
+footer .f-meta{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:28px;font-size:12px;color:rgba(255,255,255,.4);}
+footer .f-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin-bottom:0;}
+footer .f-links a{color:rgba(255,255,255,.45);text-decoration:none;font-size:12px;padding:4px 12px;transition:color .15s;}
+footer .f-links a:hover{color:#fff;}
+footer .f-divider{border:none;border-top:1px solid rgba(255,255,255,.08);margin:24px 0;}
+footer .f-bottom{font-size:11px;text-align:center;color:rgba(255,255,255,.3);}
+
+/* ── Language toggle ── */
+html[lang="bm"] .lang-en{display:none;}
+html[lang="en"] .lang-bm{display:none;}
+#lt-en,#lt-bm{border:none;background:transparent;color:rgba(255,255,255,.6);font-size:12px;font-weight:800;padding:5px 12px;border-radius:18px;cursor:pointer;font-family:inherit;transition:all .15s;}
+#lt-en.active,#lt-bm.active{background:rgba(255,255,255,.22);color:#fff;}
+.pc-chip.show{display:flex!important;}
+
+/* ── Symptom vs Root Cause comparison ── */
+.svc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px;}
+@media(max-width:540px){.svc-wrap{grid-template-columns:1fr;}}
+.svc-card{border-radius:10px;padding:18px 20px;}
+.svc-card.symptom{background:#fff4f4;border:2px solid #fcc;}
+.svc-card.root{background:#f0faf4;border:2px solid #b8e8c8;}
+.svc-card .svc-label{font-size:11px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;}
+.svc-card.symptom .svc-label{color:#C0392B;}
+.svc-card.root .svc-label{color:#1B7A3B;}
+.svc-card .svc-icon{font-size:28px;margin-bottom:8px;display:block;}
+.svc-card .svc-title{font-size:15px;font-weight:800;color:var(--navy);margin-bottom:6px;}
+.svc-card .svc-desc{font-size:13px;line-height:1.6;color:var(--grey);}
+.svc-card .svc-example{margin-top:10px;font-size:12.5px;border-radius:6px;padding:8px 12px;font-style:italic;}
+.svc-card.symptom .svc-example{background:#ffe8e8;color:#8B1A1A;}
+.svc-card.root .svc-example{background:#e0f4e8;color:#1B4D2E;}
+.svc-arrow{display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--gold);}
+@media(max-width:540px){.svc-arrow{transform:rotate(90deg);}}
+
+/* ── 5 Steps flow ── */
+.steps-flow{display:flex;flex-direction:column;gap:0;margin-top:4px;}
+.step-item{display:flex;gap:0;position:relative;}
+.step-item:not(:last-child)::before{content:'';position:absolute;left:22px;top:52px;width:2px;bottom:-8px;background:linear-gradient(to bottom,var(--navy) 0%,rgba(30,58,95,.2) 100%);z-index:0;}
+.step-num{flex-shrink:0;width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;font-size:16px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-right:16px;position:relative;z-index:1;box-shadow:0 2px 8px rgba(30,58,95,.25);}
+.step-body{flex:1;background:#fff;border:1.5px solid #e4ebf5;border-radius:10px;padding:14px 16px;margin-bottom:12px;}
+.step-body .sb-title{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:6px;}
+.step-body .sb-desc{font-size:13px;color:var(--grey);line-height:1.6;}
+.step-body .sb-tip{margin-top:8px;background:var(--lbg);border-radius:6px;padding:7px 12px;font-size:12.5px;color:var(--blue);line-height:1.5;}
+.step-body .sb-formula{margin-top:10px;background:var(--navy);border-radius:8px;padding:12px 16px;font-size:13px;color:rgba(255,255,255,.9);line-height:1.8;}
+.step-body .sb-formula span{color:var(--gold-lt);font-weight:800;}
+
+/* ── Stop Decision Flowchart ── */
+.flowchart{display:flex;flex-direction:column;align-items:center;gap:0;margin-top:12px;padding:0 10px;}
+.fc-node{border-radius:10px;padding:12px 20px;text-align:center;font-size:13px;font-weight:700;line-height:1.4;min-width:220px;max-width:320px;width:100%;}
+.fc-node.start{background:var(--navy);color:#fff;border-radius:50px;}
+.fc-node.question{background:#fff;border:2.5px solid var(--gold);color:var(--navy);border-radius:12px;position:relative;}
+.fc-node.question::before{content:'?';position:absolute;right:-14px;top:-14px;background:var(--gold);color:#fff;width:26px;height:26px;border-radius:50%;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1;}
+.fc-node.action{background:#fff4e0;border:1.5px solid #f5c97a;color:var(--navy);}
+.fc-node.stop-no{background:#fff4f4;border:1.5px solid #fcc;color:#8B1A1A;}
+.fc-node.stop-yes{background:#f0faf4;border:2px solid #b8e8c8;color:#1B4D2E;font-weight:900;border-radius:50px;}
+.fc-arrow{display:flex;flex-direction:column;align-items:center;gap:1px;margin:4px 0;}
+.fc-arrow .fa-line{width:2px;height:18px;background:#94a3b8;}
+.fc-arrow .fa-head{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid #94a3b8;}
+.fc-label{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--grey);margin:2px 0;}
+.fc-branch{display:grid;grid-template-columns:1fr 60px 1fr;align-items:start;width:100%;gap:0;margin:4px 0;}
+.fc-branch-mid{display:flex;flex-direction:column;align-items:center;padding-top:12px;}
+.fc-branch-left,.fc-branch-right{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.fc-branch-left .fc-label{color:#C0392B;}
+.fc-branch-right .fc-label{color:#1B7A3B;}
+.fc-h-line{width:100%;height:2px;background:#94a3b8;margin-top:12px;}
+
+/* ── Toyota table ── */
+.toyota-ctrl{display:flex;align-items:center;gap:12px;background:#f7f9fc;border:1.5px solid #e0e8f4;border-radius:9px;padding:12px 16px;margin-bottom:14px;flex-wrap:wrap;}
+.toyota-reveal-btn{background:var(--navy);color:#fff;border:none;border-radius:7px;padding:9px 18px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;transition:background .15s;white-space:nowrap;}
+.toyota-reveal-btn:hover{background:#2563a8;}
+.toyota-reveal-btn:disabled{background:#9db8cc;cursor:not-allowed;}
+.toyota-reset-btn{background:transparent;color:var(--grey);border:1.5px solid #d0d9e4;border-radius:7px;padding:8px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s;white-space:nowrap;}
+.toyota-prog-wrap{flex:1;min-width:50px;height:7px;background:#dde6f0;border-radius:4px;overflow:hidden;}
+.toyota-prog-fill{height:100%;background:var(--navy);border-radius:4px;width:0%;transition:width .45s ease;}
+.toyota-counter{font-size:12px;font-weight:800;color:var(--grey);white-space:nowrap;}
+.toyota-wrap{overflow-x:auto;border-radius:var(--radius);box-shadow:0 1px 8px rgba(30,58,95,.08);}
+.toyota-tbl{width:100%;border-collapse:collapse;min-width:580px;}
+.toyota-tbl thead tr{background:var(--navy);}
+.toyota-tbl thead th{padding:11px 14px;font-size:12px;font-weight:800;color:#fff;text-align:left;line-height:1.4;}
+.toyota-tbl tbody tr{border-bottom:1px solid #edf1f7;transition:background .2s;}
+.toyota-tbl tbody tr.row-hidden td{opacity:0;pointer-events:none;}
+.toyota-tbl tbody tr.row-shown{animation:fadein .35s;}
+.toyota-tbl tbody td{padding:12px 14px;vertical-align:top;font-size:13px;line-height:1.5;}
+.toyota-tbl tbody tr:nth-child(odd){background:#fff;}
+.toyota-tbl tbody tr:nth-child(even){background:#f8fafd;}
+.toyota-num{font-size:22px;font-weight:900;color:var(--navy);text-align:center;min-width:36px;}
+.toyota-q{color:var(--navy);font-weight:600;}
+.toyota-a{color:var(--grey);}
+.toyota-action{color:var(--txt);}
+.toyota-action .ta-bad{color:#8B2020;font-size:12px;display:block;font-style:italic;}
+.toyota-action .ta-good{color:#1B7A3B;font-weight:800;}
+.toyota-hint{font-size:12px;color:var(--grey);font-style:italic;margin-top:6px;}
+
+/* ── Common Mistakes (reuse cm-* from ch2 visual language) ── */
+@keyframes cm-slide-in{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:translateX(0)}}
+@keyframes cm-slide-in-r{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
+.cm-ctrl{display:flex;align-items:center;gap:12px;background:#f7f9fc;border:1.5px solid #e0e8f4;border-radius:9px;padding:12px 16px;margin-bottom:18px;flex-wrap:wrap;}
+.cm-reveal-btn{background:var(--navy);color:#fff;border:none;border-radius:7px;padding:9px 18px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;transition:background .15s;white-space:nowrap;}
+.cm-reveal-btn:hover{background:#2563a8;}
+.cm-reveal-btn:disabled{background:#9db8cc;cursor:not-allowed;}
+.cm-reset-btn{background:transparent;color:var(--grey);border:1.5px solid #d0d9e4;border-radius:7px;padding:8px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s;white-space:nowrap;}
+.cm-prog-wrap{flex:1;min-width:50px;height:7px;background:#dde6f0;border-radius:4px;overflow:hidden;}
+.cm-prog-fill{height:100%;background:var(--navy);border-radius:4px;width:0%;transition:width .45s ease;}
+.cm-counter{font-size:12px;font-weight:800;color:var(--grey);white-space:nowrap;min-width:48px;text-align:right;}
+.cm-hint{font-size:11.5px;color:#8a9ab5;font-style:italic;width:100%;margin-top:4px;}
+.cm-items{display:flex;flex-direction:column;gap:10px;}
+.cm-item{border-radius:10px;padding:15px 18px;display:none;}
+.cm-item.shown{display:block;}
+.cm-dont{background:#fff;border:1.5px solid #fce8e8;border-left:5px solid #C0392B;animation:cm-slide-in .4s cubic-bezier(.22,.68,0,1.2);}
+.cm-do{background:#fff;border:1.5px solid #e4f4ea;border-left:5px solid #1B7A3B;animation:cm-slide-in-r .4s cubic-bezier(.22,.68,0,1.2);}
+.cm-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.cm-ico{font-size:20px;line-height:1;flex-shrink:0;}
+.cm-lbl{font-size:14px;font-weight:900;color:var(--navy);line-height:1.3;}
+.cm-quote{background:#fef4f4;border-left:3px solid #E74C3C;border-radius:0 6px 6px 0;padding:8px 13px;font-size:13px;color:#8B1A1A;font-style:italic;margin-bottom:9px;line-height:1.6;}
+.cm-why{font-size:13px;color:var(--grey);line-height:1.6;}
+.cm-tip{background:#f0faf4;border-left:3px solid #1B7A3B;border-radius:0 6px 6px 0;padding:9px 13px;font-size:13px;color:#1B4D2E;line-height:1.6;}
+
+/* ── Mistake visuals ── */
+.cmv{margin:12px 0 8px;border-radius:8px;overflow:hidden;}
+/* M1: Stopping Early — 3-step flow */
+.cmv-flow{display:flex;align-items:center;gap:0;flex-wrap:wrap;}
+.cmv-flow-box{flex:1;min-width:90px;padding:9px 12px;text-align:center;font-size:12px;font-weight:700;line-height:1.4;position:relative;}
+.cmv-flow-box.fact{background:#EAF5EA;border:2px solid #1B7A3B;border-radius:8px;color:#1B4D2E;}
+.cmv-flow-box.assum{background:#FEF0F0;border:2px solid #C0392B;border-radius:8px;color:#8B1A1A;}
+.cmv-flow-box.wrong{background:#F3F4F6;border:2px solid #9CA3AF;border-radius:8px;color:#4B5563;}
+.cmv-flow-arrow{font-size:18px;color:#9db8cc;padding:0 4px;flex-shrink:0;}
+.cmv-tag{display:inline-block;font-size:10px;font-weight:800;border-radius:4px;padding:1px 6px;margin-bottom:3px;}
+.cmv-tag.ok{background:#1B7A3B;color:#fff;}
+.cmv-tag.bad{background:#C0392B;color:#fff;}
+.cmv-tag.grey{background:#9CA3AF;color:#fff;}
+/* M2: Ending at Person — split */
+.cmv-split{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.cmv-col{border-radius:8px;padding:11px 13px;}
+.cmv-col.blame{background:#FEF0F0;border:1.5px solid #E74C3C;}
+.cmv-col.system{background:#EAF5EA;border:1.5px solid #1B7A3B;}
+.cmv-col-title{font-size:11px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;margin-bottom:6px;}
+.cmv-col.blame .cmv-col-title{color:#C0392B;}
+.cmv-col.system .cmv-col-title{color:#1B7A3B;}
+.cmv-col-body{font-size:12px;line-height:1.5;color:var(--txt);}
+.cmv-col-verdict{margin-top:7px;font-size:12px;font-weight:800;}
+.cmv-col.blame .cmv-col-verdict{color:#C0392B;}
+.cmv-col.system .cmv-col-verdict{color:#1B7A3B;}
+/* M3: Opinion — verification chain */
+.cmv-chain{display:flex;flex-direction:column;gap:0;align-items:flex-start;padding:4px 0;}
+.cmv-link{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:7px;width:100%;box-sizing:border-box;}
+.cmv-link.verified{background:#EAF5EA;border:1.5px solid #1B7A3B;}
+.cmv-link.unverified{background:#FEF0F0;border:1.5px solid #C0392B;}
+.cmv-link-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;}
+.cmv-link.verified .cmv-link-dot{background:#1B7A3B;}
+.cmv-link.unverified .cmv-link-dot{background:#C0392B;}
+.cmv-link-text{font-size:12px;font-weight:600;color:var(--txt);}
+.cmv-link-badge{margin-left:auto;font-size:10px;font-weight:800;padding:2px 7px;border-radius:4px;white-space:nowrap;}
+.cmv-link.verified .cmv-link-badge{background:#1B7A3B;color:#fff;}
+.cmv-link.unverified .cmv-link-badge{background:#C0392B;color:#fff;}
+.cmv-chain-arrow{padding:2px 0 2px 15px;font-size:14px;color:#9db8cc;}
+/* M4: Branching vs single */
+.cmv-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.cmv-tree-col{border-radius:8px;padding:10px 12px;}
+.cmv-tree-col.bad-col{background:#FEF0F0;border:1.5px solid #E74C3C;}
+.cmv-tree-col.good-col{background:#EAF5EA;border:1.5px solid #1B7A3B;}
+.cmv-tree-col-label{font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.7px;margin-bottom:7px;}
+.cmv-tree-col.bad-col .cmv-tree-col-label{color:#C0392B;}
+.cmv-tree-col.good-col .cmv-tree-col-label{color:#1B7A3B;}
+.cmv-node{background:#fff;border:1.5px solid #ccd5e0;border-radius:5px;padding:4px 8px;font-size:11px;text-align:center;font-weight:700;color:var(--navy);margin:3px auto;width:fit-content;}
+.cmv-node.root-cause-node{border-color:#1B7A3B;color:#1B4D2E;background:#EAF5EA;}
+.cmv-node.root-cause-node-b{border-color:#C0392B;color:#8B1A1A;background:#FEF0F0;}
+.cmv-node-row{display:flex;gap:6px;justify-content:center;}
+.cmv-node-sm{background:#fff;border:1.5px solid #ccd5e0;border-radius:5px;padding:3px 7px;font-size:10px;text-align:center;font-weight:700;color:var(--navy);}
+.cmv-node-sm.rc{border-color:#1B7A3B;color:#1B4D2E;background:#EAF5EA;}
+.cmv-arr{text-align:center;font-size:12px;color:#9db8cc;line-height:1;}
+.cmv-arr-row{display:flex;gap:6px;justify-content:center;font-size:12px;color:#9db8cc;}
+/* Five-fix summary panel */
+.five-fix{margin-top:14px;border-radius:10px;overflow:hidden;border:1.5px solid #e0e8f4;}
+.five-fix-header{background:#C0392B;color:#fff;padding:9px 16px;font-size:13px;font-weight:900;line-height:1.3;}
+.five-fix-row{display:flex;align-items:center;gap:0;border-bottom:1px solid #edf1f7;}
+.five-fix-row:last-child{border-bottom:none;}
+.ffr-depth{width:34px;min-width:34px;background:var(--navy);color:#fff;font-size:14px;font-weight:900;text-align:center;padding:9px 0;align-self:stretch;display:flex;align-items:center;justify-content:center;}
+.ffr-cause{flex:1.4;padding:8px 12px;font-size:12px;color:var(--txt);border-right:1px solid #edf1f7;}
+.ffr-fix{flex:1.5;padding:8px 12px;font-size:12px;}
+.ffr-fix.fix-bad{color:#8B1A1A;font-style:italic;}
+.ffr-fix.fix-warn{color:#B45309;font-style:italic;}
+.ffr-fix.fix-ok{color:#1B4D2E;font-weight:800;}
+.ffr-icon{margin-right:4px;}
+
+/* ── Fishbone / Ishikawa ── */
+.fb-wrap{background:#f8fafd;border:1.5px solid #dde6f4;border-radius:12px;padding:18px 16px 14px;margin:14px 0;}
+.fb-ctrl{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
+.fb-play-btn{background:var(--navy);color:#fff;border:none;border-radius:7px;padding:8px 18px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;transition:background .15s;}
+.fb-play-btn:hover{background:#2563a8;}
+.fb-svg{width:100%;max-width:760px;display:block;margin:0 auto;}
+.fb-path{stroke-dasharray:1000;stroke-dashoffset:1000;}
+.fb-label-g{opacity:0;}
+/* Bone stroke styles */
+.fb-spine{stroke:#1E3A5F;stroke-width:3;fill:none;stroke-linecap:round;}
+.fb-bone{stroke:#0a9b8a;stroke-width:2.5;fill:none;stroke-linecap:round;}
+.fb-sub{stroke:#57c4b8;stroke-width:1.5;fill:none;stroke-linecap:round;}
+/* Category label text */
+.fb-cat-en,.fb-cat-bm{font-size:11.5px;font-weight:800;fill:#0a9b8a;text-anchor:middle;}
+.fb-cat-sub{font-size:10px;fill:#9db8cc;text-anchor:middle;}
+/* Problem box */
+.fb-prob-rect{fill:#1E3A5F;}
+.fb-prob-text{fill:#fff;font-size:11px;font-weight:900;text-anchor:middle;dominant-baseline:central;}
+.fb-prob-label{fill:#FFD580;font-size:9.5px;font-weight:700;text-anchor:middle;}
+.fb-arrow-fill{fill:#1E3A5F;}
+/* ── Animation: triggered by .fb-anim on the wrap ── */
+.fb-anim .fb-path{animation:fb-draw .7s ease both;}
+.fb-anim .fb-spine{animation-delay:0s;}
+.fb-anim .fb-b1,.fb-anim .fb-b4{animation-delay:.85s;}
+.fb-anim .fb-b2,.fb-anim .fb-b5{animation-delay:1.35s;}
+.fb-anim .fb-b3,.fb-anim .fb-b6{animation-delay:1.85s;}
+.fb-anim .fb-s1a,.fb-anim .fb-s1b,.fb-anim .fb-s4a,.fb-anim .fb-s4b{animation-delay:1.1s;}
+.fb-anim .fb-s2a,.fb-anim .fb-s2b,.fb-anim .fb-s5a,.fb-anim .fb-s5b{animation-delay:1.6s;}
+.fb-anim .fb-s3a,.fb-anim .fb-s3b,.fb-anim .fb-s6a,.fb-anim .fb-s6b{animation-delay:2.1s;}
+.fb-anim .fb-label-g{animation:fb-fade .5s ease both;}
+.fb-anim .fb-lg1,.fb-anim .fb-lg4{animation-delay:1.2s;}
+.fb-anim .fb-lg2,.fb-anim .fb-lg5{animation-delay:1.7s;}
+.fb-anim .fb-lg3,.fb-anim .fb-lg6{animation-delay:2.2s;}
+.fb-anim .fb-head-g{animation:fb-pop .5s ease .4s both;}
+.fb-anim .fb-tail{animation:fb-fade .4s ease 0s both;}
+@keyframes fb-draw{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+@keyframes fb-fade{from{opacity:0}to{opacity:1}}
+@keyframes fb-pop{from{opacity:0;transform:scale(.75) translateX(10px)}to{opacity:1;transform:scale(1) translateX(0)}}
+/* 6M Explorer */
+.fm6-heading{font-size:12px;font-weight:900;color:var(--navy);text-transform:uppercase;letter-spacing:.8px;margin:16px 0 8px;}
+.fm6-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}
+@media(max-width:480px){.fm6-grid{grid-template-columns:1fr 1fr;}}
+.fm6-tile{border-radius:9px;padding:11px 10px;cursor:pointer;text-align:center;transition:all .15s;border:2px solid transparent;user-select:none;}
+.fm6-tile:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.12);}
+.fm6-tile.active{border-color:var(--navy)!important;box-shadow:0 0 0 3px rgba(30,58,95,.18);}
+.fm6-icon{font-size:22px;margin-bottom:4px;}
+.fm6-name{font-size:11px;font-weight:800;color:var(--navy);line-height:1.3;}
+.fm6-namebm{font-size:10px;color:#6b7a99;font-weight:600;}
+.fm6-detail{background:#fff;border:1.5px solid #dde6f4;border-radius:9px;padding:14px 16px;margin-top:9px;display:none;}
+.fm6-detail.show{display:block;}
+.fm6-dtitle{font-size:13px;font-weight:900;color:var(--navy);margin-bottom:9px;}
+.fm6-exwrap{display:flex;flex-wrap:wrap;gap:6px;}
+.fm6-ex{background:#f0f4fb;border-radius:5px;padding:4px 11px;font-size:12px;color:var(--txt);}
+/* Pairing strip */
+.fb-pair{display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:#f0f4ff;border-left:4px solid #2563AB;border-radius:0 8px 8px 0;padding:10px 14px;margin-top:14px;font-size:12.5px;color:#1A2340;font-weight:600;}
+.fp-pill{color:#fff;border-radius:5px;padding:3px 10px;font-size:12px;font-weight:800;white-space:nowrap;}
+.fp-arr{color:#9db8cc;font-size:14px;font-weight:400;}
+/* ── Activity 3 ── */
+.act3-intro{font-size:14px;color:var(--grey);line-height:1.6;margin-bottom:18px;}
+.act3-case-select{margin-bottom:20px;}
+.act3-cs-label{font-size:12px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;}
+.act3-cases-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+@media(max-width:580px){.act3-cases-grid{grid-template-columns:1fr;}}
+.act3-case-btn{border-radius:8px;padding:10px 14px;cursor:pointer;color:#fff;font-size:13px;font-weight:700;border:3px solid transparent;text-align:left;transition:all .2s;font-family:inherit;line-height:1.3;}
+.act3-case-btn:hover{opacity:.88;transform:translateY(-1px);}
+.act3-case-btn.selected{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.5),0 4px 16px rgba(0,0,0,.2);}
+.act3-analysis{display:none;animation:fadein .3s;}
+.act3-analysis.shown{display:block;}
+.act3-banner{border-radius:10px;padding:16px 18px;margin-bottom:20px;color:#fff;}
+.act3-banner .ab3-title{font-size:16px;font-weight:900;margin-bottom:6px;}
+.act3-banner .ab3-stmt{font-size:13px;opacity:.88;line-height:1.5;}
+.act3-chain{display:flex;flex-direction:column;gap:0;margin-bottom:20px;}
+.act3-why-row{display:flex;gap:0;position:relative;}
+.act3-why-row:not(:last-child)::before{content:'';position:absolute;left:22px;top:52px;width:2px;bottom:-8px;background:linear-gradient(to bottom,var(--navy) 0%,rgba(30,58,95,.2) 100%);}
+.act3-why-num{flex-shrink:0;width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-right:16px;position:relative;z-index:1;box-shadow:0 2px 8px rgba(30,58,95,.25);}
+.act3-why-body{flex:1;background:#fff;border:1.5px solid #e4ebf5;border-radius:10px;padding:12px 14px;margin-bottom:12px;}
+.act3-why-body .wb-q{font-size:12px;font-weight:800;color:var(--navy);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;}
+.act3-why-body textarea{width:100%;border:1.5px solid #d0dbe8;border-radius:7px;padding:9px 12px;font-size:13.5px;color:var(--txt);font-family:inherit;resize:vertical;min-height:60px;transition:border-color .15s;background:#fafcff;}
+.act3-why-body textarea:focus{outline:none;border-color:var(--navy);background:#fff;}
+.act3-conclusion{background:var(--navy);border-radius:10px;padding:18px 20px;margin-bottom:20px;color:#fff;}
+.act3-conclusion .ac-label{font-size:11px;font-weight:800;color:var(--gold-lt);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;}
+.act3-conclusion .ac-formula{font-size:13px;color:rgba(255,255,255,.85);margin-bottom:12px;line-height:1.6;}
+.act3-conclusion textarea{width:100%;border:none;border-bottom:2px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);border-radius:6px 6px 0 0;padding:10px 14px;font-size:13.5px;color:#fff;font-family:inherit;resize:vertical;min-height:70px;transition:border-color .15s;}
+.act3-conclusion textarea:focus{outline:none;border-bottom-color:var(--gold-lt);}
+.act3-conclusion textarea::placeholder{color:rgba(255,255,255,.45);}
+.act3-submit-btn{background:var(--grn);color:#fff;border:none;padding:11px 24px;border-radius:8px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;transition:all .2s;}
+.act3-submit-btn:hover{background:#1e9444;}
+.act3-submit-btn:disabled{background:#7aab8a;cursor:not-allowed;}
+.act3-feedback{display:none;margin-top:12px;padding:12px 16px;border-radius:8px;font-size:13.5px;font-weight:700;line-height:1.5;}
+.act3-feedback.ok{background:#e6f7ee;color:#1B4D2E;display:block;}
+.act3-feedback.err{background:#fee;color:#8B2020;display:block;}
+
+/* ── T3 inline expandable panel ── */
+.t3-block{display:flex;flex-direction:column;gap:0;width:100%;}
+.t3-header{display:flex;gap:12px;align-items:flex-start;}
+.t3-actions{display:flex;gap:8px;align-items:center;flex-shrink:0;margin-top:2px;}
+.t3-toggle-btn{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:6px;font-size:11px;font-weight:800;padding:3px 10px;cursor:pointer;transition:all .2s;font-family:inherit;white-space:nowrap;}
+.t3-toggle-btn:hover{background:rgba(255,255,255,.3);}
+.t3-done-badge{display:none;background:#16a34a;color:#fff;border-radius:6px;font-size:11px;font-weight:800;padding:3px 10px;white-space:nowrap;}
+.t3-done-badge.show{display:inline-block;}
+.t3-panel{max-height:0;overflow:hidden;transition:max-height .4s ease,opacity .3s;opacity:0;margin-top:0;}
+.t3-panel.open{max-height:1200px;opacity:1;margin-top:14px;}
+.t3-inner-form{background:#fff;border-radius:8px;padding:20px 22px;}
+.t3-inner-form .fi-label{display:block;font-size:11px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px;}
+.t3-inner-form .fi-hint{font-size:12px;color:var(--grey);margin-bottom:5px;}
+.t3-inner-form textarea,.t3-inner-form input[type=text],.t3-inner-form select{width:100%;padding:11px 13px;border:2px solid #d8e4f0;border-radius:7px;font-size:14px;color:var(--txt);font-family:inherit;line-height:1.6;transition:border .15s;outline:none;background:#fff;}
+.t3-inner-form select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%231E3A5F' d='M6 8L0 0h12z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:36px;cursor:pointer;}
+.t3-inner-form textarea{resize:vertical;min-height:84px;}
+.t3-inner-form textarea:focus,.t3-inner-form input:focus,.t3-inner-form select:focus{border-color:var(--blue);}
+.t3-inner-form .fi{margin-bottom:16px;}
+.t3-inner-form .fi-topic-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+@media(max-width:540px){.t3-inner-form .fi-topic-row{grid-template-columns:1fr;}}
+.sc-hint{margin-top:7px;background:#eef4ff;border-left:3px solid var(--blue);border-radius:0 6px 6px 0;padding:8px 12px;font-size:12.5px;color:#374151;line-height:1.5;}
+.tx-inner{background:#fff;border-radius:8px;padding:20px 22px;}
+.quiz-q{margin-bottom:22px;}
+.quiz-q-num{font-size:10px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.quiz-q-text{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:12px;line-height:1.5;}
+.quiz-opts{display:flex;flex-direction:column;gap:8px;}
+.quiz-opt{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;border:2px solid #d8e4f0;border-radius:8px;cursor:pointer;transition:all .15s;font-size:13.5px;color:var(--txt);line-height:1.5;}
+.quiz-opt:hover{border-color:var(--blue);background:#f0f6ff;}
+.quiz-opt.selected{border-color:var(--blue);background:#f0f6ff;}
+.quiz-opt.correct{border-color:#16a34a;background:#f0fdf4;color:#166534;}
+.quiz-opt.wrong{border-color:#dc2626;background:#fef2f2;color:#991b1b;}
+.quiz-opt .opt-key{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.quiz-opt.correct .opt-key{background:#16a34a;}
+.quiz-opt.wrong .opt-key{background:#dc2626;}
+.quiz-feedback{font-size:12.5px;margin-top:8px;padding:8px 12px;border-radius:6px;display:none;line-height:1.5;}
+.quiz-feedback.show-ok{display:block;background:#f0fdf4;color:#166534;border-left:3px solid #16a34a;}
+.quiz-feedback.show-err{display:block;background:#fef2f2;color:#991b1b;border-left:3px solid #dc2626;}
+.quiz-score-banner{text-align:center;padding:14px 16px;border-radius:8px;margin-bottom:16px;font-weight:800;font-size:15px;}
+.quiz-score-banner.pass{background:#f0fdf4;color:#166534;border:2px solid #86efac;}
+.quiz-score-banner.fail{background:#fef2f2;color:#991b1b;border:2px solid #fca5a5;}
+.quiz-retry-btn{background:transparent;border:2px solid var(--navy);color:var(--navy);border-radius:7px;padding:8px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:8px;}
+.quiz-retry-btn:hover{background:var(--navy);color:#fff;}
+.ro-scenario{background:#eef4ff;border-radius:8px;padding:12px 15px;margin-bottom:16px;font-size:13px;color:var(--navy);line-height:1.6;}
+.ro-scenario strong{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--blue);margin-bottom:4px;}
+.ro-instructions{font-size:13px;color:var(--grey);margin-bottom:12px;line-height:1.5;}
+.ro-blocks{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.ro-block{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:2px solid #d8e4f0;border-radius:8px;cursor:pointer;transition:all .2s;font-size:13.5px;color:var(--txt);line-height:1.6;}
+.ro-block:hover{border-color:var(--blue);background:#f8faff;}
+.ro-block.picked{border-color:var(--blue);background:#eff6ff;}
+.ro-num{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px;opacity:0;transition:opacity .2s;}
+.ro-block.picked .ro-num{opacity:1;}
+.ro-result{padding:10px 14px;border-radius:8px;margin-bottom:12px;font-size:13.5px;font-weight:700;display:none;}
+.ro-result.ok{background:#f0fdf4;color:#166534;border:2px solid #86efac;display:block;}
+.ro-result.err{background:#fef2f2;color:#991b1b;border:2px solid #fca5a5;display:block;}
+.slide-plans{display:flex;flex-direction:column;gap:14px;margin-bottom:18px;}
+.slide-card{border:2px solid #d8e4f0;border-radius:10px;overflow:hidden;}
+.slide-card-head{padding:10px 15px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#fff;}
+.slide-card-head.s-head{background:var(--blue);}
+.slide-card-head.c-head{background:var(--gold);}
+.slide-card-head.r-head{background:var(--grn);}
+.slide-card-body{padding:12px 15px;}
+.slide-card-hint{font-size:12px;color:var(--grey);margin-bottom:8px;line-height:1.4;}
+.slide-card-body textarea{width:100%;padding:10px 12px;border:2px solid #d8e4f0;border-radius:7px;font-size:13.5px;color:var(--txt);font-family:inherit;resize:vertical;min-height:70px;line-height:1.6;transition:border .15s;outline:none;}
+.slide-card-body textarea:focus{border-color:var(--blue);}
+.slide-ask{background:#fff9e6;border:2px solid var(--gold);border-radius:10px;padding:14px 16px;margin-bottom:16px;}
+.slide-ask label{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--gold);margin-bottom:6px;}
+.slide-ask input{width:100%;padding:10px 12px;border:2px solid #fde68a;border-radius:7px;font-size:14px;color:var(--txt);font-family:inherit;outline:none;transition:border .15s;}
+.slide-ask input:focus{border-color:var(--gold);}
+.scr-label-s{background:#e8f0fb;color:var(--blue);border-radius:4px;padding:2px 7px;font-size:11px;font-weight:800;margin-left:6px;}
+.scr-label-c{background:#fff3e0;color:var(--gold);border-radius:4px;padding:2px 7px;font-size:11px;font-weight:800;margin-left:6px;}
+.scr-label-r{background:#e8f5e9;color:var(--grn);border-radius:4px;padding:2px 7px;font-size:11px;font-weight:800;margin-left:6px;}
+.char-count{font-size:11px;color:var(--grey);text-align:right;margin-top:4px;}
+.submit-btn{width:100%;background:var(--navy);color:#fff;border:none;border-radius:8px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px;}
+.submit-btn:hover:not(:disabled){background:var(--blue);transform:translateY(-1px);}
+.submit-btn:disabled{background:#94a3b8;cursor:default;}
+.submit-btn .btn-spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;display:none;}
+.submit-btn.loading .btn-spinner{display:block;}
+.submit-btn.loading .btn-text{display:none;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.success-banner{display:none;background:#e8f5e9;border:2px solid #86efac;border-radius:8px;padding:16px 18px;margin-top:16px;text-align:center;}
+.success-banner .sb-icon{font-size:28px;margin-bottom:6px;}
+.success-banner .sb-title{font-size:15px;font-weight:800;color:var(--grn);margin-bottom:4px;}
+.success-banner .sb-sub{font-size:13px;color:#166534;line-height:1.5;}
+
+/* ── Tier container structure ── */
+.tiers-intro{background:var(--navy);border-radius:var(--radius);padding:16px 20px;color:#fff;margin-bottom:4px;}
+.tiers-intro h3{font-size:16px;font-weight:800;color:var(--gold-lt);margin-bottom:6px;}
+.tiers-intro p{font-size:13px;color:rgba(255,255,255,.85);line-height:1.6;}
+.tier-header{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:8px;background:var(--navy);cursor:pointer;user-select:none;transition:background .15s;}
+.tier-header:hover{background:#1a3360;}
+.tier-title{flex:1;min-width:0;}
+.tier-title strong{display:block;font-size:14px;font-weight:800;color:#fff;line-height:1.3;}
+.tier-toggle{flex-shrink:0;color:rgba(255,255,255,.7);font-size:12px;transition:transform .3s;}
+.tier-panel{padding:16px 0 4px;}
+.tier-status-badge{flex-shrink:0;font-size:11px;font-weight:800;padding:2px 8px;border-radius:4px;display:none;}
+.tier-status-badge.done{display:inline-block;background:#16a34a;color:#fff;}
+.tier-status-badge.partial{display:inline-block;background:var(--gold);color:#fff;}
+/* ── T1 Quiz ── */
+.quiz-container{background:#fff;border-radius:8px;padding:20px 22px;}
+.quiz-q{margin-bottom:22px;}
+.quiz-q-num{font-size:10px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.quiz-q-text{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:12px;line-height:1.5;}
+.quiz-opts{display:flex;flex-direction:column;gap:8px;}
+.quiz-opt{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;border:2px solid #d8e4f0;border-radius:8px;cursor:pointer;transition:all .15s;font-size:13.5px;color:var(--txt);line-height:1.5;}
+.quiz-opt:hover{border-color:var(--blue);background:#f0f6ff;}
+.quiz-opt.selected{border-color:var(--blue);background:#f0f6ff;}
+.quiz-opt.correct{border-color:#16a34a;background:#f0fdf4;color:#166534;}
+.quiz-opt.wrong{border-color:#dc2626;background:#fef2f2;color:#991b1b;}
+.quiz-opt .opt-key{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.quiz-opt.correct .opt-key{background:#16a34a;}
+.quiz-opt.wrong .opt-key{background:#dc2626;}
+.quiz-feedback{font-size:12.5px;margin-top:8px;padding:8px 12px;border-radius:6px;display:none;line-height:1.5;}
+.quiz-feedback.show-ok{display:block;background:#f0fdf4;color:#166534;border-left:3px solid #16a34a;}
+.quiz-feedback.show-err{display:block;background:#fef2f2;color:#991b1b;border-left:3px solid #dc2626;}
+.quiz-actions{padding-top:16px;border-top:1px solid #edf1f7;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.btn-submit{background:var(--grn);color:#fff;border:none;padding:11px 24px;border-radius:8px;font-size:13.5px;font-weight:800;cursor:pointer;transition:background .2s;font-family:inherit;}
+.btn-submit:hover:not(:disabled){background:#155d2e;}
+.btn-submit:disabled{background:#9db8a0;cursor:not-allowed;}
+.quiz-score-row{font-size:14px;font-weight:700;color:var(--navy);}
+/* ── T2 Reorder ── */
+.ro-container{background:#fff;border-radius:8px;padding:20px 22px;}
+.ro-scenario{background:#eef4ff;border-radius:8px;padding:12px 15px;margin-bottom:16px;font-size:13px;color:var(--navy);line-height:1.6;}
+.ro-scenario strong{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--blue);margin-bottom:4px;}
+.ro-instructions{font-size:13px;color:var(--grey);margin-bottom:12px;line-height:1.5;}
+.ro-blocks{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.ro-block{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:2px solid #d8e4f0;border-radius:8px;cursor:pointer;transition:all .2s;font-size:13.5px;color:var(--txt);line-height:1.6;}
+.ro-block:hover{border-color:var(--blue);background:#f8faff;}
+.ro-block.picked{border-color:var(--blue);background:#eff6ff;}
+.ro-num{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px;opacity:0;transition:opacity .2s;}
+.ro-block.picked .ro-num{opacity:1;}
+.ro-label{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--blue);margin-bottom:3px;}
+.ro-result{padding:10px 14px;border-radius:8px;margin-bottom:12px;font-size:13.5px;font-weight:700;display:none;}
+.ro-result.ok{background:#f0fdf4;color:#166534;border:2px solid #86efac;display:block;}
+.ro-result.err{background:#fef2f2;color:#991b1b;border:2px solid #fca5a5;display:block;}
+.btn-reset{background:transparent;border:2px solid var(--navy);color:var(--navy);border-radius:7px;padding:8px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;}
+.btn-reset:hover{background:var(--navy);color:#fff;}
+/* ── T3 SCR Writing ── */
+.t3-block{display:flex;flex-direction:column;gap:12px;background:#fff;border-radius:8px;padding:20px 22px;}
+.t3-label{display:block;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px;line-height:1.4;}
+.t3-select,.t3-input{width:100%;padding:11px 13px;border:2px solid #d8e4f0;border-radius:7px;font-size:14px;color:var(--txt);font-family:inherit;line-height:1.6;transition:border .15s;outline:none;background:#fff;box-sizing:border-box;}
+.t3-select:focus,.t3-input:focus{border-color:var(--blue);}
+.t3-hint{margin-top:4px;background:#eef4ff;border-left:3px solid var(--blue);border-radius:0 6px 6px 0;padding:8px 12px;font-size:12.5px;color:#374151;line-height:1.5;}
+.t3-textarea{display:block;width:100%;padding:11px 13px;border:2px solid #d8e4f0;border-radius:7px;font-size:13.5px;color:var(--txt);font-family:inherit;line-height:1.6;resize:vertical;outline:none;transition:border .15s;min-height:80px;box-sizing:border-box;}
+.t3-textarea:focus{border-color:var(--blue);}
+.t3-count{font-size:11px;color:var(--grey);text-align:right;margin-top:3px;}
+.t3-submit{width:100%;padding:12px 24px;font-size:14px;}
+.act-success{background:#e8f5e9;border:2px solid #86efac;border-radius:8px;padding:14px 18px;margin-top:12px;font-size:14px;font-weight:700;color:#166534;text-align:center;}
+/* ── T4 Slide Planning ── */
+.t4-container{background:#fff;border-radius:8px;padding:20px 22px;}
+.t4-intro{font-size:13.5px;color:var(--grey);margin-bottom:18px;line-height:1.6;}
+.t4-slides{display:flex;flex-direction:column;gap:14px;margin-bottom:18px;}
+.t4-slide{border:2px solid #d8e4f0;border-radius:10px;overflow:hidden;}
+.t4-slide-num{padding:10px 16px;background:var(--navy);font-size:12px;font-weight:800;color:var(--gold-lt);text-transform:uppercase;letter-spacing:.8px;}
+.t4-label{display:block;font-size:12.5px;color:var(--grey);padding:10px 16px 6px;line-height:1.4;}
+.t4-textarea{display:block;width:calc(100% - 32px);margin:0 16px 10px;padding:10px 12px;border:2px solid #d8e4f0;border-radius:7px;font-size:13.5px;color:var(--txt);font-family:inherit;resize:vertical;min-height:70px;line-height:1.6;transition:border .15s;outline:none;}
+.t4-textarea:focus{border-color:var(--blue);}
+.t4-ask-block{background:#fff9e6;border:2px solid var(--gold);border-radius:10px;padding:14px 16px;margin-bottom:16px;}
+.t4-submit{width:100%;padding:12px 24px;font-size:14px;}
+
+.tier-badge{flex-shrink:0;background:var(--gold);color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:4px;margin-top:2px;}
+.tier-badge.t2{background:rgba(255,255,255,.2);}
+.tier-badge.t3{background:rgba(255,255,255,.3);}
+.tier-badge.t4{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);}
+.tier-desc{font-size:13px;color:rgba(255,255,255,.85);line-height:1.55;}
+.tier-desc strong{color:#fff;}
+</style>
+</head>
+<body>
+
+<!-- Tagline strip -->
+<div class="tagline-strip">
+  <div class="ts-chevron ts-c1"><span class="lang-en">DEFINE</span><span class="lang-bm">DEFINISI</span></div>
+  <div class="ts-chevron ts-c2"><span class="lang-en">ANALYSE</span><span class="lang-bm">ANALISIS</span></div>
+  <div class="ts-chevron ts-c3"><span class="lang-en">GENERATE</span><span class="lang-bm">JANA</span></div>
+  <div class="ts-chevron ts-c4"><span class="lang-en">SELECT</span><span class="lang-bm">PILIH</span></div>
+</div>
+
+<!-- Nav -->
+<nav class="sitenav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Thinking Smart<span>From Problems to Solutions</span></a>
+    <button class="nl" onclick="location.href='chapter-2.html'"><span class="lang-en">← Chapter 2</span><span class="lang-bm">← Bab 2</span></button>
+    <button class="nl" onclick="location.href='chapter-4.html'"><span class="lang-en">Chapter 4 →</span><span class="lang-bm">Bab 4 →</span></button>
+    <div class="spacer"></div>
+    <details class="navsel">
+      <summary><span class="lang-en">Chapters</span><span class="lang-bm">Bab-bab</span></summary>
+      <nav class="navmenu">
+        <a href="chapter-1.html"><b>1</b> <span class="lang-en">Introduction to Problem Solving</span><span class="lang-bm">Pengenalan Penyelesaian Masalah</span></a>
+        <a href="chapter-2.html"><b>2</b> <span class="lang-en">Defining the Problem</span><span class="lang-bm">Mendefinisikan Masalah</span></a>
+        <a href="chapter-3.html" class="active"><b>3</b> <span class="lang-en">Root Cause Analysis</span><span class="lang-bm">Analisis Punca Akar</span></a>
+        <a href="chapter-4.html"><b>4</b> <span class="lang-en">Generating Solutions</span><span class="lang-bm">Menjana Penyelesaian</span></a>
+        <a href="chapter-5.html"><b>5</b> <span class="lang-en">Evaluating & Selecting</span><span class="lang-bm">Menilai &amp; Memilih</span></a>
+        <a href="chapter-6.html"><b>6</b> <span class="lang-en">Planning for Action</span><span class="lang-bm">Merancang Tindakan</span></a>
+        <a href="chapter-7.html"><b>7</b> <span class="lang-en">Reflection & Next Steps</span><span class="lang-bm">Refleksi &amp; Langkah Seterusnya</span></a>
+      </nav>
+    </details>
+    <div style="display:flex;background:rgba(255,255,255,.12);border-radius:20px;padding:2px;margin-left:8px;">
+      <button style="border:none;background:transparent;color:#fff;font-size:12px;font-weight:800;padding:5px 12px;border-radius:18px;cursor:pointer;font-family:inherit;transition:all .15s;" id="lt-en" onclick="setLang('en')">EN</button>
+      <button style="border:none;background:transparent;color:rgba(255,255,255,.6);font-size:12px;font-weight:800;padding:5px 12px;border-radius:18px;cursor:pointer;font-family:inherit;transition:all .15s;" id="lt-bm" onclick="setLang('bm')">BM</button>
+    </div>
+    <div class="pc-chip" id="pc-chip" style="display:none;align-items:center;gap:8px;background:rgba(255,255,255,.1);border-radius:20px;padding:4px 12px 4px 6px;">
+      <div id="pc-avatar" style="width:28px;height:28px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;flex-shrink:0;">?</div>
+      <div><div id="pc-name" style="font-size:12px;font-weight:600;color:rgba(255,255,255,.9);">—</div><div id="pc-id" style="font-size:10px;color:rgba(255,255,255,.5);">—</div></div>
+    </div>
+  </div>
+</nav>
+
+<!-- Registration overlay (required by shared.js; hidden on chapter pages for registered users) -->
+<div class="reg-overlay hidden" id="reg-overlay" style="position:fixed;inset:0;background:rgba(15,25,50,.88);z-index:999;display:none;align-items:center;justify-content:center;"></div>
+
+<!-- Chapter progress bar -->
+<div class="ch-progress">
+  <div class="cp-grid">
+    <div class="cp-cell" onclick="location.href='chapter-1.html'"><div class="cpn"><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 1</div><div class="cpt"><span class="lang-en">Intro</span><span class="lang-bm">Pengenalan</span></div></div>
+    <div class="cp-cell" onclick="location.href='chapter-2.html'"><div class="cpn"><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 2</div><div class="cpt"><span class="lang-en">Define</span><span class="lang-bm">Definisi</span></div></div>
+    <div class="cp-cell active-ch"><div class="cpn"><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 3</div><div class="cpt"><span class="lang-en">Root Cause</span><span class="lang-bm">Punca Akar</span></div></div>
+    <div class="cp-cell" onclick="location.href='chapter-4.html'"><div class="cpn"><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 4</div><div class="cpt"><span class="lang-en">Generate</span><span class="lang-bm">Jana</span></div></div>
+    <div class="cp-cell" onclick="location.href='chapter-5.html'"><div class="cpn"><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 5</div><div class="cpt"><span class="lang-en">Select</span><span class="lang-bm">Pilih</span></div></div>
+    <div class="cp-cell" onclick="location.href='chapter-6.html'"><div class="cpn"><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 6</div><div class="cpt"><span class="lang-en">Act</span><span class="lang-bm">Bertindak</span></div></div>
+    <div class="cp-cell" onclick="location.href='chapter-7.html'"><div class="cpn"><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 7</div><div class="cpt"><span class="lang-en">Reflect</span><span class="lang-bm">Refleksi</span></div></div>
+  </div>
+</div>
+
+<div class="site-body">
+<div class="chapter" id="ch3">
+
+  <!-- Hero -->
+  <div class="ch-hero">
+    <div class="ch-num"><span class="lang-en">Chapter 3</span><span class="lang-bm">Bab 3</span></div>
+    <h2><span class="lang-en">Root Cause Analysis</span><span class="lang-bm">Analisis Punca Akar</span></h2>
+    <div class="ch-sub"><span class="lang-en">"Ask why five times and the solution becomes clear." — Taiichi Ohno, Toyota</span><span class="lang-bm">"Tanya 'mengapa' lima kali dan penyelesaiannya akan menjadi jelas." — Taiichi Ohno, Toyota</span></div>
+    <div class="ch-tagline"><span class="lang-en">In Chapter 2 you wrote a precise problem statement. Now you need to understand <em>why</em> that problem exists — before you can fix it. Most fixes fail because they address the symptom, not the cause. This chapter teaches you to drill past the surface to the real source of the problem.</span><span class="lang-bm">Dalam Bab 2 anda menulis pernyataan masalah yang tepat. Kini anda perlu memahami <em>mengapa</em> masalah itu wujud — sebelum anda boleh menyelesaikannya. Kebanyakan penyelesaian gagal kerana ia menangani simptom, bukan punca. Bab ini mengajar anda menggali melepasi permukaan untuk menemui punca sebenar masalah.</span></div>
+    <div class="ch-lo">
+      <strong><span class="lang-en">By the end of this chapter you will be able to:</span><span class="lang-bm">Menjelang akhir bab ini anda akan dapat:</span></strong><br>
+      <span class="lang-en">✦ Distinguish between a symptom and a root cause &nbsp;✦ Apply the 5 Whys method step by step &nbsp;✦ Know when to stop asking Why &nbsp;✦ Identify common analysis mistakes and avoid them &nbsp;✦ Build a full 5 Whys chain for a real case</span>
+      <span class="lang-bm">✦ Membezakan antara simptom dan punca akar &nbsp;✦ Menggunakan kaedah 5 Sebab langkah demi langkah &nbsp;✦ Mengetahui bila hendak berhenti bertanya Mengapa &nbsp;✦ Mengenal pasti kesilapan analisis lazim dan mengelakkannya &nbsp;✦ Membina rantai 5 Sebab penuh untuk kes sebenar</span>
+    </div>
+  </div>
+
+  <!-- CARD 1: What is 5 Whys -->
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">🔍</span> <span class="lang-en">What Is the 5 Whys Method?</span><span class="lang-bm">Apakah Kaedah 5 Sebab?</span></div>
+    <div class="fw-row">
+      <div class="fw-key">DEF</div>
+      <div class="fw-val"><span class="lang-en">A structured technique where you ask <strong>"Why?"</strong> repeatedly — typically five times — to trace a problem from its visible symptom down to the underlying root cause. Each <em>verified</em> answer becomes the starting point for the next Why.</span><span class="lang-bm">Teknik berstruktur di mana anda bertanya <strong>"Mengapa?"</strong> berulang kali — biasanya lima kali — untuk mengesan masalah dari simptom yang kelihatan kepada punca akar yang mendasari. Setiap jawapan yang <em>disahkan</em> menjadi titik permulaan untuk Mengapa seterusnya.</span></div>
+    </div>
+    <div class="fw-row">
+      <div class="fw-key">WHO</div>
+      <div class="fw-val"><span class="lang-en">Developed by <strong>Sakichi Toyoda</strong> (founder of Toyota Industries) and made famous by <strong>Taiichi Ohno</strong>, architect of the Toyota Production System. Ohno called it "the basis of Toyota's scientific approach to problem solving."</span><span class="lang-bm">Dibangunkan oleh <strong>Sakichi Toyoda</strong> (pengasas Toyota Industries) dan dipopularkan oleh <strong>Taiichi Ohno</strong>, arkitek Sistem Pengeluaran Toyota. Ohno menyebutnya "asas pendekatan saintifik Toyota dalam penyelesaian masalah."</span></div>
+    </div>
+    <div class="fw-row">
+      <div class="fw-key">WHY</div>
+      <div class="fw-val"><span class="lang-en">Most corrective actions fail because they treat symptoms. If a machine stops and you restart it, you've restored production but solved nothing — the failure will return. The 5 Whys forces you to find the cause that, once removed, <strong>prevents recurrence</strong>.</span><span class="lang-bm">Kebanyakan tindakan pembetulan gagal kerana ia merawat simptom. Jika mesin berhenti dan anda memulakan semula, anda telah memulihkan pengeluaran tetapi tidak menyelesaikan apa-apa — kegagalan akan berulang. 5 Sebab memaksa anda menemui punca yang, apabila dihapuskan, <strong>mencegah pengulangan</strong>.</span></div>
+    </div>
+    <div class="tip-box"><span class="lang-en">The number "5" is a guideline, not a rule. Sometimes you reach the root cause in 3 whys; sometimes it takes 7. What matters is the <strong>stopping criteria</strong>, not the count.</span><span class="lang-bm">Angka "5" adalah panduan, bukan peraturan. Kadang-kadang anda mencapai punca akar dalam 3 sebab; kadang-kadang ia mengambil masa 7. Yang penting adalah <strong>kriteria berhenti</strong>, bukan bilangannya.</span></div>
+  </div>
+
+  <!-- CARD 2: Symptom vs Root Cause -->
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">🌿</span> <span class="lang-en">Symptom vs. Root Cause</span><span class="lang-bm">Simptom vs. Punca Akar</span></div>
+    <div class="svc-wrap">
+      <div class="svc-card symptom">
+        <div class="svc-label"><span class="lang-en">❌ Symptom</span><span class="lang-bm">❌ Simptom</span></div>
+        <span class="svc-icon">🩹</span>
+        <div class="svc-title"><span class="lang-en">What you see on the surface</span><span class="lang-bm">Apa yang kelihatan di permukaan</span></div>
+        <div class="svc-desc"><span class="lang-en">The visible sign that something is wrong. Fixing a symptom restores the situation temporarily — but the problem will come back because nothing changed underneath.</span><span class="lang-bm">Tanda yang kelihatan bahawa ada yang tidak kena. Membaiki simptom memulihkan situasi sementara — tetapi masalah akan kembali kerana tiada perubahan di bawah.</span></div>
+        <div class="svc-example"><span class="lang-en">🏭 "The machine stopped." → Replace fuse → machine stops again next week.</span><span class="lang-bm">🏭 "Mesin berhenti." → Ganti fius → mesin berhenti lagi minggu depan.</span></div>
+      </div>
+      <div class="svc-card root">
+        <div class="svc-label"><span class="lang-en">✅ Root Cause</span><span class="lang-bm">✅ Punca Akar</span></div>
+        <span class="svc-icon">🌱</span>
+        <div class="svc-title"><span class="lang-en">The deepest actionable cause</span><span class="lang-bm">Punca terdalam yang boleh ditindaklanjuti</span></div>
+        <div class="svc-desc"><span class="lang-en">The most fundamental cause within your control. It points to a <strong>process, standard, or system</strong> — not a person. Eliminating it prevents the problem from ever returning.</span><span class="lang-bm">Punca paling asas dalam kawalan anda. Ia menunjuk kepada <strong>proses, standard, atau sistem</strong> — bukan individu. Menghapuskannya mencegah masalah daripada kembali.</span></div>
+        <div class="svc-example"><span class="lang-en">🏭 "No intake strainer → metal scrap entered pump." → Fit strainer → machine never stops this way again.</span><span class="lang-bm">🏭 "Tiada penapis pengambilan → serpihan logam masuk pam." → Pasang penapis → mesin tidak pernah berhenti dengan cara ini lagi.</span></div>
+      </div>
+    </div>
+    <div class="tip-box"><span class="lang-en"><strong>Key test:</strong> If your root cause is "an employee made a mistake" — keep going. Human error is almost never a root cause; it is a symptom of a weak process, unclear standards, or missing error-proofing.</span><span class="lang-bm"><strong>Ujian utama:</strong> Jika punca akar anda ialah "pekerja membuat kesilapan" — teruskan. Kesilapan manusia hampir tidak pernah menjadi punca akar; ia adalah simptom proses yang lemah, standard yang tidak jelas, atau ketiadaan kalis-ralat.</span></div>
+  </div>
+
+  <!-- CARD 3: 5 Steps -->
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">📋</span> <span class="lang-en">How to Perform a 5 Whys Analysis — Step by Step</span><span class="lang-bm">Cara Melakukan Analisis 5 Sebab — Langkah demi Langkah</span></div>
+    <div class="steps-flow">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="sb-title"><span class="lang-en">Define the problem clearly and specifically</span><span class="lang-bm">Definisikan masalah dengan jelas dan spesifik</span></div>
+          <div class="sb-desc"><span class="lang-en">A vague statement leads nowhere. A strong problem statement has four elements, with no suspected causes included — those belong in the answers, not the definition.</span><span class="lang-bm">Pernyataan yang samar tidak membawa ke mana-mana. Pernyataan masalah yang kuat mempunyai empat elemen, tanpa sebab yang disyaki — itu termasuk dalam jawapan, bukan definisi.</span></div>
+          <div class="sb-formula">
+            <span class="lang-en"><span>WHAT</span> happened &nbsp;·&nbsp; <span>WHERE</span> it happened &nbsp;·&nbsp; <span>WHEN</span> it happened &nbsp;·&nbsp; <span>IMPACT</span> (size / severity)</span>
+            <span class="lang-bm"><span>APA</span> yang berlaku &nbsp;·&nbsp; <span>DI MANA</span> ia berlaku &nbsp;·&nbsp; <span>BILA</span> ia berlaku &nbsp;·&nbsp; <span>KESAN</span> (saiz / keterukan)</span>
+          </div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="sb-title"><span class="lang-en">Gather the people who know the process</span><span class="lang-bm">Kumpulkan orang yang mengenali proses tersebut</span></div>
+          <div class="sb-desc"><span class="lang-en">The 5 Whys is a <strong>team exercise</strong>, not a desk exercise. Include operators, technicians, supervisors — anyone with firsthand knowledge of what happened. Answers from assumptions made in a conference room are almost always wrong.</span><span class="lang-bm">5 Sebab adalah <strong>latihan berpasukan</strong>, bukan latihan meja. Sertakan pengendali, juruteknik, penyelia — sesiapa yang mempunyai pengetahuan langsung tentang apa yang berlaku. Jawapan daripada andaian yang dibuat di bilik mesyuarat hampir selalu salah.</span></div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="sb-title"><span class="lang-en">Ask the first Why — and answer it with facts</span><span class="lang-bm">Tanya Mengapa pertama — dan jawab dengan fakta</span></div>
+          <div class="sb-desc"><span class="lang-en">Go to the actual place, examine the actual parts, review actual data. In Lean, this is called going to the <em>gemba</em>. Every answer must be something you can <strong>verify</strong>, not something you suspect or assume.</span><span class="lang-bm">Pergi ke tempat sebenar, periksa bahagian sebenar, semak data sebenar. Dalam Lean, ini dipanggil pergi ke <em>gemba</em>. Setiap jawapan mestilah sesuatu yang boleh anda <strong>sahkan</strong>, bukan sesuatu yang anda syaki atau anggap.</span></div>
+          <div class="sb-tip"><span class="lang-en">💡 One unverified assumption in the middle of the chain sends the entire analysis in the wrong direction.</span><span class="lang-bm">💡 Satu andaian yang tidak disahkan di tengah rantai akan menghantar keseluruhan analisis ke arah yang salah.</span></div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <div class="sb-title"><span class="lang-en">Continue the chain of Whys</span><span class="lang-bm">Teruskan rantai Sebab</span></div>
+          <div class="sb-desc"><span class="lang-en">Take each verified answer and ask Why again. <strong>Write every question and answer down in sequence</strong> — the documented chain is what allows the team to check the logic later. Keep answers short, factual, and directly connected to the previous one.</span><span class="lang-bm">Ambil setiap jawapan yang disahkan dan tanya Mengapa lagi. <strong>Tuliskan setiap soalan dan jawapan secara berurutan</strong> — rantai yang didokumentasikan adalah apa yang membolehkan pasukan menyemak logik kemudian. Pastikan jawapan pendek, faktual, dan berkaitan langsung dengan yang sebelumnya.</span></div>
+          <div class="sb-tip"><span class="lang-en">💡 If a cause branches into two independent causes, follow both paths — do not force everything into a single linear chain.</span><span class="lang-bm">💡 Jika punca bercabang kepada dua punca bebas, ikuti kedua-dua laluan — jangan paksa semuanya ke dalam satu rantai linear.</span></div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <div class="sb-title"><span class="lang-en">Know when to STOP</span><span class="lang-bm">Ketahui bila hendak BERHENTI</span></div>
+          <div class="sb-desc"><span class="lang-en">You have reached the root cause when <strong>both</strong> conditions below are true. See the flowchart in the next card.</span><span class="lang-bm">Anda telah mencapai punca akar apabila <strong>kedua-dua</strong> syarat di bawah adalah benar. Lihat carta alir dalam kad seterusnya.</span></div>
+          <div class="sb-formula">
+            <span class="lang-en">① The cause points to a <span>process, standard, or system</span> — not a person.<br>② Eliminating that cause would <span>realistically prevent recurrence</span>.</span>
+            <span class="lang-bm">① Punca menunjuk kepada <span>proses, standard, atau sistem</span> — bukan individu.<br>② Menghapuskan punca tersebut akan <span>mencegah pengulangan secara realistik</span>.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 4: Stop Decision Flowchart -->
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">🗺️</span> <span class="lang-en">The Stop-Decision Flowchart</span><span class="lang-bm">Carta Alir Keputusan Berhenti</span></div>
+    <p style="font-size:13.5px;color:var(--grey);line-height:1.6;margin-bottom:18px;"><span class="lang-en">Use this flowchart to decide whether to keep asking Why or to stop and design a corrective action.</span><span class="lang-bm">Gunakan carta alir ini untuk memutuskan sama ada perlu terus bertanya Mengapa atau berhenti dan mereka bentuk tindakan pembetulan.</span></p>
+
+    <div class="flowchart">
+      <!-- Start -->
+      <div class="fc-node start"><span class="lang-en">📌 You have an answer to a Why</span><span class="lang-bm">📌 Anda mempunyai jawapan kepada Mengapa</span></div>
+      <div class="fc-arrow"><div class="fa-line"></div><div class="fa-head"></div></div>
+
+      <!-- Q1 -->
+      <div class="fc-node question"><span class="lang-en">Does this cause point to a process, standard, or system — <em>not</em> a person?</span><span class="lang-bm">Adakah punca ini menunjuk kepada proses, standard, atau sistem — <em>bukan</em> individu?</span></div>
+
+      <!-- Branch after Q1 -->
+      <div class="fc-branch" style="width:100%;max-width:580px;">
+        <div class="fc-branch-left">
+          <div class="fc-label"><span class="lang-en">NO</span><span class="lang-bm">TIDAK</span></div>
+          <div class="fc-arrow"><div class="fa-line"></div><div class="fa-head"></div></div>
+          <div class="fc-node action" style="text-align:left;"><span class="lang-en">🔄 Ask: <em>"Why did the system allow this person to make that mistake?"</em> — keep going.</span><span class="lang-bm">🔄 Tanya: <em>"Mengapa sistem membenarkan individu ini membuat kesilapan tersebut?"</em> — teruskan.</span></div>
+        </div>
+        <div class="fc-branch-mid">
+          <div class="fc-h-line"></div>
+        </div>
+        <div class="fc-branch-right">
+          <div class="fc-label"><span class="lang-en">YES</span><span class="lang-bm">YA</span></div>
+          <div class="fc-arrow"><div class="fa-line"></div><div class="fa-head"></div></div>
+          <!-- Q2 -->
+          <div class="fc-node question"><span class="lang-en">Would eliminating this cause realistically prevent the problem from recurring?</span><span class="lang-bm">Adakah menghapuskan punca ini akan mencegah masalah daripada berulang secara realistik?</span></div>
+          <div style="display:grid;grid-template-columns:1fr 20px 1fr;width:100%;margin-top:4px;">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+              <div class="fc-label"><span class="lang-en">NO</span><span class="lang-bm">TIDAK</span></div>
+              <div class="fc-arrow"><div class="fa-line"></div><div class="fa-head"></div></div>
+              <div class="fc-node action" style="text-align:left;font-size:12px;"><span class="lang-en">🔄 This is a contributing cause, not the root. Ask Why again from here.</span><span class="lang-bm">🔄 Ini adalah punca penyumbang, bukan akar. Tanya Mengapa lagi dari sini.</span></div>
+            </div>
+            <div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+              <div class="fc-label"><span class="lang-en">YES</span><span class="lang-bm">YA</span></div>
+              <div class="fc-arrow"><div class="fa-line"></div><div class="fa-head"></div></div>
+              <div class="fc-node stop-yes"><span class="lang-en">✅ STOP — Root Cause Found!<br><small>Design your corrective action here.</small></span><span class="lang-bm">✅ BERHENTI — Punca Akar Ditemui!<br><small>Reka bentuk tindakan pembetulan anda di sini.</small></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip-box" style="margin-top:18px;"><span class="lang-en"><strong>Logic check:</strong> Read your chain backwards using "therefore." If each step does not logically produce the one above it, the causal link hasn't been proven yet.</span><span class="lang-bm"><strong>Semakan logik:</strong> Baca rantai anda ke belakang menggunakan "oleh itu." Jika setiap langkah tidak menghasilkan langkah di atasnya secara logik, hubungan sebab belum terbukti lagi.</span></div>
+  </div>
+
+  <!-- CARD 5: Toyota Example — interactive table reveal -->
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">🏭</span> <span class="lang-en">Toyota's Welding Robot — Classic 5 Whys Example</span><span class="lang-bm">Robot Kimpalan Toyota — Contoh Klasik 5 Sebab</span></div>
+    <p style="font-size:13.5px;color:var(--grey);line-height:1.6;margin-bottom:16px;"><span class="lang-en">A welding robot stopped on the production line for 45 minutes. The same failure had happened twice before. Watch how the corrective action changes dramatically depending on how deep you dig.</span><span class="lang-bm">Robot kimpalan berhenti di talian pengeluaran selama 45 minit. Kegagalan yang sama telah berlaku dua kali sebelum ini. Lihat bagaimana tindakan pembetulan berubah secara dramatik bergantung pada seberapa dalam anda menggali.</span></p>
+
+    <div class="toyota-ctrl">
+      <button class="toyota-reveal-btn" id="toy-reveal-btn" onclick="toyotaReveal()">
+        <span class="lang-en">▶ Reveal Why 1</span><span class="lang-bm">▶ Dedah Mengapa 1</span>
+      </button>
+      <div class="toyota-prog-wrap"><div class="toyota-prog-fill" id="toy-prog-fill"></div></div>
+      <div class="toyota-counter" id="toy-counter">0 / 5</div>
+      <button class="toyota-reset-btn" id="toy-reset-btn" onclick="toyotaReset()" style="display:none">
+        <span class="lang-en">↺ Reset</span><span class="lang-bm">↺ Mula semula</span>
+      </button>
+    </div>
+
+    <div class="toyota-wrap">
+      <table class="toyota-tbl">
+        <thead>
+          <tr>
+            <th style="width:36px;text-align:center;">#</th>
+            <th><span class="lang-en">Why? → Answer</span><span class="lang-bm">Mengapa? → Jawapan</span></th>
+            <th><span class="lang-en">If you stop here…</span><span class="lang-bm">Jika anda berhenti di sini…</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-hidden" id="toy-row-0">
+            <td class="toyota-num">1</td>
+            <td><div class="toyota-q"><span class="lang-en">Why did the robot stop?</span><span class="lang-bm">Mengapa robot berhenti?</span></div><div class="toyota-a"><span class="lang-en">The circuit overloaded and blew a fuse.</span><span class="lang-bm">Litar terlebih beban dan fius terbakar.</span></div></td>
+            <td><div class="toyota-action"><span class="ta-bad"><span class="lang-en">Replace the fuse</span><span class="lang-bm">Gantikan fius</span></span><span class="lang-en">→ Robot stops again the following week.</span><span class="lang-bm">→ Robot berhenti lagi minggu berikutnya.</span></div></td>
+          </tr>
+          <tr class="row-hidden" id="toy-row-1">
+            <td class="toyota-num">2</td>
+            <td><div class="toyota-q"><span class="lang-en">Why did the circuit overload?</span><span class="lang-bm">Mengapa litar terlebih beban?</span></div><div class="toyota-a"><span class="lang-en">The bearing was not sufficiently lubricated.</span><span class="lang-bm">Galas tidak dilincirkan dengan mencukupi.</span></div></td>
+            <td><div class="toyota-action"><span class="ta-bad"><span class="lang-en">Replace the bearing</span><span class="lang-bm">Gantikan galas</span></span><span class="lang-en">→ The same failure recurs in 2–3 months.</span><span class="lang-bm">→ Kegagalan yang sama berulang dalam 2–3 bulan.</span></div></td>
+          </tr>
+          <tr class="row-hidden" id="toy-row-2">
+            <td class="toyota-num">3</td>
+            <td><div class="toyota-q"><span class="lang-en">Why was the bearing not lubricated?</span><span class="lang-bm">Mengapa galas tidak dilincirkan?</span></div><div class="toyota-a"><span class="lang-en">The lubrication pump was not circulating enough oil.</span><span class="lang-bm">Pam pelinciran tidak mengedarkan minyak yang mencukupi.</span></div></td>
+            <td><div class="toyota-action"><span class="ta-bad"><span class="lang-en">Lubricate the bearing manually</span><span class="lang-bm">Lurickan galas secara manual</span></span><span class="lang-en">→ Failure is delayed, not prevented.</span><span class="lang-bm">→ Kegagalan ditangguhkan, tidak dicegah.</span></div></td>
+          </tr>
+          <tr class="row-hidden" id="toy-row-3">
+            <td class="toyota-num">4</td>
+            <td><div class="toyota-q"><span class="lang-en">Why was the pump not circulating enough oil?</span><span class="lang-bm">Mengapa pam tidak mengedarkan minyak yang mencukupi?</span></div><div class="toyota-a"><span class="lang-en">The pump shaft was worn and rattling.</span><span class="lang-bm">Aci pam sudah haus dan bergetar.</span></div></td>
+            <td><div class="toyota-action"><span class="ta-bad"><span class="lang-en">Replace the shaft</span><span class="lang-bm">Gantikan aci</span></span><span class="lang-en">→ The new shaft wears out again for the same reason.</span><span class="lang-bm">→ Aci baharu haus semula atas sebab yang sama.</span></div></td>
+          </tr>
+          <tr class="row-hidden" id="toy-row-4">
+            <td class="toyota-num">5</td>
+            <td><div class="toyota-q"><span class="lang-en">Why was the shaft worn?</span><span class="lang-bm">Mengapa aci itu haus?</span></div><div class="toyota-a"><span style="font-weight:800;color:var(--navy);"><span class="lang-en">There was no strainer on the intake — metal scrap entered the pump and caused wear.</span><span class="lang-bm">Tiada penapis pada pengambilan — serpihan logam masuk ke dalam pam dan menyebabkan haus.</span></span></div></td>
+            <td><div class="toyota-action"><span class="ta-good">✅ <span class="lang-en">Attach a strainer to the pump intake</span><span class="lang-bm">Pasang penapis pada pengambilan pam</span></span><span class="lang-en"> → Recurrence permanently prevented.</span><span class="lang-bm"> → Pengulangan dicegah secara kekal.</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="toyota-hint" style="margin-top:10px;"><span class="lang-en">Same problem. Five very different corrective actions. Only the deepest one prevents it from coming back.</span><span class="lang-bm">Masalah yang sama. Lima tindakan pembetulan yang sangat berbeza. Hanya yang paling dalam yang mencegahnya daripada kembali.</span></div>
+
+    <!-- Five-fix depth summary -->
+    <div class="five-fix">
+      <div class="five-fix-header">
+        <span class="lang-en">Same problem → five very different fixes — depth of diagnosis decides quality of fix</span>
+        <span class="lang-bm">Masalah yang sama → lima pembetulan yang sangat berbeza — kedalaman diagnosis menentukan kualiti pembetulan</span>
+      </div>
+      <div class="five-fix-row">
+        <div class="ffr-depth">W1</div>
+        <div class="ffr-cause"><span class="lang-en">Circuit overloaded — fuse blew</span><span class="lang-bm">Litar terlebih beban — fius terbakar</span></div>
+        <div class="ffr-fix fix-bad"><span class="ffr-icon">❌</span><span class="lang-en">Replace the fuse → stops again within days</span><span class="lang-bm">Gantikan fius → berhenti lagi dalam beberapa hari</span></div>
+      </div>
+      <div class="five-fix-row">
+        <div class="ffr-depth">W2</div>
+        <div class="ffr-cause"><span class="lang-en">Bearings seized — poorly lubricated</span><span class="lang-bm">Galas terkunci — pelinciran tidak mencukupi</span></div>
+        <div class="ffr-fix fix-bad"><span class="ffr-icon">❌</span><span class="lang-en">Replace the bearing → recurs in 2–3 months</span><span class="lang-bm">Gantikan galas → berulang dalam 2–3 bulan</span></div>
+      </div>
+      <div class="five-fix-row">
+        <div class="ffr-depth">W3</div>
+        <div class="ffr-cause"><span class="lang-en">Lube pump wasn't circulating enough oil</span><span class="lang-bm">Pam pelinciran tidak mengedarkan minyak mencukupi</span></div>
+        <div class="ffr-fix fix-warn"><span class="ffr-icon">⚠️</span><span class="lang-en">Refill the oil → lasts longer, still fails</span><span class="lang-bm">Isi semula minyak → tahan lebih lama, tetap gagal</span></div>
+      </div>
+      <div class="five-fix-row">
+        <div class="ffr-depth">W4</div>
+        <div class="ffr-cause"><span class="lang-en">Pump intake shaft was worn</span><span class="lang-bm">Aci pengambilan pam sudah haus</span></div>
+        <div class="ffr-fix fix-warn"><span class="ffr-icon">⚠️</span><span class="lang-en">Replace the shaft → new shaft wears out again</span><span class="lang-bm">Gantikan aci → aci baharu haus semula</span></div>
+      </div>
+      <div class="five-fix-row">
+        <div class="ffr-depth" style="background:#1B7A3B;">W5</div>
+        <div class="ffr-cause" style="font-weight:700;color:var(--navy);"><span class="lang-en">No strainer — metal shavings entered pump</span><span class="lang-bm">Tiada penapis — serpihan logam masuk pam</span></div>
+        <div class="ffr-fix fix-ok"><span class="ffr-icon">✅</span><span class="lang-en">Attach an intake strainer → permanent fix</span><span class="lang-bm">Pasang penapis pengambilan → pembetulan kekal</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 6: Common Mistakes — animated reveal -->
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">⚠️</span> <span class="lang-en">Common 5 Whys Mistakes to Avoid</span><span class="lang-bm">Kesilapan Lazim 5 Sebab yang Perlu Dielakkan</span></div>
+
+    <div class="cm-ctrl">
+      <button class="cm-reveal-btn" id="cm3-reveal-btn" onclick="cm3RevealNext()">
+        <span class="lang-en">▶ Reveal next (1 of 4)</span><span class="lang-bm">▶ Dedah seterusnya (1 daripada 4)</span>
+      </button>
+      <div class="cm-prog-wrap"><div class="cm-prog-fill" id="cm3-prog-fill"></div></div>
+      <div class="cm-counter" id="cm3-counter">0 / 4</div>
+      <button class="cm-reset-btn" id="cm3-reset-btn" onclick="cm3Reset()" style="display:none">
+        <span class="lang-en">↺ Reset</span><span class="lang-bm">↺ Mula semula</span>
+      </button>
+      <div class="cm-hint"><span class="lang-en">Discuss each mistake with your group before clicking.</span><span class="lang-bm">Bincangkan setiap kesilapan dengan kumpulan anda sebelum mengklik.</span></div>
+    </div>
+
+    <div class="cm-items">
+      <!-- Mistake 1: Stopping too early -->
+      <div class="cm-item cm-dont" id="cm3-item-0">
+        <div class="cm-head"><div class="cm-ico">❌</div><div class="cm-lbl"><span class="lang-en">Stopping too early</span><span class="lang-bm">Berhenti terlalu awal</span></div></div>
+        <div class="cm-quote"><span class="lang-en">"The robot stopped because the fuse blew — let's replace the fuse and move on."</span><span class="lang-bm">"Robot berhenti kerana fius terbakar — mari gantikan fius dan teruskan."</span></div>
+        <div class="cmv">
+          <div class="cmv-flow">
+            <div class="cmv-flow-box fact"><div class="cmv-tag ok">FACT ✓</div><div><span class="lang-en">Fuse blew</span><span class="lang-bm">Fius terbakar</span></div></div>
+            <div class="cmv-flow-arrow">→</div>
+            <div class="cmv-flow-box assum"><div class="cmv-tag bad">ASSUMPTION ✗</div><div><span class="lang-en">"Must be overloaded"</span><span class="lang-bm">"Mesti terlebih beban"</span></div></div>
+            <div class="cmv-flow-arrow">→</div>
+            <div class="cmv-flow-box wrong"><div class="cmv-tag grey">WRONG FIX</div><div><span class="lang-en">Replace fuse — stops again</span><span class="lang-bm">Gantikan fius — berhenti lagi</span></div></div>
+          </div>
+        </div>
+        <div class="cm-why"><span class="lang-en">Teams often accept the first plausible explanation and jump straight to action. The fix feels logical, the problem seems solved — until the same failure returns next month. Do not stop at symptom-level answers. Keep asking until both stopping criteria from Step 5 are met.</span><span class="lang-bm">Pasukan sering menerima penjelasan pertama yang munasabah dan terus mengambil tindakan. Penyelesaian itu nampak logik, masalah nampak selesai — sehingga kegagalan yang sama kembali bulan depan. Jangan berhenti pada jawapan peringkat simptom. Teruskan bertanya sehingga kedua-dua kriteria berhenti dari Langkah 5 dipenuhi.</span></div>
+      </div>
+
+      <!-- Mistake 2: Ending at a person -->
+      <div class="cm-item cm-dont" id="cm3-item-1">
+        <div class="cm-head"><div class="cm-ico">❌</div><div class="cm-lbl"><span class="lang-en">Ending the chain at a person</span><span class="lang-bm">Mengakhiri rantai pada seseorang</span></div></div>
+        <div class="cm-quote"><span class="lang-en">"The root cause is that the technician forgot to check the lubrication."</span><span class="lang-bm">"Punca akarnya ialah juruteknik terlupa menyemak pelinciran."</span></div>
+        <div class="cmv">
+          <div class="cmv-split">
+            <div class="cmv-col blame">
+              <div class="cmv-col-title">❌ <span class="lang-en">BLAME</span><span class="lang-bm">SALAHKAN</span></div>
+              <div class="cmv-col-body"><span class="lang-en">Technician made a mistake → case closed</span><span class="lang-bm">Juruteknik membuat kesilapan → kes ditutup</span></div>
+              <div class="cmv-col-verdict"><span class="lang-en">Ends the investigation. Recurs.</span><span class="lang-bm">Menamatkan siasatan. Berulang.</span></div>
+            </div>
+            <div class="cmv-col system">
+              <div class="cmv-col-title">✅ <span class="lang-en">SYSTEM</span><span class="lang-bm">SISTEM</span></div>
+              <div class="cmv-col-body"><span class="lang-en">Why did the <strong>process</strong> allow this mistake to occur or go undetected?</span><span class="lang-bm">Mengapa <strong>proses</strong> membenarkan kesilapan ini berlaku atau tidak dikesan?</span></div>
+              <div class="cmv-col-verdict"><span class="lang-en">→ Standard work / Training / Error-proofing</span><span class="lang-bm">→ Kerja standard / Latihan / Kalis-ralat</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="cm-why"><span class="lang-en">Human error is almost never a root cause — it is a symptom of a weak process, unclear standards, missing training, or absent error-proofing (poka-yoke). When the answer is "someone made a mistake," the next question must be: <em>"Why did the system allow that mistake to occur or go undetected?"</em> Blame ends investigations. Good processes prevent mistakes from happening in the first place.</span><span class="lang-bm">Kesilapan manusia hampir tidak pernah menjadi punca akar — ia adalah simptom proses yang lemah, standard yang tidak jelas, latihan yang tidak mencukupi, atau ketiadaan kalis-ralat (poka-yoke). Apabila jawapannya ialah "seseorang membuat kesilapan," soalan seterusnya mestilah: <em>"Mengapa sistem membenarkan kesilapan itu berlaku atau tidak dikesan?"</em> Menyalahkan mengakhiri siasatan. Proses yang baik menghalang kesilapan daripada berlaku sejak awal.</span></div>
+      </div>
+
+      <!-- Mistake 3: Opinions not facts -->
+      <div class="cm-item cm-dont" id="cm3-item-2">
+        <div class="cm-head"><div class="cm-ico">❌</div><div class="cm-lbl"><span class="lang-en">Answering with opinions instead of verified facts</span><span class="lang-bm">Menjawab dengan pendapat dan bukannya fakta yang disahkan</span></div></div>
+        <div class="cm-quote"><span class="lang-en">"I think the pump probably wasn't working well because of the heat."</span><span class="lang-bm">"Saya rasa pam mungkin tidak berfungsi dengan baik disebabkan haba."</span></div>
+        <div class="cmv">
+          <div class="cmv-chain">
+            <div class="cmv-link verified">
+              <div class="cmv-link-dot"></div>
+              <div class="cmv-link-text"><span class="lang-en">Why 1 — Circuit overloaded</span><span class="lang-bm">Mengapa 1 — Litar terlebih beban</span></div>
+              <div class="cmv-link-badge"><span class="lang-en">verified ✓</span><span class="lang-bm">disahkan ✓</span></div>
+            </div>
+            <div class="cmv-chain-arrow">↓</div>
+            <div class="cmv-link verified">
+              <div class="cmv-link-dot"></div>
+              <div class="cmv-link-text"><span class="lang-en">Why 2 — Bearing seized</span><span class="lang-bm">Mengapa 2 — Galas terkunci</span></div>
+              <div class="cmv-link-badge"><span class="lang-en">verified ✓</span><span class="lang-bm">disahkan ✓</span></div>
+            </div>
+            <div class="cmv-chain-arrow">↓</div>
+            <div class="cmv-link unverified">
+              <div class="cmv-link-dot"></div>
+              <div class="cmv-link-text"><span class="lang-en">Why 3 — "I think it was the heat…"</span><span class="lang-bm">Mengapa 3 — "Saya rasa disebabkan haba…"</span></div>
+              <div class="cmv-link-badge"><span class="lang-en">ASSUMPTION ✗</span><span class="lang-bm">ANDAIAN ✗</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="cm-why"><span class="lang-en">One unverified assumption in the middle of the chain sends the entire analysis in the wrong direction — and the final corrective action fixes a problem that never existed. Each link must be supported by observation, records, or data. Go to the gemba; check the actual parts; read the logs.</span><span class="lang-bm">Satu andaian yang tidak disahkan di tengah rantai akan menghantar keseluruhan analisis ke arah yang salah — dan tindakan pembetulan akhir membaiki masalah yang tidak pernah wujud. Setiap pautan mesti disokong oleh pemerhatian, rekod, atau data. Pergi ke gemba; semak bahagian sebenar; baca log.</span></div>
+      </div>
+
+      <!-- Mistake 4: Forcing single chain -->
+      <div class="cm-item cm-do" id="cm3-item-3">
+        <div class="cm-head"><div class="cm-ico">✅</div><div class="cm-lbl"><span class="lang-en">When causes branch — follow both paths</span><span class="lang-bm">Apabila punca bercabang — ikuti kedua-dua laluan</span></div></div>
+        <div class="cmv">
+          <div class="cmv-two">
+            <div class="cmv-tree-col bad-col">
+              <div class="cmv-tree-col-label">❌ <span class="lang-en">Forced single chain</span><span class="lang-bm">Rantai tunggal dipaksa</span></div>
+              <div class="cmv-node"><span class="lang-en">PROBLEM</span><span class="lang-bm">MASALAH</span></div>
+              <div class="cmv-arr">↓</div>
+              <div class="cmv-node">WHY 1</div>
+              <div class="cmv-arr">↓</div>
+              <div class="cmv-node">WHY 2</div>
+              <div class="cmv-arr">↓</div>
+              <div class="cmv-node">WHY 3</div>
+              <div class="cmv-arr">↓</div>
+              <div class="cmv-node root-cause-node-b"><span class="lang-en">Only 1 root cause</span><span class="lang-bm">Hanya 1 punca akar</span></div>
+            </div>
+            <div class="cmv-tree-col good-col">
+              <div class="cmv-tree-col-label">✅ <span class="lang-en">Follow both branches</span><span class="lang-bm">Ikuti kedua-dua cabang</span></div>
+              <div class="cmv-node"><span class="lang-en">PROBLEM</span><span class="lang-bm">MASALAH</span></div>
+              <div class="cmv-arr">↓</div>
+              <div class="cmv-node">WHY 1</div>
+              <div class="cmv-arr">↓</div>
+              <div class="cmv-node">WHY 2 <span style="color:#C0392B">(splits)</span></div>
+              <div class="cmv-arr-row"><span>↙</span><span>↘</span></div>
+              <div class="cmv-node-row"><div class="cmv-node-sm">2A</div><div class="cmv-node-sm">2B</div></div>
+              <div class="cmv-arr-row"><span>↓</span><span>↓</span></div>
+              <div class="cmv-node-row"><div class="cmv-node-sm rc">RC A</div><div class="cmv-node-sm rc">RC B</div></div>
+            </div>
+          </div>
+          <div style="margin-top:9px;padding:8px 12px;background:#f0f4ff;border-radius:7px;border-left:3px solid #2563AB;font-size:12px;color:#1A2340;">
+            <strong><span class="lang-en">💡 Tip:</span><span class="lang-bm">💡 Tip:</span></strong>
+            <span class="lang-en"> When causes are complex, use a <strong>fishbone diagram</strong> first (Machine / Method / Material / Man / Measurement / Mother Nature) to map all possible causes by category — then apply 5 Whys to the likeliest branch.</span>
+            <span class="lang-bm"> Apabila punca-punca kompleks, gunakan <strong>gambar rajah tulang ikan</strong> dahulu (Mesin / Kaedah / Bahan / Manusia / Pengukuran / Persekitaran) untuk memetakan semua punca yang mungkin mengikut kategori — kemudian gunakan 5 Sebab pada cabang yang paling berkemungkinan.</span>
+          </div>
+        </div>
+        <div class="cm-tip"><span class="lang-en">Real problems often have multiple contributing causes. If an answer splits into two or more independent causes, <strong>branch the analysis</strong> and follow each path separately. When the possible causes are numerous and unclear, use a <strong>fishbone (Ishikawa) diagram</strong> first to organize the candidates by category, then apply the 5 Whys to the most likely ones. The two tools work beautifully together: fishbone casts the net wide; 5 Whys drills deep.</span><span class="lang-bm">Masalah sebenar sering mempunyai berbilang punca penyumbang. Jika jawapan bercabang kepada dua atau lebih punca bebas, <strong>cabangkan analisis</strong> dan ikuti setiap laluan secara berasingan. Apabila punca yang mungkin banyak dan tidak jelas, gunakan <strong>gambar rajah tulang ikan (Ishikawa)</strong> dahulu untuk menyusun calon mengikut kategori, kemudian gunakan 5 Sebab untuk yang paling berkemungkinan. Kedua-dua alat berfungsi dengan indah bersama: tulang ikan menebarkan jala luas; 5 Sebab menggali dalam.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 7: Fishbone / Ishikawa Diagram -->
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">🐟</span> <span class="lang-en">Fishbone Diagram — Map All Possible Causes</span><span class="lang-bm">Gambar Rajah Tulang Ikan — Peta Semua Punca yang Mungkin</span></div>
+    <p style="font-size:14px;color:var(--grey);line-height:1.6;margin-bottom:12px;"><span class="lang-en">When a problem has many possible causes across different areas, the <strong>Ishikawa (fishbone) diagram</strong> organizes them into 6 categories — the <strong>6Ms</strong>. Use it first to map the landscape, then apply 5 Whys to the most promising branches.</span><span class="lang-bm">Apabila masalah mempunyai banyak punca yang mungkin merentas pelbagai bidang, <strong>gambar rajah Ishikawa (tulang ikan)</strong> menyusunnya ke dalam 6 kategori — <strong>6M</strong>. Gunakannya dahulu untuk memetakan landskap, kemudian gunakan 5 Sebab pada cabang yang paling berpotensi.</span></p>
+
+    <div class="fb-wrap" id="fb3-wrap">
+      <div class="fb-ctrl">
+        <button class="fb-play-btn" onclick="fishbonePlay()">▶ <span class="lang-en">Play animation</span><span class="lang-bm">Main animasi</span></button>
+        <span style="font-size:12px;color:var(--grey);"><span class="lang-en">Watch the diagram build itself</span><span class="lang-bm">Lihat gambar rajah dibina</span></span>
+      </div>
+
+      <!-- Animated SVG fishbone -->
+      <svg class="fb-svg" viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" aria-label="Fishbone diagram — 6M categories">
+        <!-- Fish tail -->
+        <g class="fb-tail fb-label-g">
+          <polygon points="70,160 88,147 88,173" class="fb-arrow-fill"/>
+        </g>
+
+        <!-- SPINE -->
+        <line x1="70" y1="160" x2="628" y2="160" class="fb-spine fb-path"/>
+
+        <!-- PROBLEM HEAD (animated with fb-pop) -->
+        <g class="fb-head-g fb-label-g" id="fb3-prob-head" style="transform-origin:694px 160px;">
+          <rect x="632" y="136" width="122" height="48" rx="10" class="fb-prob-rect"/>
+          <text x="693" y="153" class="fb-prob-text" style="font-size:10px;fill:#a8c4e0;">ROOT CAUSE</text>
+          <text x="693" y="169" class="fb-prob-text" style="font-size:12px;">❓ PROBLEM</text>
+        </g>
+
+        <!-- ═══ TOP BONES ═══ -->
+        <!-- B1: Machine — spine at x=185, tip at (110,78) -->
+        <line x1="185" y1="160" x2="110" y2="78" class="fb-bone fb-path fb-b1"/>
+        <!-- Sub-bones B1 -->
+        <line x1="160" y1="131" x2="181" y2="111" class="fb-sub fb-path fb-s1a"/>
+        <line x1="135" y1="104" x2="156" y2="84" class="fb-sub fb-path fb-s1b"/>
+        <!-- Label: Machine -->
+        <g class="fb-label-g fb-lg1">
+          <text x="102" y="66" class="fb-cat-en lang-en">Machine</text>
+          <text x="102" y="66" class="fb-cat-bm lang-bm">Mesin</text>
+          <text x="102" y="78" class="fb-cat-sub">⚙️</text>
+        </g>
+
+        <!-- B2: Method — spine at x=365, tip at (290,78) -->
+        <line x1="365" y1="160" x2="290" y2="78" class="fb-bone fb-path fb-b2"/>
+        <line x1="340" y1="131" x2="361" y2="111" class="fb-sub fb-path fb-s2a"/>
+        <line x1="315" y1="104" x2="336" y2="84" class="fb-sub fb-path fb-s2b"/>
+        <g class="fb-label-g fb-lg2">
+          <text x="282" y="66" class="fb-cat-en lang-en">Method</text>
+          <text x="282" y="66" class="fb-cat-bm lang-bm">Kaedah</text>
+          <text x="282" y="78" class="fb-cat-sub">📋</text>
+        </g>
+
+        <!-- B3: Material — spine at x=545, tip at (470,78) -->
+        <line x1="545" y1="160" x2="470" y2="78" class="fb-bone fb-path fb-b3"/>
+        <line x1="520" y1="131" x2="541" y2="111" class="fb-sub fb-path fb-s3a"/>
+        <line x1="495" y1="104" x2="516" y2="84" class="fb-sub fb-path fb-s3b"/>
+        <g class="fb-label-g fb-lg3">
+          <text x="462" y="66" class="fb-cat-en lang-en">Material</text>
+          <text x="462" y="66" class="fb-cat-bm lang-bm">Bahan</text>
+          <text x="462" y="78" class="fb-cat-sub">📦</text>
+        </g>
+
+        <!-- ═══ BOTTOM BONES ═══ -->
+        <!-- B4: People/Man — spine at x=185, tip at (110,242) -->
+        <line x1="185" y1="160" x2="110" y2="242" class="fb-bone fb-path fb-b4"/>
+        <line x1="160" y1="189" x2="181" y2="209" class="fb-sub fb-path fb-s4a"/>
+        <line x1="135" y1="216" x2="156" y2="236" class="fb-sub fb-path fb-s4b"/>
+        <g class="fb-label-g fb-lg4">
+          <text x="102" y="258" class="fb-cat-en lang-en">Man</text>
+          <text x="102" y="258" class="fb-cat-bm lang-bm">Manusia</text>
+          <text x="102" y="270" class="fb-cat-sub">👥</text>
+        </g>
+
+        <!-- B5: Measurement — spine at x=365, tip at (290,242) -->
+        <line x1="365" y1="160" x2="290" y2="242" class="fb-bone fb-path fb-b5"/>
+        <line x1="340" y1="189" x2="361" y2="209" class="fb-sub fb-path fb-s5a"/>
+        <line x1="315" y1="216" x2="336" y2="236" class="fb-sub fb-path fb-s5b"/>
+        <g class="fb-label-g fb-lg5">
+          <text x="282" y="258" class="fb-cat-en lang-en">Measure</text>
+          <text x="282" y="258" class="fb-cat-bm lang-bm">Pengukuran</text>
+          <text x="282" y="270" class="fb-cat-sub">📏</text>
+        </g>
+
+        <!-- B6: Environment — spine at x=545, tip at (470,242) -->
+        <line x1="545" y1="160" x2="470" y2="242" class="fb-bone fb-path fb-b6"/>
+        <line x1="520" y1="189" x2="541" y2="209" class="fb-sub fb-path fb-s6a"/>
+        <line x1="495" y1="216" x2="516" y2="236" class="fb-sub fb-path fb-s6b"/>
+        <g class="fb-label-g fb-lg6">
+          <text x="462" y="255" class="fb-cat-en lang-en">Mother</text>
+          <text x="462" y="267" class="fb-cat-en lang-en">Nature</text>
+          <text x="462" y="258" class="fb-cat-bm lang-bm">Alam Sekitar</text>
+          <text x="462" y="270" class="fb-cat-sub">🌿</text>
+        </g>
+
+        <!-- SPINE ARROW at right end -->
+        <polygon points="630,160 616,153 616,167" class="fb-arrow-fill fb-label-g fb-lg3" style="animation-delay:2.3s;"/>
+      </svg>
+    </div><!-- /fb-wrap -->
+
+    <!-- 6M Explorer -->
+    <div class="fm6-heading lang-en">🔍 Click a category to explore example causes</div>
+    <div class="fm6-heading lang-bm">🔍 Klik kategori untuk meneroka contoh punca</div>
+    <div class="fm6-grid">
+      <div class="fm6-tile" style="background:#EAF0FB;border-color:#BFD0F0;" data-fm="machine" onclick="fm6Show('machine')">
+        <div class="fm6-icon">⚙️</div>
+        <div class="fm6-name lang-en">Machine</div>
+        <div class="fm6-name lang-bm">Mesin</div>
+        <div class="fm6-namebm lang-en">Equipment & tools</div>
+        <div class="fm6-namebm lang-bm">Peralatan & alat</div>
+      </div>
+      <div class="fm6-tile" style="background:#EAF7F4;border-color:#A8DDD5;" data-fm="method" onclick="fm6Show('method')">
+        <div class="fm6-icon">📋</div>
+        <div class="fm6-name lang-en">Method</div>
+        <div class="fm6-name lang-bm">Kaedah</div>
+        <div class="fm6-namebm lang-en">Process & procedure</div>
+        <div class="fm6-namebm lang-bm">Proses & prosedur</div>
+      </div>
+      <div class="fm6-tile" style="background:#F5EEF8;border-color:#D2A8E8;" data-fm="material" onclick="fm6Show('material')">
+        <div class="fm6-icon">📦</div>
+        <div class="fm6-name lang-en">Material</div>
+        <div class="fm6-name lang-bm">Bahan</div>
+        <div class="fm6-namebm lang-en">Inputs & supplies</div>
+        <div class="fm6-namebm lang-bm">Input & bekalan</div>
+      </div>
+      <div class="fm6-tile" style="background:#FEF9E7;border-color:#F5CF74;" data-fm="man" onclick="fm6Show('man')">
+        <div class="fm6-icon">👥</div>
+        <div class="fm6-name lang-en">Man</div>
+        <div class="fm6-name lang-bm">Manusia</div>
+        <div class="fm6-namebm lang-en">Skills & human factors</div>
+        <div class="fm6-namebm lang-bm">Kemahiran & faktor manusia</div>
+      </div>
+      <div class="fm6-tile" style="background:#EAF7F7;border-color:#A0D6D4;" data-fm="measurement" onclick="fm6Show('measurement')">
+        <div class="fm6-icon">📏</div>
+        <div class="fm6-name lang-en">Measurement</div>
+        <div class="fm6-name lang-bm">Pengukuran</div>
+        <div class="fm6-namebm lang-en">Data & metrics</div>
+        <div class="fm6-namebm lang-bm">Data & metrik</div>
+      </div>
+      <div class="fm6-tile" style="background:#EAF5EA;border-color:#A8D5A8;" data-fm="environment" onclick="fm6Show('environment')">
+        <div class="fm6-icon">🌿</div>
+        <div class="fm6-name lang-en">Mother Nature</div>
+        <div class="fm6-name lang-bm">Alam Sekitar</div>
+        <div class="fm6-namebm lang-en">Conditions & context</div>
+        <div class="fm6-namebm lang-bm">Keadaan & konteks</div>
+      </div>
+    </div>
+    <div class="fm6-detail" id="fm6-detail">
+      <div class="fm6-dtitle" id="fm6-dtitle"></div>
+      <div class="fm6-exwrap" id="fm6-exwrap"></div>
+    </div>
+
+    <!-- Pairing strip -->
+    <div class="fb-pair">
+      <span class="fp-pill" style="background:#2563AB;">🐟 <span class="lang-en">Fishbone</span><span class="lang-bm">Tulang Ikan</span></span>
+      <span class="fp-arr">→</span>
+      <span class="lang-en" style="font-size:12px;">casts the net <strong>wide</strong> (all categories)</span>
+      <span class="lang-bm" style="font-size:12px;">menebarkan jala <strong>luas</strong> (semua kategori)</span>
+      <span class="fp-arr">→</span>
+      <span class="fp-pill" style="background:#1B7A3B;">❓ <span class="lang-en">5 Whys</span><span class="lang-bm">5 Sebab</span></span>
+      <span class="fp-arr">→</span>
+      <span class="lang-en" style="font-size:12px;">drills <strong>deep</strong> into the root</span>
+      <span class="lang-bm" style="font-size:12px;">menggali <strong>dalam</strong> ke punca akar</span>
+    </div>
+  </div>
+
+  <!-- CARD 8: Activity 3 -->
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">🧪</span> <span class="lang-en">Activity 3 — Build Your 5 Whys Chain</span><span class="lang-bm">Aktiviti 3 — Bina Rantai 5 Sebab Anda</span></div>
+
+    <div class="act3-intro">
+      <span class="lang-en">In Chapter 2 you chose a mystery case and wrote a problem statement. Now dig deeper — build a full 5 Whys chain to uncover the root cause. Choose your case below (or pick a new one), then work through each Why with your group.</span>
+      <span class="lang-bm">Dalam Bab 2 anda memilih kes misteri dan menulis pernyataan masalah. Kini galilah lebih dalam — bina rantai 5 Sebab penuh untuk mendedahkan punca akar. Pilih kes anda di bawah (atau pilih yang baharu), kemudian kerjakan setiap Mengapa bersama kumpulan anda.</span>
+    </div>
+
+    <!-- Case selection -->
+    <div class="act3-case-select">
+      <div class="act3-cs-label"><span class="lang-en">Select a mystery case:</span><span class="lang-bm">Pilih kes misteri:</span></div>
+      <div class="act3-cases-grid" id="act3-cases-grid">
+        <!-- populated by JS -->
+      </div>
+    </div>
+
+    <!-- Analysis section (shown after selecting a case) -->
+    <div class="act3-analysis" id="act3-analysis">
+      <div class="act3-banner" id="act3-banner">
+        <div class="ab3-title" id="act3-banner-title"></div>
+        <div class="ab3-stmt" id="act3-banner-stmt"></div>
+      </div>
+
+      <!-- 5 Whys chain -->
+      <div class="act3-chain">
+        <div class="act3-why-row">
+          <div class="act3-why-num">W1</div>
+          <div class="act3-why-body">
+            <div class="wb-q"><span class="lang-en">Why does this problem occur?</span><span class="lang-bm">Mengapa masalah ini berlaku?</span></div>
+            <textarea id="act3-w1" placeholder="Your verified answer / Jawapan anda yang disahkan" oninput="act3AutoSave('w1',this.value)" rows="2"></textarea>
+          </div>
+        </div>
+        <div class="act3-why-row">
+          <div class="act3-why-num">W2</div>
+          <div class="act3-why-body">
+            <div class="wb-q"><span class="lang-en">Why does that happen?</span><span class="lang-bm">Mengapa itu berlaku?</span></div>
+            <textarea id="act3-w2" placeholder="Your verified answer / Jawapan anda yang disahkan" oninput="act3AutoSave('w2',this.value)" rows="2"></textarea>
+          </div>
+        </div>
+        <div class="act3-why-row">
+          <div class="act3-why-num">W3</div>
+          <div class="act3-why-body">
+            <div class="wb-q"><span class="lang-en">And why does that happen?</span><span class="lang-bm">Dan mengapa itu berlaku?</span></div>
+            <textarea id="act3-w3" placeholder="Your verified answer / Jawapan anda yang disahkan" oninput="act3AutoSave('w3',this.value)" rows="2"></textarea>
+          </div>
+        </div>
+        <div class="act3-why-row">
+          <div class="act3-why-num">W4</div>
+          <div class="act3-why-body">
+            <div class="wb-q"><span class="lang-en">Why does that occur?</span><span class="lang-bm">Mengapa itu berlaku?</span></div>
+            <textarea id="act3-w4" placeholder="Your verified answer / Jawapan anda yang disahkan" oninput="act3AutoSave('w4',this.value)" rows="2"></textarea>
+          </div>
+        </div>
+        <div class="act3-why-row">
+          <div class="act3-why-num">W5</div>
+          <div class="act3-why-body">
+            <div class="wb-q"><span class="lang-en">And the deepest reason — why?</span><span class="lang-bm">Dan sebab paling dalam — mengapa?</span></div>
+            <textarea id="act3-w5" placeholder="Your verified answer / Jawapan anda yang disahkan" oninput="act3AutoSave('w5',this.value)" rows="2"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Root cause + corrective action -->
+      <div class="act3-conclusion">
+        <div class="ac-label"><span class="lang-en">Root Cause &amp; Corrective Action</span><span class="lang-bm">Punca Akar &amp; Tindakan Pembetulan</span></div>
+        <div class="ac-formula"><span class="lang-en">Based on our 5 Whys chain, the root cause is:</span><span class="lang-bm">Berdasarkan rantai 5 Sebab kami, punca akarnya adalah:</span></div>
+        <textarea id="act3-root" placeholder="State the root cause (a process/system issue, not a person) / Nyatakan punca akar (isu proses/sistem, bukan individu)" oninput="act3AutoSave('root',this.value)" rows="2"></textarea>
+        <div class="ac-formula" style="margin-top:14px;"><span class="lang-en">Our recommended corrective action is:</span><span class="lang-bm">Tindakan pembetulan yang kami cadangkan ialah:</span></div>
+        <textarea id="act3-action" placeholder="What specific change to the process/system/standard would prevent recurrence? / Apakah perubahan khusus kepada proses/sistem/standard yang akan mencegah pengulangan?" oninput="act3AutoSave('action',this.value)" rows="2"></textarea>
+      </div>
+
+      <button class="act3-submit-btn" id="act3-submit-btn" onclick="act3Submit()">
+        📤 <span class="lang-en">Submit my 5 Whys analysis</span><span class="lang-bm">Hantar analisis 5 Sebab saya</span>
+      </button>
+      <div class="act3-feedback" id="act3-feedback"></div>
+    </div>
+  </div>
+
+  <!-- Chapter navigation -->
+
+          <!-- ═══ TIER ACTIVITIES ═══ -->
+          <div class="activity-tiers" id="activity-tiers">
+            <div class="tiers-intro">
+              <h3><span class="lang-en">🎯 Chapter 3 — Tiered Activities</span><span class="lang-bm">🎯 Bab 3 — Aktiviti Berperingkat</span></h3>
+              <p><span class="lang-en">Complete each tier to deepen your understanding. Each tier unlocks after the previous one.</span><span class="lang-bm">Lengkapkan setiap peringkat untuk memperdalam pemahaman anda. Setiap peringkat dibuka selepas yang sebelumnya.</span></p>
+            </div>
+
+            <!-- ── TIER 1: Quiz ── -->
+            <div class="activity-tier" id="tier-1">
+              <div class="tier-header" onclick="togglePanel('t1')">
+                <span class="tier-badge t1">T1</span>
+                <div class="tier-title">
+                  <strong><span class="lang-en">Knowledge Check — Quiz</span><span class="lang-bm">Semakan Pengetahuan — Kuiz</span></strong>
+                  <span class="tier-desc"><span class="lang-en">Test your understanding of key concepts</span><span class="lang-bm">Uji pemahaman anda tentang konsep utama</span></span>
+                </div>
+                <span id="t1-badge" class="tier-status-badge"></span>
+                <span class="tier-toggle">▶</span>
+              </div>
+              <div class="tier-panel" id="t1-panel" style="display:none">
+                <div class="quiz-container">
+
+            <div class="quiz-q" id="t1-q1">
+              <div class="quiz-q-num"><span class="lang-en">Question 1 of 4</span><span class="lang-bm">Soalan 1 daripada 4</span></div>
+              <div class="quiz-q-text"><span class="lang-en">Which statement BEST describes the core principle of the <strong>5 Whys</strong> technique?</span><span class="lang-bm">Pernyataan manakah yang TERBAIK menggambarkan prinsip teras teknik <strong>5 Whys</strong>?</span></div>
+              <div class="quiz-opts" id="t1-q1-opts">
+              <div class="quiz-opt" onclick="selectOpt('t1','q1',0)"><span class="opt-key">A</span><span class="lang-en">Solve a problem using exactly 5 steps, no more and no fewer.</span><span class="lang-bm">Selesaikan masalah menggunakan tepat 5 langkah, tidak lebih dan tidak kurang.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q1',1)"><span class="opt-key">B</span><span class="lang-en">Iteratively ask 'Why?' until you reach a cause that is actionable and addresses the fundamental problem.</span><span class="lang-bm">Bertanya 'Mengapa?' secara berulang sehingga anda mencapai punca yang boleh ditindaklanjuti dan menangani masalah asas.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q1',2)"><span class="opt-key">C</span><span class="lang-en">Assign five people to investigate five different potential causes simultaneously.</span><span class="lang-bm">Tugaskan lima orang untuk menyiasat lima punca berbeza secara serentak.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q1',3)"><span class="opt-key">D</span><span class="lang-en">Rank five possible causes by likelihood and test the most probable one.</span><span class="lang-bm">Susun lima punca yang mungkin mengikut kebarangkalian dan uji yang paling berkemungkinan.</span></div>
+              </div>
+              <div class="quiz-feedback" id="t1-q1-fb"></div>
+            </div>
+            <div class="quiz-q" id="t1-q2">
+              <div class="quiz-q-num"><span class="lang-en">Question 2 of 4</span><span class="lang-bm">Soalan 2 daripada 4</span></div>
+              <div class="quiz-q-text"><span class="lang-en">When applying 5 Whys, when should you <strong>stop</strong> asking 'Why?'?</span><span class="lang-bm">Apabila menggunakan 5 Whys, bilakah anda perlu <strong>berhenti</strong> bertanya 'Mengapa?'?</span></div>
+              <div class="quiz-opts" id="t1-q2-opts">
+              <div class="quiz-opt" onclick="selectOpt('t1','q2',0)"><span class="opt-key">A</span><span class="lang-en">After exactly 5 iterations, regardless of whether you found the root cause.</span><span class="lang-bm">Selepas tepat 5 lelaran, tanpa mengira sama ada anda menemui punca akar.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q2',1)"><span class="opt-key">B</span><span class="lang-en">When the team runs out of time for the analysis.</span><span class="lang-bm">Apabila pasukan kehabisan masa untuk analisis.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q2',2)"><span class="opt-key">C</span><span class="lang-en">When you reach a cause that is actionable, controllable, and addresses the fundamental issue.</span><span class="lang-bm">Apabila anda mencapai punca yang boleh ditindaklanjuti, terkawal, dan menangani isu asas.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q2',3)"><span class="opt-key">D</span><span class="lang-en">When the analysis takes more than 30 minutes.</span><span class="lang-bm">Apabila analisis mengambil lebih daripada 30 minit.</span></div>
+              </div>
+              <div class="quiz-feedback" id="t1-q2-fb"></div>
+            </div>
+            <div class="quiz-q" id="t1-q3">
+              <div class="quiz-q-num"><span class="lang-en">Question 3 of 4</span><span class="lang-bm">Soalan 3 daripada 4</span></div>
+              <div class="quiz-q-text"><span class="lang-en">Patient waiting time increased from 45 to 90 minutes. WHY 1: Registration is slower. WHY 2: A new 8-field form was added in a system update. What is the BEST WHY 3?</span><span class="lang-bm">Masa menunggu pesakit meningkat daripada 45 ke 90 minit. MENGAPA 1: Pendaftaran lebih lambat. MENGAPA 2: Borang 8 medan baharu ditambah dalam kemas kini sistem. Apakah MENGAPA 3 yang TERBAIK?</span></div>
+              <div class="quiz-opts" id="t1-q3-opts">
+              <div class="quiz-opt" onclick="selectOpt('t1','q3',0)"><span class="opt-key">A</span><span class="lang-en">The system vendor mandated the new form to all clients.</span><span class="lang-bm">Vendor sistem mewajibkan borang baharu kepada semua pelanggan.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q3',1)"><span class="opt-key">B</span><span class="lang-en">Staff were not trained on how to complete the new form.</span><span class="lang-bm">Kakitangan tidak dilatih cara melengkapkan borang baharu.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q3',2)"><span class="opt-key">C</span><span class="lang-en">The form was introduced without a workflow impact study or pilot — revealing a change management process gap.</span><span class="lang-bm">Borang diperkenalkan tanpa kajian impak aliran kerja atau perintis — mendedahkan jurang proses pengurusan perubahan.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q3',3)"><span class="opt-key">D</span><span class="lang-en">There are not enough registration counters for the patient volume.</span><span class="lang-bm">Terdapat tidak cukup kaunter pendaftaran untuk jumlah pesakit.</span></div>
+              </div>
+              <div class="quiz-feedback" id="t1-q3-fb"></div>
+            </div>
+            <div class="quiz-q" id="t1-q4">
+              <div class="quiz-q-num"><span class="lang-en">Question 4 of 4</span><span class="lang-bm">Soalan 4 daripada 4</span></div>
+              <div class="quiz-q-text"><span class="lang-en">What is the MOST common mistake when applying 5 Whys in a team setting?</span><span class="lang-bm">Apakah kesilapan PALING umum apabila menggunakan 5 Whys dalam persekitaran pasukan?</span></div>
+              <div class="quiz-opts" id="t1-q4-opts">
+              <div class="quiz-opt" onclick="selectOpt('t1','q4',0)"><span class="opt-key">A</span><span class="lang-en">Blaming individuals rather than exploring systemic or process failures.</span><span class="lang-bm">Menyalahkan individu dan bukannya meneroka kegagalan sistemik atau proses.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q4',1)"><span class="opt-key">B</span><span class="lang-en">Using 5 Whys for complex problems that have multiple root causes.</span><span class="lang-bm">Menggunakan 5 Whys untuk masalah kompleks yang mempunyai pelbagai punca akar.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q4',2)"><span class="opt-key">C</span><span class="lang-en">Documenting each Why–answer pair for audit and review purposes.</span><span class="lang-bm">Mendokumentasikan setiap pasangan Mengapa-jawapan untuk tujuan audit dan semakan.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q4',3)"><span class="opt-key">D</span><span class="lang-en">Involving front-line staff in the analysis rather than managers only.</span><span class="lang-bm">Melibatkan kakitangan barisan hadapan dalam analisis dan bukannya pengurus sahaja.</span></div>
+              </div>
+              <div class="quiz-feedback" id="t1-q4-fb"></div>
+            </div>
+                  <div class="quiz-actions">
+                    <button class="btn-submit" onclick="submitT1Quiz(3)" id="t1-submit-btn" disabled>
+                      <span class="lang-en">Submit Quiz</span><span class="lang-bm">Hantar Kuiz</span>
+                    </button>
+                    <div class="quiz-score-row" id="t1-score-row" style="display:none">
+                      <span id="t1-score-label"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ── TIER 2: Reorder ── -->
+            <div class="activity-tier" id="tier-2">
+              <div class="tier-header" onclick="togglePanel('t2')">
+                <span class="tier-badge t2">T2</span>
+                <div class="tier-title">
+                  <strong><span class="lang-en">Sequence Challenge — Put It in Order</span><span class="lang-bm">Cabaran Urutan — Susun Mengikut Urutan</span></strong>
+                  <span class="tier-desc"><span class="lang-en">Arrange the steps in the correct sequence</span><span class="lang-bm">Susun langkah-langkah mengikut urutan yang betul</span></span>
+                </div>
+                <span id="t2-badge" class="tier-status-badge"></span>
+                <span class="tier-toggle">▶</span>
+              </div>
+              <div class="tier-panel" id="t2-panel" style="display:none">
+                <div class="ro-container">
+                  <div class="ro-scenario">
+                    <strong><span class="lang-en">Scenario</span><span class="lang-bm">Senario</span></strong>
+                    <span class="lang-en">Patient waiting time at a clinic has increased from 45 to 90 minutes over 3 months. Apply the 5 Whys. The three steps below are in the wrong order — click them in the correct sequence: <strong>WHY 1 → WHY 2 → Root Cause</strong>.</span>
+                    <span class="lang-bm">Masa menunggu pesakit di klinik meningkat dari 45 ke 90 minit dalam masa 3 bulan. Gunakan 5 Whys. Tiga langkah di bawah dalam urutan yang salah — klik mengikut urutan yang betul: <strong>MENGAPA 1 → MENGAPA 2 → Punca Akar</strong>.</span>
+                  </div>
+                  <p class="ro-instructions"><span class="lang-en">👆 Tap each block in order: first WHY 1, then WHY 2, then the Root Cause.</span><span class="lang-bm">👆 Ketik setiap blok mengikut urutan: dahulu MENGAPA 1, kemudian MENGAPA 2, kemudian Punca Akar.</span></p>
+                  <div class="ro-blocks" id="ro-blocks">
+              <div class="ro-block" id="ro-b0" onclick="pickBlock(0)">
+                <div class="ro-num" id="ro-n0">—</div>
+                <div>
+                  <span class="ro-label"><span class="lang-en">Block A</span><span class="lang-bm">Blok A</span></span>
+                  <span class="lang-en">"ROOT CAUSE: A software update 3 months ago introduced a mandatory 8-field patient history form taking 7 minutes per patient — up from 2 minutes — without a needs assessment or pilot test. The core issue is a change management process gap."</span>
+                  <span class="lang-bm">"PUNCA AKAR: Kemas kini perisian 3 bulan lalu memperkenalkan borang sejarah pesakit wajib 8 medan yang mengambil masa 7 minit setiap pesakit — naik dari 2 minit — tanpa penilaian keperluan atau ujian perintis. Isu teras ialah jurang proses pengurusan perubahan."</span>
+                </div>
+              </div>
+              <div class="ro-block" id="ro-b1" onclick="pickBlock(1)">
+                <div class="ro-num" id="ro-n1">—</div>
+                <div>
+                  <span class="ro-label"><span class="lang-en">Block B</span><span class="lang-bm">Blok B</span></span>
+                  <span class="lang-en">"WHY 1: Patient flow is slower at registration — patients now spend an average of 18 minutes at the counter, triple the target of 6 minutes. WHY is registration so much slower?"</span>
+                  <span class="lang-bm">"MENGAPA 1: Aliran pesakit lebih lambat di pendaftaran — pesakit kini menghabiskan purata 18 minit di kaunter, tiga kali ganda daripada sasaran 6 minit. MENGAPA pendaftaran jauh lebih lambat?"</span>
+                </div>
+              </div>
+              <div class="ro-block" id="ro-b2" onclick="pickBlock(2)">
+                <div class="ro-num" id="ro-n2">—</div>
+                <div>
+                  <span class="ro-label"><span class="lang-en">Block C</span><span class="lang-bm">Blok C</span></span>
+                  <span class="lang-en">"WHY 2: Registration staff must now complete a new 8-field digital form for every patient since the system update — adding 5–7 minutes per patient. WHY was this form added without a pilot or workflow impact study?"</span>
+                  <span class="lang-bm">"MENGAPA 2: Staf pendaftaran kini perlu melengkapkan borang digital 8 medan baharu untuk setiap pesakit sejak kemas kini sistem — menambah 5–7 minit setiap pesakit. MENGAPA borang ini ditambah tanpa perintis atau kajian impak aliran kerja?"</span>
+                </div>
+              </div>
+                  </div>
+                  <div class="ro-result" id="ro-result"></div>
+                  <button class="btn-reset" onclick="resetReorder()" id="ro-reset-btn" style="display:none">
+                    <span class="lang-en">↺ Try Again</span><span class="lang-bm">↺ Cuba Lagi</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- ── TIER 3: SCR Writing ── -->
+            <div class="activity-tier" id="tier-3">
+              <div class="tier-header" onclick="toggleT3Panel()">
+                <span class="tier-badge t3">T3</span>
+                <div class="tier-title">
+                  <strong><span class="lang-en">SCR Writing — Situation · Complication · Resolution</span><span class="lang-bm">Penulisan SCR — Situasi · Komplikasi · Resolusi</span></strong>
+                  <span class="tier-desc"><span class="lang-en">Write an SCR brief about applying 5 Whys to uncover and address a root cause in your workplace.</span><span class="lang-bm">Tulis taklimat SCR tentang menggunakan 5 Whys untuk mendedahkan dan menangani punca akar di tempat kerja anda.</span></span>
+                </div>
+                <span id="t3-badge" class="tier-status-badge"></span>
+                <span class="tier-toggle">▶</span>
+              </div>
+              <div class="tier-panel t3-panel" id="t3-panel" style="display:none">
+                <div class="t3-block">
+                  <label class="t3-label"><span class="lang-en">Select your scenario</span><span class="lang-bm">Pilih senario anda</span></label>
+                  <select class="t3-select" id="act3-topic" onchange="showScenarioHint(this.value)">
+                    <option value=""><span class="lang-en">— Choose your scenario —</span></option>
+              <option value="1">The Office Pantry Problem / Masalah Pantri Pejabat</option>
+              <option value="2">The Never-Ending WhatsApp Group / Kumpulan WhatsApp Tidak Berkesudahan</option>
+              <option value="3">The 15-Minute Lunch Break / Waktu Makan Tengah Hari 15 Minit</option>
+              <option value="4">The Parking Puzzle / Teka-teki Tempat Letak Kereta</option>
+              <option value="5">The Rainy-Day Event / Acara Hari Hujan</option>
+              <option value="6">The Empty Seminar Room / Bilik Seminar Kosong</option>
+              <option value="7">The Low-Participation Programme / Program Penyertaan Rendah</option>
+              <option value="8">The SPM Paper Leak Issue / Isu Bocor Kertas SPM</option>
+              <option value="9">The Viral WhatsApp Message / Mesej WhatsApp Viral</option>
+              <option value="10">The Two-Hour Meeting / Mesyuarat Dua Jam</option>
+                  </select>
+                  <div class="t3-hint" id="act3-sc-hint" style="display:none"></div>
+                </div>
+                <div class="t3-block">
+                  <label class="t3-label"><span class="lang-en">Your role / position</span><span class="lang-bm">Peranan / jawatan anda</span></label>
+                  <input type="text" class="t3-input" id="act3-role" placeholder="e.g. Unit Head / Ketua Unit">
+                </div>
+                <div class="t3-block">
+                  <label class="t3-label">📍 <strong><span class="lang-en">S — Situation</span><span class="lang-bm">S — Situasi</span></strong><br>
+                    <small><span class="lang-en">Set the context. What is the background? Who is involved? (40–60 words)</span><span class="lang-bm">Tetapkan konteks. Apakah latar belakangnya? Siapa yang terlibat? (40–60 patah perkataan)</span></small>
+                  </label>
+                  <textarea class="t3-textarea" id="act3-s" rows="4" oninput="updateCount('act3-s','act3-s-count',40,60)" placeholder="Describe the situation..."></textarea>
+                  <div class="t3-count" id="act3-s-count">0 / 40–60 words</div>
+                </div>
+                <div class="t3-block">
+                  <label class="t3-label">⚡ <strong><span class="lang-en">C — Complication</span><span class="lang-bm">C — Komplikasi</span></strong><br>
+                    <small><span class="lang-en">What is the problem or challenge? What makes it urgent or significant? (40–60 words)</span><span class="lang-bm">Apakah masalah atau cabarannya? Apakah yang menjadikannya mendesak atau signifikan? (40–60 patah perkataan)</span></small>
+                  </label>
+                  <textarea class="t3-textarea" id="act3-c" rows="4" oninput="updateCount('act3-c','act3-c-count',40,60)" placeholder="Describe the complication..."></textarea>
+                  <div class="t3-count" id="act3-c-count">0 / 40–60 words</div>
+                </div>
+                <div class="t3-block">
+                  <label class="t3-label">✅ <strong><span class="lang-en">R — Resolution</span><span class="lang-bm">R — Resolusi</span></strong><br>
+                    <small><span class="lang-en">What is your proposed solution or action plan? How does it address the complication? (40–60 words)</span><span class="lang-bm">Apakah cadangan penyelesaian atau pelan tindakan anda? Bagaimana ia menangani komplikasi? (40–60 patah perkataan)</span></small>
+                  </label>
+                  <textarea class="t3-textarea" id="act3-r" rows="4" oninput="updateCount('act3-r','act3-r-count',40,60)" placeholder="Describe the resolution..."></textarea>
+                  <div class="t3-count" id="act3-r-count">0 / 40–60 words</div>
+                </div>
+                <button class="btn-submit t3-submit" id="act3-submit-btn" onclick="submitActivity3()">
+                  <span class="lang-en">Submit SCR Brief</span><span class="lang-bm">Hantar Taklimat SCR</span>
+                </button>
+                <div class="act-success" id="act3-success" style="display:none">
+                  <span class="lang-en">✅ Your SCR brief has been submitted!</span><span class="lang-bm">✅ Taklimat SCR anda telah dihantar!</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- ── TIER 4: Slide Planning ── -->
+            <div class="activity-tier" id="tier-4">
+              <div class="tier-header" onclick="togglePanel('t4')">
+                <span class="tier-badge t4">T4</span>
+                <div class="tier-title">
+                  <strong><span class="lang-en">Slide Planning — Present Your Solution</span><span class="lang-bm">Perancangan Slaid — Bentangkan Penyelesaian Anda</span></strong>
+                  <span class="tier-desc"><span class="lang-en">Design a 3-slide brief deck presenting your 5 Whys analysis and root cause recommendation.</span><span class="lang-bm">Reka set slaid 3 slaid membentangkan analisis 5 Whys dan cadangan punca akar anda.</span></span>
+                </div>
+                <span id="t4-badge" class="tier-status-badge"></span>
+                <span class="tier-toggle">▶</span>
+              </div>
+              <div class="tier-panel" id="t4-panel" style="display:none">
+                <div class="t4-container">
+                  <p class="t4-intro"><span class="lang-en">Plan a 3-slide deck to present your analysis and recommendation. Think about what each slide should communicate.</span><span class="lang-bm">Rancang set slaid 3 slaid untuk membentangkan analisis dan cadangan anda. Fikirkan apa yang perlu dikomunikasikan oleh setiap slaid.</span></p>
+                  <div class="t4-slides">
+                    <div class="t4-slide">
+                      <div class="t4-slide-num"><span class="lang-en">Slide 1 — The Problem</span><span class="lang-bm">Slaid 1 — Masalah</span></div>
+                      <label class="t4-label"><span class="lang-en">What situation or problem will you present? What is the evidence?</span><span class="lang-bm">Situasi atau masalah apakah yang akan anda bentangkan? Apakah buktnya?</span></label>
+                      <textarea class="t4-textarea" id="act3-t4-s" rows="3" oninput="updateCount('act3-t4-s','act3-t4-s-count',20,50)" placeholder="Slide 1 key points..."></textarea>
+                      <div class="t3-count" id="act3-t4-s-count">0 / 20–50 words</div>
+                    </div>
+                    <div class="t4-slide">
+                      <div class="t4-slide-num"><span class="lang-en">Slide 2 — The Analysis</span><span class="lang-bm">Slaid 2 — Analisis</span></div>
+                      <label class="t4-label"><span class="lang-en">What is the core complication or root cause? What insight does your analysis reveal?</span><span class="lang-bm">Apakah komplikasi teras atau punca akar? Apakah pandangan yang didedahkan oleh analisis anda?</span></label>
+                      <textarea class="t4-textarea" id="act3-t4-c" rows="3" oninput="updateCount('act3-t4-c','act3-t4-c-count',20,50)" placeholder="Slide 2 key points..."></textarea>
+                      <div class="t3-count" id="act3-t4-c-count">0 / 20–50 words</div>
+                    </div>
+                    <div class="t4-slide">
+                      <div class="t4-slide-num"><span class="lang-en">Slide 3 — The Recommendation</span><span class="lang-bm">Slaid 3 — Cadangan</span></div>
+                      <label class="t4-label"><span class="lang-en">What action do you recommend? What is the expected outcome or next step?</span><span class="lang-bm">Tindakan apa yang anda syorkan? Apakah hasil yang dijangkakan atau langkah seterusnya?</span></label>
+                      <textarea class="t4-textarea" id="act3-t4-r" rows="3" oninput="updateCount('act3-t4-r','act3-t4-r-count',20,50)" placeholder="Slide 3 key points..."></textarea>
+                      <div class="t3-count" id="act3-t4-r-count">0 / 20–50 words</div>
+                    </div>
+                  </div>
+                  <div class="t4-ask-block">
+                    <label class="t4-label"><span class="lang-en">What is the ONE ask you would make to your audience?</span><span class="lang-bm">Apakah SATU permintaan yang anda ingin buat kepada audiens anda?</span></label>
+                    <input type="text" class="t3-input" id="act3-t4-ask" placeholder="e.g. Approve the budget / Luluskan bajet">
+                  </div>
+                  <button class="btn-submit t4-submit" onclick="submitT4(3)">
+                    <span class="lang-en">Submit Slide Plan</span><span class="lang-bm">Hantar Pelan Slaid</span>
+                  </button>
+                  <div class="act-success" id="t4-success" style="display:none">
+                    <span class="lang-en">✅ Your slide plan has been saved!</span><span class="lang-bm">✅ Pelan slaid anda telah disimpan!</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- ═══ END TIER ACTIVITIES ═══ -->
+  <div class="ch-nav">
+    <a class="cta primary" href="chapter-4.html"><span class="lang-en">Chapter 4: Generating Solutions →</span><span class="lang-bm">Bab 4: Menjana Penyelesaian →</span></a>
+    <a class="cta alt" href="chapter-2.html" style="background:rgba(30,58,95,.08);color:var(--navy);border-color:rgba(30,58,95,.2);"><span class="lang-en">← Back to Chapter 2</span><span class="lang-bm">← Kembali ke Bab 2</span></a>
+  </div>
+
+</div><!-- /chapter -->
+</div><!-- /site-body -->
+
+<footer>
+  <div class="wrap">
+    <div class="f-brand-block">
+      <div class="fb-tagline"><span class="lang-en">Thinking Smart: From Problems to Solutions</span><span class="lang-bm">Berfikir Bijak: Dari Masalah kepada Penyelesaian</span></div>
+      <div class="fb-name">UMPSA STEM Lab</div>
+    </div>
+    <nav class="f-links">
+      <a href="chapter-1.html"><span class="lang-en">Chapter 1</span><span class="lang-bm">Bab 1</span></a>
+      <a href="chapter-2.html"><span class="lang-en">Chapter 2</span><span class="lang-bm">Bab 2</span></a>
+      <a href="chapter-3.html"><span class="lang-en">Chapter 3</span><span class="lang-bm">Bab 3</span></a>
+      <a href="chapter-4.html"><span class="lang-en">Chapter 4</span><span class="lang-bm">Bab 4</span></a>
+      <a href="chapter-5.html"><span class="lang-en">Chapter 5</span><span class="lang-bm">Bab 5</span></a>
+      <a href="chapter-6.html"><span class="lang-en">Chapter 6</span><span class="lang-bm">Bab 6</span></a>
+      <a href="chapter-7.html"><span class="lang-en">Chapter 7</span><span class="lang-bm">Bab 7</span></a>
+    </nav>
+    <hr class="f-divider">
+    <p class="f-bottom">UMPSA STEM Lab Engineering Education Initiative · Thinking Smart Workshop</p>
+  </div>
+</footer>
+
+<script>const THIS_CHAPTER = '3';</script>
+<script src="shared.js"></script>
+<script>
+/* ═══════════════════════════════════════════════
+   TOYOTA 5 WHYS INTERACTIVE TABLE
+═══════════════════════════════════════════════ */
+var TOY_TOTAL = 5;
+var toyShown  = 0;
+
+function toyotaReveal() {
+  if (toyShown >= TOY_TOTAL) return;
+  var row = document.getElementById('toy-row-' + toyShown);
+  if (row) { row.classList.remove('row-hidden'); row.classList.add('row-shown'); }
+  toyShown++;
+  toyotaUpdateUI();
+}
+
+function toyotaReset() {
+  for (var i = 0; i < TOY_TOTAL; i++) {
+    var row = document.getElementById('toy-row-' + i);
+    if (row) { row.classList.add('row-hidden'); row.classList.remove('row-shown'); }
+  }
+  toyShown = 0;
+  var rb = document.getElementById('toy-reset-btn');
+  if (rb) rb.style.display = 'none';
+  toyotaUpdateUI();
+}
+
+function toyotaUpdateUI() {
+  var btn      = document.getElementById('toy-reveal-btn');
+  var resetBtn = document.getElementById('toy-reset-btn');
+  var counter  = document.getElementById('toy-counter');
+  var fill     = document.getElementById('toy-prog-fill');
+  var lang     = document.documentElement.lang === 'bm' ? 'bm' : 'en';
+  if (counter) counter.textContent = toyShown + ' / ' + TOY_TOTAL;
+  if (fill)    fill.style.width = (toyShown / TOY_TOTAL * 100) + '%';
+  if (btn) {
+    if (toyShown >= TOY_TOTAL) {
+      btn.disabled = true;
+      btn.innerHTML = lang === 'bm'
+        ? '<span class="lang-en" style="display:none">✓ All revealed</span><span class="lang-bm">✓ Semua telah didedahkan</span>'
+        : '<span class="lang-en">✓ All revealed</span><span class="lang-bm" style="display:none">✓ Semua telah didedahkan</span>';
+      if (resetBtn) resetBtn.style.display = '';
+    } else {
+      btn.disabled = false;
+      var next = toyShown + 1;
+      btn.innerHTML = lang === 'bm'
+        ? '<span class="lang-en" style="display:none">▶ Reveal Why ' + next + '</span><span class="lang-bm">▶ Dedah Mengapa ' + next + '</span>'
+        : '<span class="lang-en">▶ Reveal Why ' + next + '</span><span class="lang-bm" style="display:none">▶ Dedah Mengapa ' + next + '</span>';
+    }
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   COMMON MISTAKES ANIMATED REVEAL (ch3)
+═══════════════════════════════════════════════ */
+var CM3_TOTAL = 4;
+var cm3Shown  = 0;
+
+function cm3RevealNext() {
+  if (cm3Shown >= CM3_TOTAL) return;
+  var item = document.getElementById('cm3-item-' + cm3Shown);
+  if (item) item.classList.add('shown');
+  cm3Shown++;
+  cm3UpdateUI();
+}
+
+function cm3Reset() {
+  for (var i = 0; i < CM3_TOTAL; i++) {
+    var item = document.getElementById('cm3-item-' + i);
+    if (item) item.classList.remove('shown');
+  }
+  cm3Shown = 0;
+  var rb = document.getElementById('cm3-reset-btn');
+  if (rb) rb.style.display = 'none';
+  cm3UpdateUI();
+}
+
+function cm3UpdateUI() {
+  var btn      = document.getElementById('cm3-reveal-btn');
+  var resetBtn = document.getElementById('cm3-reset-btn');
+  var counter  = document.getElementById('cm3-counter');
+  var fill     = document.getElementById('cm3-prog-fill');
+  var lang     = document.documentElement.lang === 'bm' ? 'bm' : 'en';
+  if (counter) counter.textContent = cm3Shown + ' / ' + CM3_TOTAL;
+  if (fill)    fill.style.width = (cm3Shown / CM3_TOTAL * 100) + '%';
+  if (btn) {
+    if (cm3Shown >= CM3_TOTAL) {
+      btn.disabled = true;
+      btn.innerHTML = lang === 'bm'
+        ? '<span class="lang-en" style="display:none">✓ All revealed</span><span class="lang-bm">✓ Semua telah didedahkan</span>'
+        : '<span class="lang-en">✓ All revealed</span><span class="lang-bm" style="display:none">✓ Semua telah didedahkan</span>';
+      if (resetBtn) resetBtn.style.display = '';
+    } else {
+      btn.disabled = false;
+      var next = cm3Shown + 1;
+      btn.innerHTML = lang === 'bm'
+        ? '<span class="lang-en" style="display:none">▶ Reveal next (' + next + ' of ' + CM3_TOTAL + ')</span><span class="lang-bm">▶ Dedah seterusnya (' + next + ' daripada ' + CM3_TOTAL + ')</span>'
+        : '<span class="lang-en">▶ Reveal next (' + next + ' of ' + CM3_TOTAL + ')</span><span class="lang-bm" style="display:none">▶ Dedah seterusnya (' + next + ' daripada ' + CM3_TOTAL + ')</span>';
+    }
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   ACTIVITY 3 — SAME CASE LIST AS CHAPTER 2
+═══════════════════════════════════════════════ */
+var ACT3_COLORS = [
+  '#1A5276','#1E8449','#7D3C98','#0E6B75','#A93226',
+  '#B7770D','#1A237E','#A63062','#455A64','#1B6B3A'
+];
+
+var ACT3_CASES = [
+  {title_en:'The Missing Participants', title_bm:'Peserta Yang Hilang',
+   stmt_en:'100 staff registered for a programme, but only 35 showed up on the day.',
+   stmt_bm:'100 kakitangan mendaftar untuk program, tetapi hanya 35 hadir pada hari program.'},
+  {title_en:'The Parking Mystery', title_bm:'Misteri Tempat Letak Kereta',
+   stmt_en:'Staff and students complain that parking is always full, even when spaces visibly appear empty.',
+   stmt_bm:'Kakitangan dan pelajar mengadu tempat letak kereta sentiasa penuh, walaupun ruang kelihatan kosong.'},
+  {title_en:'The Silent WhatsApp Group', title_bm:'Kumpulan WhatsApp Yang Senyap',
+   stmt_en:'Important announcements are posted to the group, but many staff claim they never received the information.',
+   stmt_bm:'Pengumuman penting dihantar ke kumpulan, tetapi ramai kakitangan mendakwa tidak menerima maklumat tersebut.'},
+  {title_en:'The Disappearing Food', title_bm:'Makanan Yang Hilang',
+   stmt_en:'Food ordered for 50 people runs out before the event ends, even though only 40 were expected to attend.',
+   stmt_bm:'Makanan yang dipesan untuk 50 orang habis sebelum majlis berakhir, walaupun hanya 40 orang dijangka hadir.'},
+  {title_en:'The Never-Ending Queue', title_bm:'Barisan Tanpa Penghujung',
+   stmt_en:'Students complain about long queues at the university cafeteria, especially during the lunch hour.',
+   stmt_bm:'Pelajar mengadu tentang barisan panjang di kafeteria universiti, terutama semasa waktu makan tengah hari.'},
+  {title_en:'The Broken Feedback Loop', title_bm:'Maklum Balas Yang Tidak Didengar',
+   stmt_en:'Students submit feedback forms every semester, but consistently report that nothing ever changes as a result.',
+   stmt_bm:'Pelajar menghantar borang maklum balas setiap semester, tetapi melaporkan bahawa tiada perubahan berlaku.'},
+  {title_en:'The Overtime Office', title_bm:'Pejabat Lebih Masa',
+   stmt_en:'Staff in one administrative unit consistently work past 6pm every week, yet backlogs and complaints remain unchanged.',
+   stmt_bm:'Kakitangan di satu unit pentadbiran sentiasa bekerja melewati 6 petang setiap minggu, namun tunggakan dan aduan tetap sama.'},
+  {title_en:'The Repeating Error', title_bm:'Kesilapan Berulang',
+   stmt_en:'The same data entry mistake appears in monthly reports despite being identified and corrected multiple times.',
+   stmt_bm:'Kesilapan kemasukan data yang sama muncul dalam laporan bulanan walaupun telah dikenal pasti dan diperbetulkan berkali-kali.'},
+  {title_en:'The Empty Booking', title_bm:'Tempahan Kosong',
+   stmt_en:'A training room is booked weeks in advance but is frequently found empty and unused on the scheduled day.',
+   stmt_bm:'Bilik latihan ditempah berminggu-minggu lebih awal tetapi kerap didapati kosong dan tidak digunakan pada hari yang dijadualkan.'},
+  {title_en:'The Lost File', title_bm:'Fail Yang Hilang',
+   stmt_en:'Documents submitted at the admin counter take 2–3 weeks to reach the correct processing department.',
+   stmt_bm:'Dokumen yang diserahkan di kaunter pentadbiran mengambil masa 2–3 minggu untuk sampai ke jabatan pemprosesan yang betul.'}
+];
+
+var act3SelIdx = -1;
+
+function act3BuildGrid() {
+  var grid = document.getElementById('act3-cases-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  var lang = document.documentElement.lang === 'bm' ? 'bm' : 'en';
+  ACT3_CASES.forEach(function(c, i) {
+    var btn = document.createElement('button');
+    btn.className = 'act3-case-btn';
+    btn.style.background = ACT3_COLORS[i];
+    btn.innerHTML = '<span class="lang-en">' + (i+1) + '. ' + c.title_en + '</span><span class="lang-bm">' + (i+1) + '. ' + c.title_bm + '</span>';
+    btn.onclick = function() { act3SelectCase(i); };
+    if (i === act3SelIdx) btn.classList.add('selected');
+    grid.appendChild(btn);
+  });
+}
+
+function act3SelectCase(idx) {
+  act3SelIdx = idx;
+  localStorage.setItem('act3_case_idx', idx);
+  var c = ACT3_CASES[idx];
+  var lang = document.documentElement.lang === 'bm' ? 'bm' : 'en';
+  var banner = document.getElementById('act3-banner');
+  if (banner) banner.style.background = ACT3_COLORS[idx];
+  var title = document.getElementById('act3-banner-title');
+  if (title) {
+    title.innerHTML = '<span class="lang-en">' + (idx+1) + '. ' + c.title_en + '</span><span class="lang-bm">' + (idx+1) + '. ' + c.title_bm + '</span>';
+  }
+  var stmt = document.getElementById('act3-banner-stmt');
+  if (stmt) {
+    stmt.innerHTML = '<span class="lang-en">' + c.stmt_en + '</span><span class="lang-bm">' + c.stmt_bm + '</span>';
+  }
+  var analysis = document.getElementById('act3-analysis');
+  if (analysis) { analysis.classList.add('shown'); analysis.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+  act3BuildGrid(); // refresh selected state
+}
+
+function act3AutoSave(key, val) {
+  localStorage.setItem('act3_' + key, val);
+}
+
+function act3RestoreSaved() {
+  var savedIdx = localStorage.getItem('act3_case_idx');
+  if (savedIdx !== null) {
+    act3SelIdx = parseInt(savedIdx, 10);
+    act3SelectCase(act3SelIdx);
+  }
+  ['w1','w2','w3','w4','w5','root','action'].forEach(function(k) {
+    var val = localStorage.getItem('act3_' + k);
+    if (val) {
+      var el = document.getElementById('act3-' + k);
+      if (el) el.value = val;
+    }
+  });
+}
+
+function act3Submit() {
+  var btn = document.getElementById('act3-submit-btn');
+  var fb  = document.getElementById('act3-feedback');
+  if (act3SelIdx < 0) {
+    if (fb) { fb.className = 'act3-feedback err'; fb.innerHTML = document.documentElement.lang === 'bm' ? 'Sila pilih kes terlebih dahulu.' : 'Please select a case first.'; }
+    return;
+  }
+  var w1 = (document.getElementById('act3-w1')||{}).value||'';
+  var w2 = (document.getElementById('act3-w2')||{}).value||'';
+  var root = (document.getElementById('act3-root')||{}).value||'';
+  if (!w1.trim() || !w2.trim() || !root.trim()) {
+    if (fb) { fb.className = 'act3-feedback err'; fb.innerHTML = document.documentElement.lang === 'bm' ? 'Sila isi sekurang-kurangnya Why 1, Why 2, dan punca akar sebelum menghantar.' : 'Please fill in at least Why 1, Why 2, and the root cause before submitting.'; }
+    return;
+  }
+  var p = JSON.parse(localStorage.getItem('ts_workshop_participant') || '{}');
+  var c = ACT3_CASES[act3SelIdx];
+  var payload = {
+    event: 'ch3_act3_submit', chapter: '3',
+    timestamp: new Date().toISOString(),
+    name: p.name||'', staff_id: p.staff_id||'', email: p.email||'',
+    gender: p.gender||'', institution: p.institution||'', department: p.department||'',
+    case_num: act3SelIdx + 1,
+    case_title: c.title_en,
+    case_statement: c.stmt_en,
+    why1: (document.getElementById('act3-w1')||{}).value||'',
+    why2: (document.getElementById('act3-w2')||{}).value||'',
+    why3: (document.getElementById('act3-w3')||{}).value||'',
+    why4: (document.getElementById('act3-w4')||{}).value||'',
+    why5: (document.getElementById('act3-w5')||{}).value||'',
+    root_cause: root,
+    corrective_action: (document.getElementById('act3-action')||{}).value||''
+  };
+  if (btn) { btn.disabled = true; btn.innerHTML = '⏳ <span class="lang-en">Submitting…</span><span class="lang-bm">Menghantar…</span>'; }
+  tsPost(payload);
+  setTimeout(function() {
+    if (fb) { fb.className = 'act3-feedback ok'; fb.innerHTML = document.documentElement.lang === 'bm' ? '✅ Analisis anda telah dihantar! Terima kasih.' : '✅ Your analysis has been submitted! Thank you.'; }
+    if (btn) { btn.disabled = false; btn.innerHTML = '📤 <span class="lang-en">Submit my 5 Whys analysis</span><span class="lang-bm">Hantar analisis 5 Sebab saya</span>'; }
+  }, 1200);
+}
+
+/* ── Fishbone 6M data ─────────────────────────── */
+var FM6_DATA = {
+  machine: {
+    en: { title: '⚙️ Machine — Equipment & Tools', examples: ['Machine not calibrated','Worn or damaged tooling','No preventive maintenance schedule','Software bug in control system','Equipment too old / obsolete','Improper machine settings'] },
+    bm: { title: '⚙️ Mesin — Peralatan & Alat', examples: ['Mesin tidak dikalibrasi','Alat yang haus atau rosak','Tiada jadual penyelenggaraan pencegahan','Pepijat perisian dalam sistem kawalan','Peralatan terlalu lama / lapuk','Tetapan mesin yang tidak betul'] }
+  },
+  method: {
+    en: { title: '📋 Method — Process & Procedure', examples: ['No standard operating procedure','Unclear or missing work instructions','Inefficient process design','Inadequate testing / inspection step','No quality checkpoint','Steps done out of sequence'] },
+    bm: { title: '📋 Kaedah — Proses & Prosedur', examples: ['Tiada prosedur operasi standard','Arahan kerja tidak jelas atau tiada','Reka bentuk proses tidak cekap','Langkah ujian / pemeriksaan tidak mencukupi','Tiada titik semak kualiti','Langkah dilakukan di luar urutan'] }
+  },
+  material: {
+    en: { title: '📦 Material — Inputs & Supplies', examples: ['Defective or substandard components','Wrong specifications received','Poor quality supplier','Incorrect labeling or packaging','Contaminated raw material','Material stored incorrectly'] },
+    bm: { title: '📦 Bahan — Input & Bekalan', examples: ['Komponen cacat atau di bawah standard','Spesifikasi yang diterima salah','Pembekal berkualiti rendah','Pelabelan atau pembungkusan tidak betul','Bahan mentah tercemar','Bahan disimpan secara tidak betul'] }
+  },
+  man: {
+    en: { title: '👥 Man — Skills & Human Factors', examples: ['Insufficient or outdated training','Fatigue, stress, or distraction','Unclear responsibility / role','Communication gap between teams','New employee error','Following shortcut instead of SOP'] },
+    bm: { title: '👥 Manusia — Kemahiran & Faktor Manusia', examples: ['Latihan tidak mencukupi atau lapuk','Keletihan, tekanan, atau gangguan','Tanggungjawab / peranan tidak jelas','Jurang komunikasi antara pasukan','Kesilapan pekerja baharu','Mengikuti jalan pintas berbanding SOP'] }
+  },
+  measurement: {
+    en: { title: '📏 Measurement — Data & Metrics', examples: ['Measuring instrument out of calibration','No measurement system in place','Data recorded incorrectly','No KPI or target defined','Sampling frequency too low','Wrong measurement unit used'] },
+    bm: { title: '📏 Pengukuran — Data & Metrik', examples: ['Alat ukur tidak dikalibrasi','Tiada sistem pengukuran tersedia','Data direkod secara salah','Tiada KPI atau sasaran ditetapkan','Kekerapan pensampelan terlalu rendah','Unit pengukuran yang salah digunakan'] }
+  },
+  environment: {
+    en: { title: '🌿 Mother Nature — Conditions & Context', examples: ['Extreme temperature or humidity','Poor lighting in workspace','Excessive noise causing errors','Safety culture not enforced','Sudden regulatory change','Vibration affecting precision work'] },
+    bm: { title: '🌿 Persekitaran — Keadaan & Konteks', examples: ['Suhu atau kelembapan ekstrem','Pencahayaan buruk di tempat kerja','Bunyi bising yang menyebabkan kesilapan','Budaya keselamatan tidak dikuatkuasakan','Perubahan peraturan yang tiba-tiba','Getaran menjejaskan kerja ketepatan'] }
+  }
+};
+
+function fm6Show(key) {
+  var d = FM6_DATA[key];
+  var lang = document.documentElement.lang || 'en';
+  var info = d[lang] || d.en;
+  document.getElementById('fm6-dtitle').textContent = info.title;
+  document.getElementById('fm6-exwrap').innerHTML = info.examples.map(function(e) {
+    return '<div class="fm6-ex">' + e + '</div>';
+  }).join('');
+  document.getElementById('fm6-detail').classList.add('show');
+  document.querySelectorAll('.fm6-tile').forEach(function(t) { t.classList.remove('active'); });
+  var tile = document.querySelector('[data-fm="' + key + '"]');
+  if (tile) tile.classList.add('active');
+}
+
+/* ── Fishbone animation ──────────────────────── */
+function fishbonePlay() {
+  var wrap = document.getElementById('fb3-wrap');
+  if (!wrap) return;
+  wrap.classList.remove('fb-anim');
+  void wrap.offsetWidth; // force reflow to restart animations
+  wrap.classList.add('fb-anim');
+}
+
+/* ── Init ────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', function() {
+  act3BuildGrid();
+  act3RestoreSaved();
+  toyotaUpdateUI();
+  cm3UpdateUI();
+  // Auto-play fishbone when it scrolls into view
+  if ('IntersectionObserver' in window) {
+    var fb3Played = false;
+    var fb3Obs = new IntersectionObserver(function(entries) {
+      if (entries[0].isIntersecting && !fb3Played) {
+        fb3Played = true;
+        fishbonePlay();
+        fb3Obs.disconnect();
+      }
+    }, { threshold: 0.4 });
+    var fbWrap = document.getElementById('fb3-wrap');
+    if (fbWrap) fb3Obs.observe(fbWrap);
+  }
+});
+
+  // ═══ TIER ACTIVITIES — CH3 ═══════════════════════════════════════════
+  (function() {
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbxpVhFHKNlaEeFlPo7TC5X2EOjXA0oGrLJGRXVwTjqU0242rpFjonT0QgIzOnQ9cU7s/exec';
+    function tsPost(payload) {
+      const p = JSON.parse(localStorage.getItem('ts_workshop_participant') || '{}');
+      fetch(GAS_URL, {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.assign({ staff_id: p.staff_id, name: p.name, department: p.department, timestamp: new Date().toISOString() }, payload))
+      }).catch(()=>{});
+    }
+
+    // ── T1 Quiz ──
+    const T1_ANSWERS = {q1:1, q2:2, q3:2, q4:0};
+    const T1_FEEDBACK_EN = [{ ok:'Correct! The number 5 is a guideline — stop when you reach a root cause that is actionable, not necessarily after exactly five iterations.', err:'Not quite. The 5 Whys is iterative questioning (B) — the number 5 is a guideline, not a fixed rule.' }, { ok:'Correct! You stop when you reach a root cause you can actually fix — the depth of investigation depends on the problem.', err:'Not quite. Stop when you reach an actionable, controllable root cause (C) — not based on a fixed count or time limit.' }, { ok:'Correct! WHY 3 should identify the systemic gap — the root cause here is the absence of a change management process.', err:'Not quite. The best WHY 3 (C) identifies the systemic gap — why the problem was allowed to occur — not just who did or didn\'t do something.' }, { ok:'Correct! 5 Whys should explore system and process failures — blaming individuals stops the analysis too early and doesn\'t fix the root cause.', err:'Not quite. The most common mistake (A) is blaming individuals rather than tracing the systemic or process failure that allowed the problem to occur.' }];
+    const T1_FEEDBACK_BM = [{ ok:'Betul! Nombor 5 adalah panduan — berhenti apabila anda mencapai punca akar yang boleh ditindaklanjuti, bukan semestinya selepas tepat lima lelaran.', err:'Belum tepat. 5 Whys adalah soalan berulang (B) — nombor 5 adalah panduan, bukan peraturan tetap.' }, { ok:'Betul! Anda berhenti apabila anda mencapai punca akar yang boleh anda betulkan — kedalaman penyiasatan bergantung kepada masalah.', err:'Belum tepat. Berhenti apabila anda mencapai punca akar yang boleh ditindaklanjuti dan terkawal (C) — bukan berdasarkan bilangan atau had masa yang tetap.' }, { ok:'Betul! MENGAPA 3 perlu mengenal pasti jurang sistemik — punca akar di sini ialah ketiadaan proses pengurusan perubahan.', err:'Belum tepat. MENGAPA 3 terbaik (C) mengenal pasti jurang sistemik — mengapa masalah dibenarkan berlaku — bukan sahaja siapa yang buat atau tidak buat sesuatu.' }, { ok:'Betul! 5 Whys perlu meneroka kegagalan sistem dan proses — menyalahkan individu menghentikan analisis terlalu awal dan tidak membaiki punca akar.', err:'Belum tepat. Kesilapan paling umum (A) ialah menyalahkan individu dan bukannya mengesan kegagalan sistemik atau proses yang membenarkan masalah berlaku.' }];
+    const NUM_Q = 4;
+    let t1Selections = {};
+    let t1Submitted = false;
+    const getLang = () => document.documentElement.lang || localStorage.getItem('ts_lang') || 'en';
+
+    window.selectOpt = function(tier, qid, idx) {
+      if (tier !== 't1' || t1Submitted) return;
+      t1Selections[qid] = idx;
+      const opts = document.querySelectorAll('#t1-' + qid + '-opts .quiz-opt');
+      opts.forEach((el, i) => {
+        el.classList.toggle('selected', i === idx);
+      });
+      document.getElementById('t1-submit-btn').disabled = Object.keys(t1Selections).length < NUM_Q;
+    };
+
+    window.submitT1Quiz = function(chNum) {
+      if (t1Submitted) return;
+      t1Submitted = true;
+      document.getElementById('t1-submit-btn').disabled = true;
+      let score = 0;
+      const lang = getLang();
+      for (let i = 1; i <= NUM_Q; i++) {
+        const qid = 'q' + i;
+        const sel = t1Selections[qid];
+        const correct = T1_ANSWERS[qid];
+        const isOk = sel === correct;
+        if (isOk) score++;
+        const fb = document.getElementById('t1-' + qid + '-fb');
+        const fbData = lang === 'bm' ? T1_FEEDBACK_BM[i-1] : T1_FEEDBACK_EN[i-1];
+        fb.innerHTML = isOk
+          ? '<span class="fb-ok">✅ ' + fbData.ok + '</span>'
+          : '<span class="fb-err">❌ ' + fbData.err + '</span>';
+        fb.style.display = 'block';
+        const opts = document.querySelectorAll('#t1-' + qid + '-opts .quiz-opt');
+        opts.forEach((el, i2) => {
+          if (i2 === correct) el.classList.add('correct');
+          else if (i2 === sel && sel !== correct) el.classList.add('wrong');
+        });
+      }
+      const pct = Math.round(score / NUM_Q * 100);
+      const scoreRow = document.getElementById('t1-score-row');
+      scoreRow.style.display = 'block';
+      scoreRow.innerHTML = lang === 'bm'
+        ? '<span class="score-' + (pct >= 75 ? 'good' : 'low') + '">📊 ' + score + '/' + NUM_Q + ' betul (' + pct + '%)</span>'
+        : '<span class="score-' + (pct >= 75 ? 'good' : 'low') + '">📊 ' + score + '/' + NUM_Q + ' correct (' + pct + '%)</span>';
+      const badge = document.getElementById('t1-badge');
+      badge.textContent = pct >= 75 ? '✅ Done' : '⚠️ ' + pct + '%';
+      badge.className = 'tier-status-badge ' + (pct >= 75 ? 'done' : 'partial');
+      tsPost({ event: 'act3_t1', chapter: '3', t1_score: score, t1_pct: pct, t1_done: true });
+    };
+
+    // ── T2 Reorder ──
+    const RO_CORRECT = [1, 2, 0];
+    let roOrder = [];
+    let roLocked = false;
+
+    window.pickBlock = function(idx) {
+      if (roLocked) return;
+      const block = document.getElementById('ro-b' + idx);
+      if (block.classList.contains('selected') || block.classList.contains('placed')) return;
+      roOrder.push(idx);
+      const num = document.getElementById('ro-n' + idx);
+      num.textContent = roOrder.length;
+      block.classList.add('placed');
+      if (roOrder.length === RO_CORRECT.length) checkReorder();
+    };
+
+    function checkReorder() {
+      roLocked = true;
+      const lang = getLang();
+      const isOk = roOrder.every((v, i) => v === RO_CORRECT[i]);
+      const result = document.getElementById('ro-result');
+      if (isOk) {
+        result.innerHTML = '<span class="ro-ok">✅ ' + (lang === 'bm' ? 'Betul! Urutan tepat.' : 'Correct! Perfect sequence.') + '</span>';
+        result.className = 'ro-result ok';
+        const badge = document.getElementById('t2-badge');
+        badge.textContent = '✅ Done';
+        badge.className = 'tier-status-badge done';
+        document.getElementById('ro-reset-btn').style.display = 'none';
+        tsPost({ event: 'act3_t2', chapter: '3', t2_done: true, t2_order: roOrder.join(',') });
+      } else {
+        result.innerHTML = '<span class="ro-err">❌ ' + (lang === 'bm' ? 'Urutan tidak tepat. Cuba lagi.' : 'Sequence incorrect. Try again.') + '</span>';
+        result.className = 'ro-result err';
+        document.getElementById('ro-reset-btn').style.display = 'inline-block';
+        const badge = document.getElementById('t2-badge');
+        badge.textContent = '⚠️';
+        badge.className = 'tier-status-badge partial';
+      }
+    }
+
+    window.resetReorder = function() {
+      roOrder = [];
+      roLocked = false;
+      const n_blocks = RO_CORRECT.length;
+      for (let i = 0; i < n_blocks; i++) {
+        const block = document.getElementById('ro-b' + i);
+        block.classList.remove('placed','selected');
+        document.getElementById('ro-n' + i).textContent = '—';
+      }
+      document.getElementById('ro-result').innerHTML = '';
+      document.getElementById('ro-result').className = 'ro-result';
+      document.getElementById('ro-reset-btn').style.display = 'none';
+    };
+
+    // ── Tier panel toggles ──
+    window.togglePanel = function(tier) {
+      const panel = document.getElementById(tier + '-panel');
+      const toggle = document.querySelector('#tier-' + (tier==='t1'?1:tier==='t2'?2:4) + ' .tier-toggle');
+      if (!panel) return;
+      const open = panel.style.display !== 'none';
+      panel.style.display = open ? 'none' : 'block';
+      if (toggle) toggle.textContent = open ? '▶' : '▼';
+    };
+
+    window.toggleT3Panel = function() {
+      const panel = document.getElementById('t3-panel');
+      const toggle = document.querySelector('#tier-3 .tier-toggle');
+      if (!panel) return;
+      const open = panel.style.display !== 'none';
+      panel.style.display = open ? 'none' : 'block';
+      if (toggle) toggle.textContent = open ? '▶' : '▼';
+    };
+
+    // ── Scenario hints ──
+    const SCENARIO_HINTS = {
+  '1': { en: 'Canteen is meant to be a shared relaxation space. What policies, times, or behaviours are creating conflict?', bm: 'Pantri dimaksudkan sebagai ruang santai bersama. Polisi, waktu, atau tingkah laku apakah yang mewujudkan konflik?' },
+  '2': { en: 'What is the purpose of a work WhatsApp group? When does it stop serving that purpose?', bm: 'Apakah tujuan kumpulan WhatsApp kerja? Bilakah ia berhenti memenuhi tujuan tersebut?' },
+  '3': { en: 'Is 15 minutes actually enough for a proper break? What systemic factors are behind this constraint?', bm: 'Adakah 15 minit benar-benar cukup untuk rehat yang baik? Apakah faktor sistemik di sebalik kekangan ini?' },
+  '4': { en: 'How do people decide who deserves a parking spot? What is the actual demand vs supply?', bm: 'Bagaimana orang memutuskan siapa yang layak mendapat tempat letak kereta? Apakah permintaan sebenar berbanding bekalan?' },
+  '5': { en: 'What would a \'successful\' rainy-day event look like? What can be planned vs adapted in real time?', bm: 'Bagaimana rupa \'acara hari hujan yang berjaya\'? Apa yang boleh dirancang berbanding disesuaikan dalam masa nyata?' },
+  '6': { en: 'Why is the room empty? Is it a promotion problem, a relevance problem, or something else?', bm: 'Mengapa bilik itu kosong? Adakah masalah promosi, masalah relevansi, atau sesuatu yang lain?' },
+  '7': { en: 'Who should be participating and why aren\'t they? Is the barrier awareness, timing, relevance, or motivation?', bm: 'Siapa yang sepatutnya menyertai dan mengapa mereka tidak hadir? Adakah halangnya kesedaran, masa, relevansi, atau motivasi?' },
+  '8': { en: 'How does misinformation spread? What structures help contain it quickly and credibly?', bm: 'Bagaimana maklumat salah tersebar? Struktur apakah yang membantu mengekangnya dengan cepat dan boleh dipercayai?' },
+  '9': { en: 'What makes a message \'go viral\'? What are the responsibilities of a civil servant when this happens?', bm: 'Apakah yang menjadikan mesej \'viral\'? Apakah tanggungjawab penjawat awam apabila ini berlaku?' },
+  '10': { en: 'What would a \'necessary\' 2-hour meeting look like? What makes meetings expand beyond what\'s needed?', bm: 'Bagaimana rupa mesyuarat 2 jam yang \'perlu\'? Apakah yang menyebabkan mesyuarat mengembang melebihi keperluan?' }
+};
+    window.showScenarioHint = function(val) {
+      const hintDiv = document.getElementById('act3-sc-hint');
+      if (!hintDiv) return;
+      if (!val || !SCENARIO_HINTS[val]) { hintDiv.style.display='none'; return; }
+      const lang = getLang();
+      const hint = SCENARIO_HINTS[val];
+      hintDiv.innerHTML = '💡 ' + (lang==='bm' ? hint.bm : hint.en);
+      hintDiv.style.display = 'block';
+    };
+
+    // ── Word counter ──
+    window.updateCount = function(textId, countId, min, max) {
+      const ta = document.getElementById(textId);
+      const cd = document.getElementById(countId);
+      if (!ta || !cd) return;
+      const words = ta.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+      let cls = '';
+      if (words < min) cls = 'count-low';
+      else if (words > max) cls = 'count-over';
+      else cls = 'count-ok';
+      cd.textContent = words + ' / ' + min + '–' + max + ' words';
+      cd.className = 't3-count ' + cls;
+    };
+
+    // ── T3 Submit ──
+    window.submitActivity3 = function() {
+      const topic = document.getElementById('act3-topic').value;
+      const role  = document.getElementById('act3-role').value.trim();
+      const s     = document.getElementById('act3-s').value.trim();
+      const c     = document.getElementById('act3-c').value.trim();
+      const r     = document.getElementById('act3-r').value.trim();
+      if (!topic || !role || !s || !c || !r) {
+        const lang = getLang();
+        alert(lang === 'bm' ? 'Sila lengkapkan semua medan.' : 'Please complete all fields.');
+        return;
+      }
+      const btn = document.getElementById('act3-submit-btn');
+      btn.disabled = true;
+      tsPost({ event: 'activity_submit', chapter: '3', scenario: topic, role: role, t3_situation: s, t3_complication: c, t3_resolution: r, t3_done: true });
+      document.getElementById('act3-success').style.display = 'block';
+      const badge = document.getElementById('t3-badge');
+      badge.textContent = '✅ Done';
+      badge.className = 'tier-status-badge done';
+    };
+
+    // ── T4 Submit ──
+    window.submitT4 = function(chNum) {
+      const s   = document.getElementById('act' + chNum + '-t4-s').value.trim();
+      const c   = document.getElementById('act' + chNum + '-t4-c').value.trim();
+      const r   = document.getElementById('act' + chNum + '-t4-r').value.trim();
+      const ask = document.getElementById('act' + chNum + '-t4-ask').value.trim();
+      if (!s || !c || !r) {
+        const lang = getLang();
+        alert(lang === 'bm' ? 'Sila lengkapkan ketiga-tiga slaid.' : 'Please complete all three slides.');
+        return;
+      }
+      tsPost({ event: 'act' + chNum + '_t4', chapter: String(chNum), t4_situation: s, t4_complication: c, t4_resolution: r, t4_ask: ask, t4_done: true });
+      document.getElementById('t4-success').style.display = 'block';
+      const badge = document.getElementById('t4-badge');
+      badge.textContent = '✅ Done';
+      badge.className = 'tier-status-badge done';
+    };
+
+    // Auto-populate T3 scenario from Ch1 localStorage if available
+    (function() {
+      const saved = localStorage.getItem('act1_sc_title');
+      if (saved) {
+        const sel = document.getElementById('act3-topic');
+        if (sel) {
+          for (let i = 0; i < sel.options.length; i++) {
+            if (sel.options[i].text.startsWith(saved.split('/')[0].trim())) {
+              sel.selectedIndex = i;
+              showScenarioHint(sel.value);
+              break;
+            }
+          }
+        }
+      }
+    })();
+  })();
+  // ═══ END TIER ACTIVITIES — CH3 ═══════════════════════════════════════
+
+</script>
+</body>
+</html>

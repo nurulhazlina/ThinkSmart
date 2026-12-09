@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bingo Live Board | Thinking Smart</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--navy:#1E3A5F;--gold:#D4870A;--gold-lt:#F5A623;--lbg:#F4F7FB;--blue:#2563AB;--txt:#1A2340;--grey:#5A6472;--grn:#1B7A3B;--red:#C0392B;--radius:10px;--shadow:0 2px 16px rgba(30,58,95,.10)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--lbg);color:var(--txt);font-size:16px;line-height:1.5}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.tagline-strip{display:flex;height:34px;overflow:hidden}
+.ts-chevron{flex:1;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#fff;position:relative}
+.ts-chevron:not(:last-child)::after{content:'';position:absolute;right:-14px;top:0;border-top:17px solid transparent;border-bottom:17px solid transparent;z-index:5}
+.ts-c1{background:#2563AB;z-index:4}.ts-c1::after{border-left:14px solid #2563AB}
+.ts-c2{background:#C0392B;z-index:3}.ts-c2::after{border-left:14px solid #C0392B}
+.ts-c3{background:#D4870A;z-index:2}.ts-c3::after{border-left:14px solid #D4870A}
+.ts-c4{background:#0D9488;z-index:1}
+.hero{background:var(--navy);color:#fff;padding:26px 0 64px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;background:rgba(212,135,10,.10)}
+.hero .wrap{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gold-lt);margin-bottom:6px}
+.hero h1{font-size:34px;font-weight:900;line-height:1.1;letter-spacing:-.5px}
+.hero h1 span{color:var(--gold-lt)}
+.live{font-size:13px;color:rgba(255,255,255,.75);display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.25)}
+.dot.off{background:var(--red);box-shadow:0 0 0 4px rgba(192,57,43,.25)}
+main{margin-top:-44px;position:relative;z-index:2;padding-bottom:40px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.stat{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px}
+.stat .k{font-size:12px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:1px}
+.stat .v{font-size:40px;font-weight:900;color:var(--navy);line-height:1.1}
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;margin-bottom:18px}
+.card-title{font-size:13px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid #f0e8d8;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card-title small{font-weight:600;color:var(--grey);text-transform:none;letter-spacing:0}
+.winners{display:flex;gap:10px;flex-wrap:wrap}
+.win{display:flex;align-items:center;gap:10px;background:#fff8ed;border:1.5px solid #f0e0c4;border-radius:999px;padding:6px 16px 6px 6px;font-weight:700;color:var(--navy)}
+.win b{width:32px;height:32px;border-radius:50%;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.win span{font-weight:500;color:var(--grey);font-size:13px}
+.empty{color:var(--grey);font-size:15px;padding:6px 0}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--grey);text-align:left;padding:8px 10px;border-bottom:2px solid #e3e8ef}
+td{padding:10px;border-bottom:1px solid #edf0f4;vertical-align:middle}
+td.num,th.num{text-align:right;white-space:nowrap}
+.rank{font-weight:900;color:var(--navy);width:44px}
+.nm{font-weight:700;color:var(--navy)}
+.bar{height:10px;background:#e8edf4;border-radius:99px;overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:var(--navy);border-radius:99px}
+.bar i.full{background:var(--gold)}
+.badge{display:inline-block;font-size:12px;font-weight:800;border-radius:99px;padding:2px 10px;background:var(--gold);color:#fff}
+.badge.zero{background:#e8edf4;color:var(--grey)}
+.chk{background:none;border:1.5px solid #d8dde4;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:700;color:var(--navy);min-height:36px}
+.sq{display:none}
+.sq.on{display:table-row}
+.sq td{background:#f8fafc}
+.sqgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px 14px;font-size:13px}
+.sqgrid div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #d8dde4;padding:3px 0}
+.sqgrid em{font-style:normal;color:var(--grey)}
+.sqgrid b{color:var(--navy);text-align:right}
+.err{background:#fdf0ee;border:1.5px solid #f2c6bf;color:var(--red);border-radius:8px;padding:12px 16px;margin-bottom:18px;display:none}
+.err.on{display:block}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--grey)}
+.tools label{display:flex;gap:6px;align-items:center}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr 1fr}.stat .v{font-size:28px}.hide-sm{display:none}.hero h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="tagline-strip" aria-hidden="true">
+<div class="ts-chevron ts-c1">See</div><div class="ts-chevron ts-c2">Think</div><div class="ts-chevron ts-c3">Explore</div><div class="ts-chevron ts-c4">Marvel</div>
+</div>
+<header class="hero">
+<div class="wrap">
+<div><p class="eyebrow">Thinking Smart · Instructor view</p><h1>BINGO <span>Live Board</span></h1></div>
+<div class="live"><span class="dot off" id="dot"></span><span id="upd">Connecting…</span></div>
+</div>
+</header>
+<main class="wrap">
+<div class="err" id="err"></div>
+<div class="stats">
+<div class="stat"><div class="k">Players</div><div class="v" id="sPlayers">0</div></div>
+<div class="stat"><div class="k">Got BINGO</div><div class="v" id="sBingo">0</div></div>
+<div class="stat"><div class="k">Full card</div><div class="v" id="sFull">0</div></div>
+</div>
+<section class="card">
+<div class="card-title">First to BINGO <small>Order stamped by the Google server clock</small></div>
+<div class="winners" id="winners"><div class="empty">No BINGO yet.</div></div>
+</section>
+<section class="card">
+<div class="card-title">Leaderboard <span class="tools"><label><input type="checkbox" id="auto" checked> Auto-refresh every 5 s</label><button class="chk" id="now">Refresh now</button></span></div>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>#</th><th>Name</th><th>Progress</th><th class="num">Squares</th><th class="num">Lines</th><th class="num hide-sm">First BINGO</th><th class="hide-sm"></th></tr></thead>
+<tbody id="tb"><tr><td colspan="7" class="empty">Waiting for players…</td></tr></tbody>
+</table>
+</div>
+</section>
+</main>
+<script>
+{
+/* ===== SETTING: paste the same Google Apps Script Web App URL used in bingo.html ===== */
+const SHEET_URL='https://script.google.com/macros/s/AKfycbx51gIlrUTnaMhuuizrJqArl8qXpwZEB8yzIV8F6haOWj5SjleolbjFCfsZ0nRHhQIU/exec';
+/* ===================================================================================== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tm=iso=>iso?new Date(iso).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'';
+const open=new Set();
+let n=0,busy=false;
+function load(){
+  if(!SHEET_URL){showErr('Paste your Google Apps Script Web App URL into SHEET_URL at the bottom of bingo-admin.html (and in bingo.html).');return}
+  if(busy)return;busy=true;
+  const cb='bingoCb'+(++n);
+  const s=document.createElement('script');
+  const kill=()=>{delete window[cb];s.remove();busy=false};
+  const t=setTimeout(()=>{kill();fail()},12000);
+  window[cb]=d=>{clearTimeout(t);kill();draw(d)};
+  s.onerror=()=>{clearTimeout(t);kill();fail()};
+  s.src=SHEET_URL+(SHEET_URL.includes('?')?'&':'?')+'callback='+cb+'&t='+Date.now();
+  document.body.appendChild(s);
+}
+function fail(){$('dot').classList.add('off');$('upd').textContent='Cannot reach Google Sheet. Retrying…'}
+function showErr(m){$('err').textContent=m;$('err').classList.add('on');$('upd').textContent='Not connected'}
+function draw(d){
+  $('err').classList.remove('on');
+  $('dot').classList.remove('off');
+  $('upd').textContent='Updated '+tm(new Date().toISOString());
+  const rows=(d.rows||[]).slice();
+  rows.sort((a,b)=>(b.lines-a.lines)||((a.firstBingo||'9')<(b.firstBingo||'9')?-1:(a.firstBingo||'9')>(b.firstBingo||'9')?1:0)||(b.filled-a.filled)||a.name.localeCompare(b.name));
+  $('sPlayers').textContent=rows.length;
+  $('sBingo').textContent=rows.filter(r=>r.firstBingo).length;
+  $('sFull').textContent=rows.filter(r=>r.fullCard).length;
+  const w=rows.filter(r=>r.firstBingo).sort((a,b)=>a.firstBingo<b.firstBingo?-1:1).slice(0,5);
+  $('winners').innerHTML=w.length?w.map((r,i)=>`<div class="win"><b>${i+1}</b>${esc(r.name||'(no name)')}<span>${tm(r.firstBingo)}</span></div>`).join(''):'<div class="empty">No BINGO yet.</div>';
+  if(!rows.length){$('tb').innerHTML='<tr><td colspan="7" class="empty">Waiting for players…</td></tr>';return}
+  $('tb').innerHTML=rows.map((r,i)=>{
+    const key=esc(r.name)+'|'+i;
+    const pct=Math.round(r.filled/24*100);
+    const sq=(r.squares||[]).map(x=>`<div><em>${esc(x[0])}</em><b>${esc(x[1]||'—')}</b></div>`).join('');
+    const id='r'+i;
+    return `<tr><td class="rank">${i+1}</td><td class="nm">${esc(r.name||'(no name)')}${r.fullCard?' <span class="badge">Full</span>':''}</td><td><div class="bar"><i class="${r.filled===24?'full':''}" style="width:${pct}%"></i></div></td><td class="num">${r.filled}/24</td><td class="num"><span class="badge${r.lines?'':' zero'}">${r.lines}</span></td><td class="num hide-sm">${tm(r.firstBingo)}</td><td class="hide-sm"><button class="chk" data-k="${esc(r.name)}" data-r="${id}">Check card</button></td></tr><tr class="sq${open.has(r.name)?' on':''}" id="${id}"><td colspan="7"><div class="sqgrid">${sq}</div></td></tr>`;
+  }).join('');
+}
+$('tb').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;const row=$(b.dataset.r);const on=row.classList.toggle('on');const k=b.dataset.k;on?open.add(k):open.delete(k)});
+$('now').onclick=load;
+setInterval(()=>{if($('auto').checked)load()},5000);
+load();
+}
+</script>
+</body>
+</html>

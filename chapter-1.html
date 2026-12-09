@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 1: The Thinking Revolution | Thinking Smart Workshop</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23D4870A'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='14' font-weight='900' fill='%23fff' font-family='Arial'%3ETS%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#1E3A5F;--gold:#D4870A;--gold-lt:#F5A623;--white:#FFFFFF;
+  --lbg:#F4F7FB;--blue:#2563AB;--txt:#1A2340;--grey:#5A6472;
+  --grn:#1B7A3B;--red:#C0392B;--pur:#6B3FA0;
+  --radius:10px;--shadow:0 2px 16px rgba(30,58,95,.10);
+  --nav-h:52px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--lbg);color:var(--txt);}
+.tagline-strip{display:flex;height:40px;overflow:hidden;}
+.ts-chevron{flex:1;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#fff;position:relative;}
+.ts-chevron:not(:last-child)::after{content:'';position:absolute;right:-18px;top:0;width:0;height:0;border-top:20px solid transparent;border-bottom:20px solid transparent;z-index:5;}
+.ts-c1{background:#2563AB;z-index:4;}.ts-c1::after{border-left:18px solid #2563AB;}
+.ts-c2{background:#C0392B;z-index:3;}.ts-c2::after{border-left:18px solid #C0392B;}
+.ts-c3{background:#D4870A;z-index:2;}.ts-c3::after{border-left:18px solid #D4870A;}
+.ts-c4{background:#0D9488;z-index:1;}
+.sitenav{background:var(--navy);position:sticky;top:0;z-index:200;box-shadow:0 2px 16px rgba(0,0,0,.22);}
+.sitenav .wrap{max-width:980px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:4px;height:var(--nav-h);}
+.brand{font-size:16px;font-weight:900;color:#fff;text-decoration:none;letter-spacing:-.3px;margin-right:8px;white-space:nowrap;cursor:pointer;}
+.brand span{font-size:11px;font-weight:500;color:rgba(255,255,255,.55);display:block;letter-spacing:.2px;margin-top:-2px;}
+.nl{font-size:13px;font-weight:600;color:rgba(255,255,255,.75);text-decoration:none;padding:6px 12px;border-radius:6px;white-space:nowrap;transition:all .15s;cursor:pointer;background:none;border:none;}
+.nl:hover,.nl.active{background:rgba(255,255,255,.12);color:#fff;}
+.spacer{flex:1;}
+.navsel{position:relative;}
+.navsel summary{font-size:13px;font-weight:600;color:rgba(255,255,255,.75);padding:6px 14px 6px 12px;border-radius:6px;cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;transition:all .15s;white-space:nowrap;}
+.navsel summary::-webkit-details-marker{display:none;}
+.navsel summary::after{content:'▾';font-size:10px;color:rgba(255,255,255,.5);}
+.navsel summary:hover,.navsel[open] summary{background:rgba(255,255,255,.12);color:#fff;}
+.navmenu{position:absolute;top:calc(100% + 6px);left:0;background:#fff;border-radius:var(--radius);box-shadow:0 8px 32px rgba(0,0,0,.18);min-width:280px;padding:8px 0;z-index:300;}
+.navmenu a{display:block;padding:9px 18px;font-size:13px;color:var(--txt);text-decoration:none;transition:background .12s;}
+.navmenu a:hover{background:var(--lbg);}
+.navmenu a b{color:var(--navy);margin-right:4px;}
+.navmenu a.active{background:#fff8ed;color:var(--gold);}
+.cta{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;padding:11px 22px;border-radius:8px;text-decoration:none;transition:all .2s;cursor:pointer;border:none;}
+.cta.primary{background:var(--gold);color:#fff;}
+.cta.primary:hover{background:var(--gold-lt);}
+.cta.alt{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.25);}
+.cta.alt:hover{background:rgba(255,255,255,.2);}
+.ch-progress{max-width:980px;margin:0 auto;padding:24px 20px 0;}
+.cp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;}
+.cp-cell{background:#fff;border-radius:8px;box-shadow:var(--shadow);padding:12px 8px;text-align:center;cursor:pointer;transition:all .2s;border:2px solid transparent;}
+.cp-cell:hover{border-color:var(--gold);transform:translateY(-2px);}
+.cp-cell.active-ch{border-color:var(--gold);background:#fff8ed;}
+.cp-cell .cpn{font-size:11px;font-weight:800;color:var(--grey);text-transform:uppercase;letter-spacing:1px;}
+.cp-cell .cpt{font-size:11px;font-weight:700;color:var(--navy);margin-top:3px;line-height:1.3;}
+@media(max-width:620px){.cp-grid{grid-template-columns:repeat(4,1fr);}}
+.site-body{max-width:980px;margin:0 auto;padding:32px 20px 60px;}
+.chapter{display:block;animation:fadein .3s;}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ch-hero{background:var(--navy);color:#fff;border-radius:var(--radius);padding:28px 30px;margin-bottom:28px;position:relative;overflow:hidden;}
+.ch-hero::after{content:'';position:absolute;right:-30px;top:-30px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.04);}
+.ch-hero .ch-num{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gold-lt);margin-bottom:8px;}
+.ch-hero h2{font-size:24px;font-weight:800;line-height:1.2;margin-bottom:8px;}
+.ch-hero .ch-sub{font-size:13px;font-weight:700;color:var(--gold-lt);margin-bottom:10px;font-style:italic;}
+.ch-hero .ch-tagline{font-size:14px;color:rgba(255,255,255,.75);line-height:1.6;max-width:600px;}
+.ch-hero .ch-lo{margin-top:16px;background:rgba(255,255,255,.08);border-radius:8px;padding:14px 16px;font-size:13px;color:rgba(255,255,255,.85);line-height:1.6;}
+.ch-hero .ch-lo strong{color:var(--gold-lt);}
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin-bottom:20px;}
+.card-title{font-size:13px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid #f0e8d8;display:flex;align-items:center;gap:8px;}
+.card-title .ct-icon{font-size:17px;}
+.fw-row{display:flex;gap:12px;margin-bottom:12px;align-items:flex-start;}
+.fw-row:last-child{margin-bottom:0;}
+.fw-key{flex-shrink:0;background:var(--navy);color:#fff;font-size:12px;font-weight:800;border-radius:6px;padding:4px 11px;min-width:36px;text-align:center;margin-top:2px;letter-spacing:.5px;}
+.fw-key.grn{background:var(--grn);}
+.fw-val{font-size:14px;color:var(--txt);line-height:1.6;}
+.fw-val strong{color:var(--navy);}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px;}
+@media(max-width:540px){.grid-2{grid-template-columns:1fr;}}
+.grid-cell{background:var(--lbg);border-radius:8px;padding:14px 16px;}
+.grid-cell .gc-head{font-size:12px;font-weight:800;color:var(--navy);margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.grid-cell .gc-body{font-size:13px;color:var(--grey);line-height:1.55;}
+.example-box{background:var(--lbg);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:14px 18px;margin-top:14px;}
+.example-box .eb-label{font-size:11px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+.example-box p{font-size:13.5px;color:var(--txt);line-height:1.65;margin-bottom:6px;}
+.example-box p:last-child{margin-bottom:0;}
+.tip-box{background:#f0f7ff;border:1.5px solid #c8d8f0;border-radius:8px;padding:12px 16px;margin-top:14px;font-size:13.5px;color:var(--blue);line-height:1.6;}
+.tip-box::before{content:"💡 ";}
+.case-study{background:#fff;border:1.5px solid #e0e8f4;border-radius:var(--radius);overflow:hidden;margin-bottom:16px;}
+.cs-header{background:var(--navy);color:#fff;padding:10px 16px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;}
+.cs-header .cs-org{color:var(--gold-lt);}
+.cs-body{padding:14px 16px;font-size:13.5px;color:var(--txt);line-height:1.65;}
+.cs-body .cs-insight{font-size:13px;font-weight:800;color:var(--blue);margin-top:10px;padding:8px 12px;background:var(--lbg);border-radius:6px;}
+.cs-body .cs-discussion{font-size:13px;color:var(--grey);margin-top:10px;font-style:italic;}
+/* Evidence section enhancements */
+.ev-label{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--grey);margin:18px 0 10px;padding-left:4px;display:flex;align-items:center;gap:6px;}
+.ev-label::after{content:'';flex:1;height:1px;background:#e8edf4;}
+.cs-local{border-color:#c8dfc8;border-left:4px solid #1B7A3B;}
+.cs-local .cs-header{background:#1B4A2F;}
+.cs-clip{background:#fffef5;border:1px solid #e8d8a0;border-radius:6px;padding:10px 14px;margin-bottom:10px;position:relative;}
+.cs-clip::before{content:'✂';position:absolute;top:-8px;left:12px;font-size:13px;color:#aaa;background:#fff;padding:0 3px;}
+.cs-clip-src{font-size:9.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#8a7040;margin-bottom:4px;}
+.cs-clip-hl{font-size:13px;font-weight:700;color:#3d2800;line-height:1.45;font-style:italic;}
+.cs-quote{margin:10px 0 4px;padding:8px 12px 8px 14px;border-left:3px solid var(--gold);background:#fdf8f0;border-radius:0 6px 6px 0;font-size:13px;font-style:italic;color:#4a3800;line-height:1.5;}
+.cs-quote-src{display:block;font-size:11px;font-weight:700;color:var(--grey);font-style:normal;margin-top:4px;}
+.cs-stat-row{display:flex;gap:12px;margin:10px 0;}
+.cs-stat{flex:1;background:#f4f8ff;border-radius:8px;padding:10px 12px;text-align:center;}
+.cs-stat-num{font-size:22px;font-weight:900;color:var(--navy);line-height:1;}
+.cs-stat-lbl{font-size:10px;color:var(--grey);margin-top:3px;line-height:1.3;}
+/* Activity 1 — Scenario Worksheet */
+.act1-intro{font-size:13.5px;color:var(--grey);line-height:1.6;margin-bottom:14px;}
+.act1-scenario{background:var(--navy);border-radius:12px;padding:18px 20px;margin-bottom:16px;position:relative;}
+.act1-sc-badge{display:inline-flex;align-items:center;gap:7px;background:var(--gold);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:20px;margin-bottom:12px;}
+.act1-sc-title{font-size:17px;font-weight:900;color:#fff;margin-bottom:8px;line-height:1.3;}
+.act1-sc-body{font-size:13px;color:rgba(255,255,255,0.82);line-height:1.6;margin-bottom:12px;}
+.act1-sc-q{background:rgba(255,255,255,0.12);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:10px 14px;font-size:13.5px;font-weight:700;color:#fff;line-height:1.5;}
+.act1-sc-q span{display:block;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.7);margin-bottom:4px;}
+.act1-shuffle{margin-top:12px;background:transparent;border:1.5px solid rgba(255,255,255,0.3);color:rgba(255,255,255,0.75);font-size:12px;font-weight:700;padding:6px 14px;border-radius:6px;cursor:pointer;transition:all .2s;}
+.act1-shuffle:hover{background:rgba(255,255,255,0.1);color:#fff;}
+.act1-worksheet{display:flex;flex-direction:column;gap:10px;margin-top:4px;}
+.ads{border:1.5px solid #e0e8f4;border-radius:10px;overflow:hidden;}
+.ads-head{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#f5f8ff;cursor:pointer;user-select:none;}
+.ads-num{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ads-dim{font-size:13px;font-weight:800;color:var(--navy);flex:1;}
+.ads-icon{font-size:16px;}
+.ads-chevron{font-size:11px;color:var(--grey);transition:transform .25s;}
+.ads.open .ads-chevron{transform:rotate(180deg);}
+.ads-body{display:none;padding:14px 16px;border-top:1px solid #e0e8f4;background:#fff;}
+.ads.open .ads-body{display:block;}
+.ads-prompt{font-size:13px;color:var(--grey);line-height:1.6;margin-bottom:10px;padding:10px 12px;background:#f8faff;border-radius:6px;border-left:3px solid var(--blue);}
+.ads-prompt strong{color:var(--navy);display:block;margin-bottom:4px;font-size:12px;letter-spacing:.5px;text-transform:uppercase;}
+.ads-ta{width:100%;box-sizing:border-box;border:1.5px solid #d0daea;border-radius:8px;padding:10px 12px;font-size:13px;font-family:inherit;line-height:1.6;color:var(--txt);resize:vertical;min-height:80px;transition:border-color .2s;}
+.ads-ta:focus{outline:none;border-color:var(--blue);}
+.ads-ta::placeholder{color:#b0bac8;}
+.act1-submit-row{margin-top:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.act1-submit-btn{background:var(--grn);color:#fff;border:none;padding:10px 22px;border-radius:8px;font-size:13px;font-weight:800;cursor:pointer;transition:background .2s;}
+.act1-submit-btn:hover{background:#155d2e;}
+.act1-submit-btn:disabled{background:#9db8a0;cursor:not-allowed;}
+.act1-save-note{font-size:12px;color:var(--grey);font-style:italic;}
+/* Video cards */
+.check-list{list-style:none;margin-top:4px;}
+.check-list li{font-size:14px;color:var(--txt);line-height:1.6;margin-bottom:8px;padding-left:26px;position:relative;}
+.check-list li::before{position:absolute;left:0;top:1px;font-size:15px;}
+.check-list li.do::before{content:"✅";}
+.check-list li.dont::before{content:"❌";}
+.pillars-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px;}
+@media(max-width:540px){.pillars-grid{grid-template-columns:1fr;}}
+.pillar-cell{background:var(--lbg);border-radius:8px;padding:14px 16px;border-left:4px solid var(--gold);}
+.pillar-cell .pc-head{font-size:13px;font-weight:800;color:var(--navy);margin-bottom:5px;}
+.pillar-cell .pc-body{font-size:13px;color:var(--grey);line-height:1.5;}
+/* ── 6 Dimensions ── */
+.dim-intro{font-size:15px;color:var(--grey);line-height:1.75;margin-bottom:24px;}
+.dim-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+.dim-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,0.07);display:flex;flex-direction:column;}
+.dim-visual{padding:24px;display:flex;align-items:center;justify-content:center;background:#f8faff;}
+.dim-visual svg{width:100%;max-height:200px;}
+.dim-body-wrap{padding:24px;flex:1;}
+.dim-num{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--grey);margin-bottom:8px;}
+.dim-title-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.dim-icon{font-size:30px;line-height:1;}
+.dim-title{font-size:18px;font-weight:800;color:var(--navy);}
+.dim-desc{font-size:13px;color:var(--grey);line-height:1.7;margin-bottom:14px;}
+.dim-insight{font-size:12px;font-weight:600;background:#f4f7fb;border-radius:6px;padding:10px 12px;border-left:3px solid var(--blue);color:var(--navy);line-height:1.6;}
+.dim-flow{background:var(--navy);border-radius:10px;padding:20px 24px;}
+.dim-flow-label{font-size:11px;font-weight:800;color:var(--gold-lt);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;}
+.dim-flow-steps{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:0;}
+.dim-flow-step{text-align:center;padding:6px 10px;}
+.dim-flow-step .dfs-icon{font-size:22px;}
+.dim-flow-step .dfs-label{font-size:9px;color:rgba(255,255,255,.65);margin-top:3px;font-weight:700;letter-spacing:.5px;}
+.dim-flow-arrow{color:var(--gold-lt);font-size:16px;padding:0 2px;line-height:1;}
+.dim-flow-desc{font-size:13px;color:rgba(255,255,255,.75);line-height:1.6;margin-top:12px;text-align:center;}
+.fivew-grid{display:flex;flex-direction:column;gap:0;border-radius:var(--radius);overflow:hidden;margin-top:4px;}
+.fivew-row{display:flex;align-items:stretch;}
+.fivew-key{background:var(--navy);color:#fff;font-size:14px;font-weight:900;min-width:70px;display:flex;align-items:center;justify-content:center;padding:14px 10px;}
+.fivew-row:nth-child(even) .fivew-key{background:#2a4e78;}
+.fivew-content{flex:1;padding:14px 16px;background:#fff;border-bottom:1px solid #edf1f7;}
+.fivew-row:last-child .fivew-content{border-bottom:none;}
+.fivew-content .fc-q{font-size:13px;font-weight:800;color:var(--navy);margin-bottom:4px;}
+.fivew-content .fc-hint{font-size:13px;color:var(--grey);line-height:1.5;}
+.scamper-table{width:100%;border-collapse:collapse;margin-top:4px;}
+.scamper-table th{background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:9px 12px;text-align:left;}
+.scamper-table td{font-size:13.5px;padding:10px 12px;border-bottom:1px solid #e8edf4;vertical-align:top;}
+.scamper-table tr:last-child td{border-bottom:none;}
+.scamper-table tr:nth-child(even) td{background:#f8fafd;}
+.sc-letter{font-size:18px;font-weight:900;color:var(--navy);width:28px;}
+.impact-matrix{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:14px;border-radius:var(--radius);overflow:hidden;}
+.im-cell{padding:16px;text-align:center;}
+.im-cell .imc-label{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.im-cell .imc-emoji{font-size:22px;margin-bottom:6px;display:block;}
+.im-cell .imc-desc{font-size:12.5px;line-height:1.5;}
+.im-tl{background:#e8f5e9;}.im-tl .imc-label{color:#1B7A3B;}
+.im-tr{background:#fff3e0;}.im-tr .imc-label{color:#D4870A;}
+.im-bl{background:#fce4ec;}.im-bl .imc-label{color:#C0392B;}
+.im-br{background:#f3e5f5;}.im-br .imc-label{color:#6B3FA0;}
+.scr-block{display:flex;flex-direction:column;gap:12px;margin-top:4px;}
+.scr-part{border-radius:8px;padding:16px 18px;}
+.scr-part.s{background:#e8f0fb;border-left:4px solid var(--blue);}
+.scr-part.c{background:#fff3e0;border-left:4px solid var(--gold);}
+.scr-part.r{background:#e8f5e9;border-left:4px solid var(--grn);}
+.scr-part .sp-label{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.scr-part.s .sp-label{color:var(--blue);}
+.scr-part.c .sp-label{color:var(--gold);}
+.scr-part.r .sp-label{color:var(--grn);}
+.scr-part p{font-size:13.5px;color:var(--txt);line-height:1.6;}
+.learning-model{display:flex;flex-direction:column;gap:10px;margin-top:4px;}
+.lm-bar{display:flex;align-items:flex-start;gap:14px;background:var(--lbg);border-radius:8px;padding:14px 16px;}
+.lm-pct{font-size:28px;font-weight:900;min-width:60px;}
+.lm-content .lm-title{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:5px;}
+.lm-content ul{font-size:13px;color:var(--grey);line-height:1.6;padding-left:16px;}
+.lm-pct.p70{color:var(--navy);}
+.lm-pct.p20{color:var(--blue);}
+.lm-pct.p10{color:var(--gold);}
+.activity-box{background:var(--navy);color:#fff;border-radius:var(--radius);padding:20px 24px;margin-top:4px;}
+.activity-box .ab-title{font-size:13px;font-weight:800;color:var(--gold-lt);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;}
+.activity-tiers{display:flex;flex-direction:column;gap:8px;}
+.activity-tier{display:block;}
+.tier-badge{flex-shrink:0;background:var(--gold);color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:4px;margin-top:2px;}
+.tier-badge.t2{background:rgba(255,255,255,.2);}
+.tier-badge.t3{background:rgba(255,255,255,.3);}
+.tier-badge.t4{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);}
+.tier-desc{font-size:13px;color:rgba(255,255,255,.85);line-height:1.55;}
+.tier-desc strong{color:#fff;}
+.takeaway-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:4px;}
+.tk-cell{background:var(--lbg);border-radius:8px;padding:14px 16px;border-left:4px solid var(--gold);}
+.tk-cell .tk-num{font-size:11px;font-weight:800;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;}
+.tk-cell .tk-text{font-size:13.5px;color:var(--txt);line-height:1.6;font-weight:600;}
+.ch-nav{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;}
+footer{background:#0d2318;color:rgba(255,255,255,.65);margin-top:60px;padding:40px 20px 28px;}
+footer .wrap{max-width:980px;margin:0 auto;}
+footer .f-brand-block{text-align:center;margin-bottom:28px;}
+footer .fb-tagline{font-size:14px;font-weight:700;color:rgba(255,255,255,.85);letter-spacing:.5px;margin-bottom:4px;}
+footer .fb-name{font-size:11px;font-weight:800;color:rgba(255,255,255,.45);letter-spacing:3px;text-transform:uppercase;}
+footer .f-meta{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:28px;font-size:12px;color:rgba(255,255,255,.4);}
+footer .f-icon-btn{width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,.55);text-decoration:none;transition:all .2s;flex-shrink:0;}
+footer .f-icon-btn:hover{border-color:rgba(255,255,255,.7);color:#fff;}
+footer .f-icon-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+footer .f-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin-bottom:0;}
+footer .f-links a{font-size:12.5px;color:rgba(255,255,255,.5);text-decoration:none;padding:4px 10px;transition:color .15s;white-space:nowrap;}
+footer .f-links a::after{content:'·';margin-left:10px;color:rgba(255,255,255,.2);}
+footer .f-links a:last-child::after{display:none;}
+footer .f-links a:hover{color:rgba(255,255,255,.9);}
+footer .f-divider{border:none;border-top:1px solid rgba(255,255,255,.08);margin:22px 0 16px;}
+footer .f-bottom{font-size:11px;color:rgba(255,255,255,.25);text-align:center;}
+.reg-overlay{position:fixed;inset:0;background:rgba(15,25,50,.88);z-index:999;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);}
+.reg-overlay.hidden{display:none;}
+.reg-modal{background:#fff;border-radius:16px;padding:40px;max-width:500px;width:calc(100% - 40px);box-shadow:0 32px 80px rgba(0,0,0,.4);}
+.reg-dots{display:flex;gap:7px;margin-bottom:18px;}
+.reg-dot{width:10px;height:10px;border-radius:50%;}
+.reg-modal h2{font-size:22px;font-weight:800;color:var(--navy);margin-bottom:5px;}
+.reg-sub{font-size:13px;color:var(--grey);margin-bottom:24px;line-height:1.5;}
+.rf-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.rf-full{margin-bottom:12px;}
+.reg-form label{display:block;font-size:11px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px;}
+.reg-form input,.reg-form select{width:100%;padding:10px 13px;border:1.5px solid #d8dde4;border-radius:8px;font-size:14px;color:var(--txt);outline:none;background:#fff;transition:border .15s;font-family:inherit;}
+.reg-form input:focus,.reg-form select:focus{border-color:var(--blue);}
+.reg-submit{width:100%;background:var(--navy);color:#fff;border:none;border-radius:8px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;margin-top:8px;transition:background .15s;font-family:inherit;}
+.reg-submit:hover{background:var(--blue);}
+.pc-chip{display:none;align-items:center;gap:8px;background:rgba(255,255,255,.1);border-radius:20px;padding:4px 12px 4px 6px;}
+.pc-chip.show{display:flex;}
+.pc-avatar{width:28px;height:28px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;flex-shrink:0;}
+.pc-info{line-height:1.25;}
+.pc-name{font-size:12px;font-weight:600;color:rgba(255,255,255,.9);}
+.pc-id{font-size:10px;color:rgba(255,255,255,.5);}
+.ch-complete-wrap{text-align:center;padding:24px 0 12px;border-top:1px solid rgba(30,58,95,.08);margin-top:28px;}
+.ch-complete-btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--navy);background:transparent;color:var(--navy);border-radius:8px;padding:10px 24px;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;font-family:inherit;}
+.ch-complete-btn:hover{background:var(--navy);color:#fff;}
+.ch-complete-btn.done{background:#16a34a;border-color:#16a34a;color:#fff;cursor:default;}
+.ch-complete-btn.done:hover{background:#16a34a;}
+.cp-cell.ch-done{border-top-color:#16a34a;}
+.cp-cell.ch-done .cpn{color:#16a34a;}
+html[lang="bm"] .lang-en{display:none;}
+html[lang="en"] .lang-bm{display:none;}
+.lang-toggle{display:flex;background:rgba(255,255,255,.12);border-radius:20px;padding:2px;margin-left:8px;}
+.lt-btn{font-size:11px;font-weight:800;color:rgba(255,255,255,.55);padding:4px 11px;border-radius:16px;cursor:pointer;border:none;background:transparent;letter-spacing:.5px;transition:all .2s;font-family:inherit;}
+.lt-btn.active{background:#fff;color:var(--navy);}
+
+/* ── T3 inline expandable panel ── */
+.t3-block{display:flex;flex-direction:column;gap:0;width:100%;}
+.t3-header{display:flex;gap:12px;align-items:flex-start;}
+.t3-actions{display:flex;gap:8px;align-items:center;flex-shrink:0;margin-top:2px;}
+.t3-toggle-btn{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:6px;font-size:11px;font-weight:800;padding:3px 10px;cursor:pointer;transition:all .2s;font-family:inherit;white-space:nowrap;}
+.t3-toggle-btn:hover{background:rgba(255,255,255,.3);}
+.t3-done-badge{display:none;background:#16a34a;color:#fff;border-radius:6px;font-size:11px;font-weight:800;padding:3px 10px;white-space:nowrap;}
+.t3-done-badge.show{display:inline-block;}
+.t3-panel{max-height:0;overflow:hidden;transition:max-height .4s ease,opacity .3s;opacity:0;margin-top:0;}
+.t3-panel.open{max-height:1200px;opacity:1;margin-top:14px;}
+.t3-inner-form{background:#fff;border-radius:8px;padding:20px 22px;}
+.t3-inner-form .fi-label{display:block;font-size:11px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px;}
+.t3-inner-form .fi-hint{font-size:12px;color:var(--grey);margin-bottom:5px;}
+.t3-inner-form textarea,.t3-inner-form input[type=text],.t3-inner-form select{width:100%;padding:11px 13px;border:2px solid #d8e4f0;border-radius:7px;font-size:14px;color:var(--txt);font-family:inherit;line-height:1.6;transition:border .15s;outline:none;background:#fff;}
+.t3-inner-form select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%231E3A5F' d='M6 8L0 0h12z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:36px;cursor:pointer;}
+.t3-inner-form textarea{resize:vertical;min-height:84px;}
+.t3-inner-form textarea:focus,.t3-inner-form input:focus,.t3-inner-form select:focus{border-color:var(--blue);}
+.t3-inner-form .fi{margin-bottom:16px;}
+.t3-inner-form .fi-topic-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+@media(max-width:540px){.t3-inner-form .fi-topic-row{grid-template-columns:1fr;}}
+.sc-hint{margin-top:7px;background:#eef4ff;border-left:3px solid var(--blue);border-radius:0 6px 6px 0;padding:8px 12px;font-size:12.5px;color:#374151;line-height:1.5;}
+.tx-inner{background:#fff;border-radius:8px;padding:20px 22px;}
+.quiz-q{margin-bottom:22px;}
+.quiz-q-num{font-size:10px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.quiz-q-text{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:12px;line-height:1.5;}
+.quiz-opts{display:flex;flex-direction:column;gap:8px;}
+.quiz-opt{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;border:2px solid #d8e4f0;border-radius:8px;cursor:pointer;transition:all .15s;font-size:13.5px;color:var(--txt);line-height:1.5;}
+.quiz-opt:hover{border-color:var(--blue);background:#f0f6ff;}
+.quiz-opt.selected{border-color:var(--blue);background:#f0f6ff;}
+.quiz-opt.correct{border-color:#16a34a;background:#f0fdf4;color:#166534;}
+.quiz-opt.wrong{border-color:#dc2626;background:#fef2f2;color:#991b1b;}
+.quiz-opt .opt-key{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.quiz-opt.correct .opt-key{background:#16a34a;}
+.quiz-opt.wrong .opt-key{background:#dc2626;}
+.quiz-feedback{font-size:12.5px;margin-top:8px;padding:8px 12px;border-radius:6px;display:none;line-height:1.5;}
+.quiz-feedback.show-ok{display:block;background:#f0fdf4;color:#166534;border-left:3px solid #16a34a;}
+.quiz-feedback.show-err{display:block;background:#fef2f2;color:#991b1b;border-left:3px solid #dc2626;}
+.quiz-score-banner{text-align:center;padding:14px 16px;border-radius:8px;margin-bottom:16px;font-weight:800;font-size:15px;}
+.quiz-score-banner.pass{background:#f0fdf4;color:#166534;border:2px solid #86efac;}
+.quiz-score-banner.fail{background:#fef2f2;color:#991b1b;border:2px solid #fca5a5;}
+.quiz-retry-btn{background:transparent;border:2px solid var(--navy);color:var(--navy);border-radius:7px;padding:8px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:8px;}
+.quiz-retry-btn:hover{background:var(--navy);color:#fff;}
+.ro-scenario{background:#eef4ff;border-radius:8px;padding:12px 15px;margin-bottom:16px;font-size:13px;color:var(--navy);line-height:1.6;}
+.ro-scenario strong{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--blue);margin-bottom:4px;}
+.ro-instructions{font-size:13px;color:var(--grey);margin-bottom:12px;line-height:1.5;}
+.ro-blocks{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.ro-block{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:2px solid #d8e4f0;border-radius:8px;cursor:pointer;transition:all .2s;font-size:13.5px;color:var(--txt);line-height:1.6;}
+.ro-block:hover{border-color:var(--blue);background:#f8faff;}
+.ro-block.picked{border-color:var(--blue);background:#eff6ff;}
+.ro-num{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px;opacity:0;transition:opacity .2s;}
+.ro-block.picked .ro-num{opacity:1;}
+.ro-result{padding:10px 14px;border-radius:8px;margin-bottom:12px;font-size:13.5px;font-weight:700;display:none;}
+.ro-result.ok{background:#f0fdf4;color:#166534;border:2px solid #86efac;display:block;}
+.ro-result.err{background:#fef2f2;color:#991b1b;border:2px solid #fca5a5;display:block;}
+.slide-plans{display:flex;flex-direction:column;gap:14px;margin-bottom:18px;}
+.slide-card{border:2px solid #d8e4f0;border-radius:10px;overflow:hidden;}
+.slide-card-head{padding:10px 15px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#fff;}
+.slide-card-head.s-head{background:var(--blue);}
+.slide-card-head.c-head{background:var(--gold);}
+.slide-card-head.r-head{background:var(--grn);}
+.slide-card-body{padding:12px 15px;}
+.slide-card-hint{font-size:12px;color:var(--grey);margin-bottom:8px;line-height:1.4;}
+.slide-card-body textarea{width:100%;padding:10px 12px;border:2px solid #d8e4f0;border-radius:7px;font-size:13.5px;color:var(--txt);font-family:inherit;resize:vertical;min-height:70px;line-height:1.6;transition:border .15s;outline:none;}
+.slide-card-body textarea:focus{border-color:var(--blue);}
+.slide-ask{background:#fff9e6;border:2px solid var(--gold);border-radius:10px;padding:14px 16px;margin-bottom:16px;}
+.slide-ask label{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--gold);margin-bottom:6px;}
+.slide-ask input{width:100%;padding:10px 12px;border:2px solid #fde68a;border-radius:7px;font-size:14px;color:var(--txt);font-family:inherit;outline:none;transition:border .15s;}
+.slide-ask input:focus{border-color:var(--gold);}
+.scr-label-s{background:#e8f0fb;color:var(--blue);border-radius:4px;padding:2px 7px;font-size:11px;font-weight:800;margin-left:6px;}
+.scr-label-c{background:#fff3e0;color:var(--gold);border-radius:4px;padding:2px 7px;font-size:11px;font-weight:800;margin-left:6px;}
+.scr-label-r{background:#e8f5e9;color:var(--grn);border-radius:4px;padding:2px 7px;font-size:11px;font-weight:800;margin-left:6px;}
+.char-count{font-size:11px;color:var(--grey);text-align:right;margin-top:4px;}
+.submit-btn{width:100%;background:var(--navy);color:#fff;border:none;border-radius:8px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px;}
+.submit-btn:hover:not(:disabled){background:var(--blue);transform:translateY(-1px);}
+.submit-btn:disabled{background:#94a3b8;cursor:default;}
+.submit-btn .btn-spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;display:none;}
+.submit-btn.loading .btn-spinner{display:block;}
+.submit-btn.loading .btn-text{display:none;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.success-banner{display:none;background:#e8f5e9;border:2px solid #86efac;border-radius:8px;padding:16px 18px;margin-top:16px;text-align:center;}
+.success-banner .sb-icon{font-size:28px;margin-bottom:6px;}
+.success-banner .sb-title{font-size:15px;font-weight:800;color:var(--grn);margin-bottom:4px;}
+.success-banner .sb-sub{font-size:13px;color:#166534;line-height:1.5;}
+
+/* ── Tier container structure ── */
+.tiers-intro{background:var(--navy);border-radius:var(--radius);padding:16px 20px;color:#fff;margin-bottom:4px;}
+.tiers-intro h3{font-size:16px;font-weight:800;color:var(--gold-lt);margin-bottom:6px;}
+.tiers-intro p{font-size:13px;color:rgba(255,255,255,.85);line-height:1.6;}
+.tier-header{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:8px;background:var(--navy);cursor:pointer;user-select:none;transition:background .15s;}
+.tier-header:hover{background:#1a3360;}
+.tier-title{flex:1;min-width:0;}
+.tier-title strong{display:block;font-size:14px;font-weight:800;color:#fff;line-height:1.3;}
+.tier-toggle{flex-shrink:0;color:rgba(255,255,255,.7);font-size:12px;transition:transform .3s;}
+.tier-panel{padding:16px 0 4px;}
+.tier-status-badge{flex-shrink:0;font-size:11px;font-weight:800;padding:2px 8px;border-radius:4px;display:none;}
+.tier-status-badge.done{display:inline-block;background:#16a34a;color:#fff;}
+.tier-status-badge.partial{display:inline-block;background:var(--gold);color:#fff;}
+/* ── T1 Quiz ── */
+.quiz-container{background:#fff;border-radius:8px;padding:20px 22px;}
+.quiz-q{margin-bottom:22px;}
+.quiz-q-num{font-size:10px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.quiz-q-text{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:12px;line-height:1.5;}
+.quiz-opts{display:flex;flex-direction:column;gap:8px;}
+.quiz-opt{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;border:2px solid #d8e4f0;border-radius:8px;cursor:pointer;transition:all .15s;font-size:13.5px;color:var(--txt);line-height:1.5;}
+.quiz-opt:hover{border-color:var(--blue);background:#f0f6ff;}
+.quiz-opt.selected{border-color:var(--blue);background:#f0f6ff;}
+.quiz-opt.correct{border-color:#16a34a;background:#f0fdf4;color:#166534;}
+.quiz-opt.wrong{border-color:#dc2626;background:#fef2f2;color:#991b1b;}
+.quiz-opt .opt-key{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.quiz-opt.correct .opt-key{background:#16a34a;}
+.quiz-opt.wrong .opt-key{background:#dc2626;}
+.quiz-feedback{font-size:12.5px;margin-top:8px;padding:8px 12px;border-radius:6px;display:none;line-height:1.5;}
+.quiz-feedback.show-ok{display:block;background:#f0fdf4;color:#166534;border-left:3px solid #16a34a;}
+.quiz-feedback.show-err{display:block;background:#fef2f2;color:#991b1b;border-left:3px solid #dc2626;}
+.quiz-actions{padding-top:16px;border-top:1px solid #edf1f7;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.btn-submit{background:var(--grn);color:#fff;border:none;padding:11px 24px;border-radius:8px;font-size:13.5px;font-weight:800;cursor:pointer;transition:background .2s;font-family:inherit;}
+.btn-submit:hover:not(:disabled){background:#155d2e;}
+.btn-submit:disabled{background:#9db8a0;cursor:not-allowed;}
+.quiz-score-row{font-size:14px;font-weight:700;color:var(--navy);}
+/* ── T2 Reorder ── */
+.ro-container{background:#fff;border-radius:8px;padding:20px 22px;}
+.ro-scenario{background:#eef4ff;border-radius:8px;padding:12px 15px;margin-bottom:16px;font-size:13px;color:var(--navy);line-height:1.6;}
+.ro-scenario strong{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--blue);margin-bottom:4px;}
+.ro-instructions{font-size:13px;color:var(--grey);margin-bottom:12px;line-height:1.5;}
+.ro-blocks{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.ro-block{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:2px solid #d8e4f0;border-radius:8px;cursor:pointer;transition:all .2s;font-size:13.5px;color:var(--txt);line-height:1.6;}
+.ro-block:hover{border-color:var(--blue);background:#f8faff;}
+.ro-block.picked{border-color:var(--blue);background:#eff6ff;}
+.ro-num{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px;opacity:0;transition:opacity .2s;}
+.ro-block.picked .ro-num{opacity:1;}
+.ro-label{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--blue);margin-bottom:3px;}
+.ro-result{padding:10px 14px;border-radius:8px;margin-bottom:12px;font-size:13.5px;font-weight:700;display:none;}
+.ro-result.ok{background:#f0fdf4;color:#166534;border:2px solid #86efac;display:block;}
+.ro-result.err{background:#fef2f2;color:#991b1b;border:2px solid #fca5a5;display:block;}
+.btn-reset{background:transparent;border:2px solid var(--navy);color:var(--navy);border-radius:7px;padding:8px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;}
+.btn-reset:hover{background:var(--navy);color:#fff;}
+/* ── T3 SCR Writing ── */
+.t3-block{display:flex;flex-direction:column;gap:12px;background:#fff;border-radius:8px;padding:20px 22px;}
+.t3-label{display:block;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px;line-height:1.4;}
+.t3-select,.t3-input{width:100%;padding:11px 13px;border:2px solid #d8e4f0;border-radius:7px;font-size:14px;color:var(--txt);font-family:inherit;line-height:1.6;transition:border .15s;outline:none;background:#fff;box-sizing:border-box;}
+.t3-select:focus,.t3-input:focus{border-color:var(--blue);}
+.t3-hint{margin-top:4px;background:#eef4ff;border-left:3px solid var(--blue);border-radius:0 6px 6px 0;padding:8px 12px;font-size:12.5px;color:#374151;line-height:1.5;}
+.t3-textarea{display:block;width:100%;padding:11px 13px;border:2px solid #d8e4f0;border-radius:7px;font-size:13.5px;color:var(--txt);font-family:inherit;line-height:1.6;resize:vertical;outline:none;transition:border .15s;min-height:80px;box-sizing:border-box;}
+.t3-textarea:focus{border-color:var(--blue);}
+.t3-count{font-size:11px;color:var(--grey);text-align:right;margin-top:3px;}
+.t3-submit{width:100%;padding:12px 24px;font-size:14px;}
+.act-success{background:#e8f5e9;border:2px solid #86efac;border-radius:8px;padding:14px 18px;margin-top:12px;font-size:14px;font-weight:700;color:#166534;text-align:center;}
+/* ── T4 Slide Planning ── */
+.t4-container{background:#fff;border-radius:8px;padding:20px 22px;}
+.t4-intro{font-size:13.5px;color:var(--grey);margin-bottom:18px;line-height:1.6;}
+.t4-slides{display:flex;flex-direction:column;gap:14px;margin-bottom:18px;}
+.t4-slide{border:2px solid #d8e4f0;border-radius:10px;overflow:hidden;}
+.t4-slide-num{padding:10px 16px;background:var(--navy);font-size:12px;font-weight:800;color:var(--gold-lt);text-transform:uppercase;letter-spacing:.8px;}
+.t4-label{display:block;font-size:12.5px;color:var(--grey);padding:10px 16px 6px;line-height:1.4;}
+.t4-textarea{display:block;width:calc(100% - 32px);margin:0 16px 10px;padding:10px 12px;border:2px solid #d8e4f0;border-radius:7px;font-size:13.5px;color:var(--txt);font-family:inherit;resize:vertical;min-height:70px;line-height:1.6;transition:border .15s;outline:none;}
+.t4-textarea:focus{border-color:var(--blue);}
+.t4-ask-block{background:#fff9e6;border:2px solid var(--gold);border-radius:10px;padding:14px 16px;margin-bottom:16px;}
+.t4-submit{width:100%;padding:12px 24px;font-size:14px;}
+
+</style>
+</head>
+<body>
+
+<div class="tagline-strip" aria-hidden="true">
+  <div class="ts-chevron ts-c1"><span class="lang-en">SEE</span><span class="lang-bm">LIHAT</span></div>
+  <div class="ts-chevron ts-c2"><span class="lang-en">THINK</span><span class="lang-bm">FIKIR</span></div>
+  <div class="ts-chevron ts-c3"><span class="lang-en">EXPLORE</span><span class="lang-bm">TEROKAI</span></div>
+  <div class="ts-chevron ts-c4"><span class="lang-en">MARVEL</span><span class="lang-bm">KAGUM</span></div>
+</div>
+
+<div class="reg-overlay" id="reg-overlay">
+  <div class="reg-modal">
+    <div class="reg-dots">
+      <div class="reg-dot" style="background:#2563AB"></div>
+      <div class="reg-dot" style="background:#C0392B"></div>
+      <div class="reg-dot" style="background:#D4870A"></div>
+      <div class="reg-dot" style="background:#0D9488"></div>
+    </div>
+    <h2><span class="lang-en">Thinking Smart Workshop</span><span class="lang-bm">Bengkel Pemikiran Pintar</span></h2>
+    <p class="reg-sub"><span class="lang-en">Please register to access the interactive reference guide. Your chapter progress will be saved automatically.</span><span class="lang-bm">Sila daftar untuk mengakses panduan rujukan interaktif ini. Kemajuan bab anda akan disimpan secara automatik.</span></p>
+    <form class="reg-form" id="reg-form" onsubmit="handleRegister(event)">
+      <div class="rf-full"><label><span class="lang-en">Full Name *</span><span class="lang-bm">Nama Penuh *</span></label><input type="text" id="rf-name" required placeholder="e.g. Dr. Ahmad Bin Ali"></div>
+      <div class="rf-row">
+        <div><label><span class="lang-en">Staff / Employee ID *</span><span class="lang-bm">No. Staf / Pekerja *</span></label><input type="text" id="rf-id" required placeholder="e.g. P12345"></div>
+        <div><label><span class="lang-en">Gender</span><span class="lang-bm">Jantina</span></label><select id="rf-gender"><option value="">— Select —</option><option value="Male">Male</option><option value="Female">Female</option></select></div>
+      </div>
+      <div class="rf-full"><label><span class="lang-en">Email *</span><span class="lang-bm">E-mel *</span></label><input type="email" id="rf-email" required placeholder="you@institution.edu.my"></div>
+      <div class="rf-row">
+        <div><label><span class="lang-en">Institution / Organisation</span><span class="lang-bm">Institusi / Organisasi</span></label><input type="text" id="rf-institution" placeholder="e.g. UMPSA"></div>
+        <div><label><span class="lang-en">Department / Unit</span><span class="lang-bm">Jabatan / Unit</span></label><input type="text" id="rf-dept" placeholder="e.g. HR Division"></div>
+      </div>
+      <button type="submit" class="reg-submit"><span class="lang-en">▶ Enter Workshop</span><span class="lang-bm">▶ Masuk Bengkel</span></button>
+    </form>
+  </div>
+</div>
+
+<nav class="sitenav" aria-label="Main navigation">
+  <div class="wrap">
+    <a class="brand" href="index.html">UMPSA STEM Lab <span><span class="lang-en">Thinking Smart Workshop</span><span class="lang-bm">Bengkel Pemikiran Pintar</span></span></a>
+    <a class="nl" href="index.html" id="nav-home"><span class="lang-en">Overview</span><span class="lang-bm">Gambaran</span></a>
+    <details class="navsel" id="chapters-dropdown">
+      <summary><span class="lang-en">Chapters</span><span class="lang-bm">Bab</span></summary>
+      <div class="navmenu" role="menu">
+        <a href="chapter-1.html" class="active" data-nav="1"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 1:</b> <span class="lang-en">The Thinking Revolution</span><span class="lang-bm">Revolusi Pemikiran</span></a>
+        <a href="chapter-2.html" data-nav="2"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 2:</b> <span class="lang-en">Defining the Problem</span><span class="lang-bm">Mendefinisikan Masalah</span></a>
+        <a href="chapter-3.html" data-nav="3"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 3:</b> <span class="lang-en">Root Cause Analysis</span><span class="lang-bm">Analisis Punca Akar</span></a>
+        <a href="chapter-4.html" data-nav="4"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 4:</b> <span class="lang-en">Creative Ideation</span><span class="lang-bm">Ideasi Kreatif</span></a>
+        <a href="chapter-5.html" data-nav="5"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 5:</b> <span class="lang-en">Evaluating Solutions</span><span class="lang-bm">Menilai Penyelesaian</span></a>
+        <a href="chapter-6.html" data-nav="6"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 6:</b> <span class="lang-en">Communicating Solutions</span><span class="lang-bm">Berkomunikasi Penyelesaian</span></a>
+        <a href="chapter-7.html" data-nav="7"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 7:</b> <span class="lang-en">Building a Thinking Smart Culture</span><span class="lang-bm">Membina Budaya Pemikiran Pintar</span></a>
+      </div>
+    </details>
+    <div class="spacer"></div>
+    <div class="lang-toggle">
+      <button class="lt-btn active" id="lt-en" onclick="setLang('en')">EN</button>
+      <button class="lt-btn" id="lt-bm" onclick="setLang('bm')">BM</button>
+    </div>
+    <div class="pc-chip" id="pc-chip">
+      <div class="pc-avatar" id="pc-avatar">?</div>
+      <div class="pc-info">
+        <div class="pc-name" id="pc-name">—</div>
+        <div class="pc-id" id="pc-id">—</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="ch-progress" id="ch-progress-bar">
+  <div class="cp-grid" id="cp-grid"></div>
+</div>
+
+<main class="site-body">
+  <div class="chapter">
+
+  <div class="ch-hero">
+    <div class="ch-num"><span class="lang-en">Chapter 1 of 7 · Activity 1</span><span class="lang-bm">Bab 1 daripada 7 · Aktiviti 1</span></div>
+    <h2><span class="lang-en">The Thinking Revolution</span><span class="lang-bm">Revolusi Pemikiran</span></h2>
+    <div class="ch-sub"><span class="lang-en">Why Smart Problem-Solving Matters</span><span class="lang-bm">Mengapa Penyelesaian Masalah Pintar Penting</span></div>
+    <div class="ch-tagline"><span class="lang-en">Smart problem-solving is a structured, learnable practice — not an innate talent reserved for certain people. The bottleneck in most organisations is not intelligence or resources. It is mindset.</span><span class="lang-bm">Penyelesaian masalah pintar adalah amalan berstruktur yang boleh dipelajari — bukan bakat semula jadi yang terhad kepada orang tertentu. Hambatan dalam kebanyakan organisasi bukan kepintaran atau sumber. Ia adalah minda.</span></div>
+    <div class="ch-lo"><strong><span class="lang-en">Learning Outcome:</span><span class="lang-bm">Hasil Pembelajaran:</span></strong> <span class="lang-en">Understand why structured thinking outperforms intuition, recognise the six dimensions of Thinking Smart, and map today's workshop to the 5-stage problem-solving cycle.</span><span class="lang-bm">Fahami mengapa pemikiran berstruktur mengatasi gerak hati, kenali enam dimensi Pemikiran Pintar, dan petakan bengkel hari ini kepada kitaran penyelesaian masalah 5 peringkat.</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">📊</span> Evidence: Why Structured Thinking Works</div>
+
+    <div class="ev-label">🌍 Global Research</div>
+
+    <div class="case-study">
+      <div class="cs-header">Case Study — <span class="cs-org">McKinsey · OECD Problem-Solving Study (2023)</span></div>
+      <div class="cs-body">
+        Across 42 countries, organisations where leaders applied structured thinking frameworks resolved complex problems <strong>60% faster</strong> than peers relying on intuition alone. The pattern held in education, healthcare, and public administration.
+        <div class="cs-insight">Structured problem-solving is a learnable, teachable skill — not an innate talent.</div>
+      </div>
+    </div>
+    <div class="case-study">
+      <div class="cs-header">Case Study — <span class="cs-org">IDEO · Design Thinking in Public Sector</span></div>
+      <div class="cs-body">
+        IDEO's Design Thinking approach in Indonesia and Zambia showed empathy-driven problem framing leads to solutions <strong>4× more likely to be adopted</strong> than top-down mandates. Teams that asked <strong>"Why?" before "How?"</strong> changed outcomes.
+        <div class="cs-insight">The bottleneck is mindset, not intelligence.</div>
+      </div>
+    </div>
+
+    <div class="ev-label">🇲🇾 Bukti Tempatan — Malaysia</div>
+
+    <div class="case-study cs-local">
+      <div class="cs-header">Kajian Kes — <span class="cs-org">PEMANDU · Government Transformation Programme (GTP) Labs</span></div>
+      <div class="cs-body">
+        <div class="cs-clip">
+          <div class="cs-clip-src">The Star / Berita Harian · 2010–2015 · GTP Annual Reports (pemandu.gov.my)</div>
+          <div class="cs-clip-hl">"Malaysia's structured problem-solving labs transformed how ministries work — from reactive firefighting to root-cause diagnosis before action."</div>
+        </div>
+        <!-- PEMANDU GTP Labs Process Diagram -->
+        <svg viewBox="0 0 560 90" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif" style="width:100%;margin:10px 0 4px;display:block;">
+          <!-- Step boxes -->
+          <rect x="2" y="18" width="96" height="52" rx="8" fill="#1B4A2F"/>
+          <text x="50" y="37" text-anchor="middle" font-size="18" fill="#fff">🔍</text>
+          <text x="50" y="52" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">DEFINE</text>
+          <text x="50" y="63" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.75)">Problem</text>
+
+          <polygon points="112,44 100,36 100,52" fill="#1B7A3B"/>
+
+          <rect x="114" y="18" width="96" height="52" rx="8" fill="#1B5E35"/>
+          <text x="162" y="37" text-anchor="middle" font-size="18" fill="#fff">📏</text>
+          <text x="162" y="52" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">MEASURE</text>
+          <text x="162" y="63" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.75)">Baseline</text>
+
+          <polygon points="224,44 212,36 212,52" fill="#1B7A3B"/>
+
+          <rect x="226" y="18" width="96" height="52" rx="8" fill="#D4870A"/>
+          <text x="274" y="37" text-anchor="middle" font-size="18" fill="#fff">🌳</text>
+          <text x="274" y="52" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">ROOT CAUSE</text>
+          <text x="274" y="63" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.85)">Why? Why? Why?</text>
+
+          <polygon points="336,44 324,36 324,52" fill="#D4870A"/>
+
+          <rect x="338" y="18" width="96" height="52" rx="8" fill="#1a5276"/>
+          <text x="386" y="37" text-anchor="middle" font-size="18" fill="#fff">🛠</text>
+          <text x="386" y="52" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">INTERVENE</text>
+          <text x="386" y="63" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.75)">Design Solutions</text>
+
+          <polygon points="448,44 436,36 436,52" fill="#1a5276"/>
+
+          <rect x="450" y="18" width="108" height="52" rx="8" fill="#1E3A5F"/>
+          <text x="504" y="37" text-anchor="middle" font-size="18" fill="#fff">📊</text>
+          <text x="504" y="52" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">TRACK</text>
+          <text x="504" y="63" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.75)">Results</text>
+
+          <!-- Label -->
+          <text x="280" y="88" text-anchor="middle" font-size="8.5" fill="#888" font-style="italic">GTP Lab Cycle — PEMANDU, 2010–2015</text>
+        </svg>
+        <div class="cs-stat-row">
+          <div class="cs-stat"><div class="cs-stat-num">↓11.4%</div><div class="cs-stat-lbl">Crime Index<br>2010–2012</div></div>
+          <div class="cs-stat"><div class="cs-stat-num">92%</div><div class="cs-stat-lbl">NKRA commitments<br>met on schedule</div></div>
+          <div class="cs-stat"><div class="cs-stat-num">RM174B</div><div class="cs-stat-lbl">ETP investments<br>unlocked by 2012</div></div>
+        </div>
+        <div class="cs-quote">"We did not succeed because we worked harder. We succeeded because we were more rigorous about defining the right problem first."<span class="cs-quote-src">— Tan Sri Idris Jala, CEO PEMANDU (paraphrased from multiple public addresses)</span></div>
+        <div class="cs-insight">🇲🇾 Structured thinking at the highest level of Malaysian government — the same method applies in every division, department, and university.</div>
+        <div class="cs-discussion">Perbincangan: Di bahagian anda, adakah masalah yang berulang kerana punca sebenar tidak pernah dikenal pasti dengan betul?</div>
+      </div>
+    </div>
+
+    <div class="case-study cs-local">
+      <div class="cs-header">Kajian Kes — <span class="cs-org">Kementerian Kesihatan Malaysia · Lean Healthcare &amp; QCP Awards</span></div>
+      <div class="cs-body">
+        <div class="cs-clip">
+          <div class="cs-clip-src">KKM Quality in Clinical Practice (QCP) · Hospital-based quality improvement reports</div>
+          <div class="cs-clip-hl">"Hospitals that mapped patient flow, identified waste, and redesigned processes saw dramatic reductions in waiting time — without adding staff."</div>
+        </div>
+        <!-- KKM Lean Healthcare Cycle Diagram -->
+        <svg viewBox="0 0 400 170" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif" style="width:100%;max-width:420px;margin:10px auto 4px;display:block;">
+          <!-- Central circle -->
+          <circle cx="200" cy="85" r="34" fill="#1B4A2F" opacity="0.12"/>
+          <text x="200" y="81" text-anchor="middle" font-size="10" font-weight="800" fill="#1B4A2F">LEAN</text>
+          <text x="200" y="93" text-anchor="middle" font-size="10" font-weight="800" fill="#1B4A2F">CYCLE</text>
+
+          <!-- Curved arrows between steps -->
+          <!-- Top arc (step1 → step2) -->
+          <path d="M 148,42 A 68,68 0 0,1 252,42" fill="none" stroke="#1B7A3B" stroke-width="2" stroke-dasharray="none" marker-end="url(#arr)"/>
+          <!-- Right arc (step2 → step3) -->
+          <path d="M 258,58 A 68,68 0 0,1 258,112" fill="none" stroke="#D4870A" stroke-width="2" marker-end="url(#arr2)"/>
+          <!-- Bottom arc (step3 → step4) -->
+          <path d="M 252,128 A 68,68 0 0,1 148,128" fill="none" stroke="#1a5276" stroke-width="2" marker-end="url(#arr3)"/>
+          <!-- Left arc (step4 → step1) -->
+          <path d="M 142,112 A 68,68 0 0,1 142,58" fill="none" stroke="#8e44ad" stroke-width="2" marker-end="url(#arr4)"/>
+
+          <!-- Arrowhead markers -->
+          <defs>
+            <marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1B7A3B"/></marker>
+            <marker id="arr2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#D4870A"/></marker>
+            <marker id="arr3" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1a5276"/></marker>
+            <marker id="arr4" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#8e44ad"/></marker>
+          </defs>
+
+          <!-- Step 1 — Top -->
+          <rect x="130" y="4" width="140" height="38" rx="8" fill="#1B7A3B"/>
+          <text x="200" y="20" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">① MAP CURRENT STATE</text>
+          <text x="200" y="33" text-anchor="middle" font-size="8.5" fill="rgba(255,255,255,0.85)">Aliran pesakit, proses, masa</text>
+
+          <!-- Step 2 — Right -->
+          <rect x="276" y="58" width="122" height="38" rx="8" fill="#D4870A"/>
+          <text x="337" y="73" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">② IDENTIFY WASTE</text>
+          <text x="337" y="86" text-anchor="middle" font-size="8.5" fill="rgba(255,255,255,0.85)">Bottleneck &amp; delays</text>
+
+          <!-- Step 3 — Bottom -->
+          <rect x="130" y="128" width="140" height="38" rx="8" fill="#1a5276"/>
+          <text x="200" y="143" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">③ REDESIGN FLOW</text>
+          <text x="200" y="156" text-anchor="middle" font-size="8.5" fill="rgba(255,255,255,0.85)">Standard kerja baharu</text>
+
+          <!-- Step 4 — Left -->
+          <rect x="2" y="58" width="122" height="38" rx="8" fill="#8e44ad"/>
+          <text x="63" y="73" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">④ MEASURE GAIN</text>
+          <text x="63" y="86" text-anchor="middle" font-size="8.5" fill="rgba(255,255,255,0.85)">Masa tunggu, discharge</text>
+        </svg>
+        <div class="cs-insight">🏥 The same structured problem-solving tools work in a ward, a school, or an HR division. The method is sector-neutral.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;padding:12px 14px;background:#f8faff;border-radius:8px;border-left:3px solid var(--blue);font-size:13px;color:var(--grey);line-height:1.6;">
+      <strong style="color:var(--navy);">💡 Perbincangan Kumpulan:</strong> Masalah "sukar" manakah di bahagian anda yang masih belum diselesaikan walaupun sudah beberapa kali dicuba? Apakah yang membezakan situasi itu daripada masalah yang berjaya diselesaikan?
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">🧠</span> <span class="lang-en">What is "Thinking Smart"? — 6 Dimensions</span><span class="lang-bm">Apakah "Pemikiran Pintar"? — 6 Dimensi</span></div>
+    <p class="dim-intro"><span class="lang-en">Thinking Smart is not one skill — it is a system of <strong>six interconnected capabilities</strong>. Together, they transform how individuals and organisations approach complex challenges. Scroll through each dimension below.</span><span class="lang-bm">Pemikiran Pintar bukan satu kemahiran — ia adalah sistem <strong>enam keupayaan yang saling berkaitan</strong>. Bersama-sama, ia mengubah cara individu dan organisasi mendekati cabaran kompleks. Tatal setiap dimensi di bawah.</span></p>
+  </div>
+
+  <div class="dim-grid">
+
+      <!-- D1: Problem-First Mindset -->
+      <div class="dim-card">
+        <div class="dim-visual">
+          <svg viewBox="0 0 280 148" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">
+            <text x="16" y="26" font-size="10" font-weight="800" fill="#C0392B">❌ <tspan font-size="9">Typical: Rush to Solution</tspan></text>
+            <rect x="16" y="34" width="62" height="22" rx="4" fill="#fce4ec"/>
+            <text x="47" y="49" text-anchor="middle" font-size="9" fill="#C0392B" font-weight="700">Problem?</text>
+            <line x1="80" y1="45" x2="104" y2="45" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="4,3"/>
+            <polygon points="104,42 112,45 104,48" fill="#C0392B"/>
+            <rect x="112" y="34" width="62" height="22" rx="4" fill="#fce4ec"/>
+            <text x="143" y="49" text-anchor="middle" font-size="9" fill="#C0392B" font-weight="700">Solution!</text>
+            <text x="88" y="42" font-size="11" fill="#C0392B">✕</text>
+            <text x="16" y="86" font-size="10" font-weight="800" fill="#1B7A3B">✓ <tspan font-size="9">Thinking Smart: Define First</tspan></text>
+            <rect x="10" y="94" width="54" height="22" rx="4" fill="#e8f5e9"/>
+            <text x="37" y="109" text-anchor="middle" font-size="9" fill="#1B7A3B" font-weight="700">Define</text>
+            <line x1="65" y1="105" x2="84" y2="105" stroke="#1B7A3B" stroke-width="1.8"/>
+            <polygon points="82,102 90,105 82,108" fill="#1B7A3B"/>
+            <rect x="90" y="94" width="54" height="22" rx="4" fill="#e8f5e9"/>
+            <text x="117" y="109" text-anchor="middle" font-size="9" fill="#1B7A3B" font-weight="700">Analyse</text>
+            <line x1="145" y1="105" x2="164" y2="105" stroke="#1B7A3B" stroke-width="1.8"/>
+            <polygon points="162,102 170,105 162,108" fill="#1B7A3B"/>
+            <rect x="170" y="94" width="54" height="22" rx="4" fill="#1B7A3B"/>
+            <text x="197" y="109" text-anchor="middle" font-size="9" fill="#fff" font-weight="800">Solve ✓</text>
+            <circle r="5" fill="#D4870A" stroke="#fff" stroke-width="1.2">
+              <animateMotion dur="2.8s" repeatCount="indefinite" calcMode="linear">
+                <mpath href="#p1path"/>
+              </animateMotion>
+            </circle>
+            <path id="p1path" d="M37,105 L117,105 L197,105" fill="none"/>
+          </svg>
+        </div>
+        <div class="dim-body-wrap">
+          <div class="dim-num">DIMENSION 01</div>
+          <div class="dim-title-row">
+            <span class="dim-icon">🎯</span>
+            <span class="dim-title"><span class="lang-en">Problem-First Mindset</span><span class="lang-bm">Minda Masalah-Dahulu</span></span>
+          </div>
+          <div class="dim-desc"><span class="lang-en">Invest time defining the <strong>right problem</strong> before generating solutions. In most organisations, solutions are decided before the problem is properly articulated — leading to expensive fixes that solve the wrong thing.</span><span class="lang-bm">Luangkan masa menentukan <strong>masalah yang betul</strong> sebelum menjana penyelesaian. Dalam kebanyakan organisasi, penyelesaian diputuskan sebelum masalah dinyatakan dengan betul.</span></div>
+          <div class="dim-insight"><span class="lang-en">💡 "A problem well-defined is a problem half-solved." — John Dewey</span><span class="lang-bm">💡 "Masalah yang didefinisikan dengan baik adalah masalah yang separuh selesai." — John Dewey</span></div>
+        </div>
+      </div>
+
+      <!-- D2: Evidence-Based Thinking -->
+      <div class="dim-card">
+        <div class="dim-visual">
+          <svg viewBox="0 0 280 148" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">
+            <text x="140" y="14" text-anchor="middle" font-size="10" font-weight="800" fill="#1E3A5F">Decision Accuracy: Gut Feel vs Evidence</text>
+            <line x1="44" y1="20" x2="44" y2="118" stroke="#c8d8f4" stroke-width="1.5"/>
+            <line x1="44" y1="118" x2="236" y2="118" stroke="#c8d8f4" stroke-width="1.5"/>
+            <rect x="62" y="80" width="40" height="38" rx="3" fill="#fce4ec">
+              <animate attributeName="height" values="0;38" dur="0.8s" fill="freeze"/>
+              <animate attributeName="y" values="118;80" dur="0.8s" fill="freeze"/>
+            </rect>
+            <text x="82" y="76" text-anchor="middle" font-size="9" fill="#C0392B" font-weight="700">32%</text>
+            <text x="82" y="130" text-anchor="middle" font-size="9" fill="#C0392B" font-weight="600">Gut Feel</text>
+            <rect x="120" y="59" width="40" height="59" rx="3" fill="#fff3e0">
+              <animate attributeName="height" values="0;59" dur="1s" fill="freeze"/>
+              <animate attributeName="y" values="118;59" dur="1s" fill="freeze"/>
+            </rect>
+            <text x="140" y="55" text-anchor="middle" font-size="9" fill="#D4870A" font-weight="700">54%</text>
+            <text x="140" y="130" text-anchor="middle" font-size="9" fill="#D4870A" font-weight="600">Mixed</text>
+            <rect x="178" y="26" width="40" height="92" rx="3" fill="#2563AB">
+              <animate attributeName="height" values="0;92" dur="1.2s" fill="freeze"/>
+              <animate attributeName="y" values="118;26" dur="1.2s" fill="freeze"/>
+            </rect>
+            <text x="198" y="22" text-anchor="middle" font-size="9" fill="#2563AB" font-weight="800">87%</text>
+            <text x="198" y="130" text-anchor="middle" font-size="9" fill="#2563AB" font-weight="700">Evidence</text>
+            <text x="22" y="70" font-size="8" fill="#5A6472" transform="rotate(-90,22,70)">Accuracy</text>
+          </svg>
+        </div>
+        <div class="dim-body-wrap">
+          <div class="dim-num">DIMENSION 02</div>
+          <div class="dim-title-row">
+            <span class="dim-icon">📊</span>
+            <span class="dim-title"><span class="lang-en">Evidence-Based Thinking</span><span class="lang-bm">Pemikiran Berasaskan Bukti</span></span>
+          </div>
+          <div class="dim-desc"><span class="lang-en">Base decisions on <strong>data and structured analysis</strong> — not hierarchy, seniority, or assumption. The loudest voice in the room is not always right. Evidence creates decisions that hold up under scrutiny.</span><span class="lang-bm">Asaskan keputusan pada <strong>data dan analisis berstruktur</strong> — bukan hierarki, kanan atau andaian. Suara paling lantang tidak selalu betul. Bukti mencipta keputusan yang tahan di bawah penelitian.</span></div>
+          <div class="dim-insight"><span class="lang-en">💡 Evidence-based decisions are significantly more accurate than gut-feel alone</span><span class="lang-bm">💡 Keputusan berasaskan bukti jauh lebih tepat berbanding gerak hati semata-mata</span></div>
+        </div>
+      </div>
+
+      <!-- D3: Creative Divergence -->
+      <div class="dim-card">
+        <div class="dim-visual">
+          <svg viewBox="0 0 280 148" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">
+            <circle cx="140" cy="72" r="20" fill="#fff8ed" stroke="#D4870A" stroke-width="2.5"/>
+            <text x="140" y="78" text-anchor="middle" font-size="20">💡</text>
+            <line x1="140" y1="52" x2="140" y2="20" stroke="#D4870A" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.3s" begin="0.3s" fill="freeze"/></line>
+            <circle cx="140" cy="12" r="10" fill="#D4870A" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.3s" begin="0.3s" fill="freeze"/></circle>
+            <text x="140" y="16" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">A</text>
+            <line x1="155" y1="59" x2="197" y2="32" stroke="#2563AB" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.3s" begin="0.5s" fill="freeze"/></line>
+            <circle cx="205" cy="27" r="10" fill="#2563AB" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.3s" begin="0.5s" fill="freeze"/></circle>
+            <text x="205" y="31" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">B</text>
+            <line x1="160" y1="72" x2="220" y2="72" stroke="#1B7A3B" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.3s" begin="0.7s" fill="freeze"/></line>
+            <circle cx="230" cy="72" r="10" fill="#1B7A3B" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.3s" begin="0.7s" fill="freeze"/></circle>
+            <text x="230" y="76" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">C</text>
+            <line x1="155" y1="85" x2="197" y2="112" stroke="#6B3FA0" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.3s" begin="0.9s" fill="freeze"/></line>
+            <circle cx="205" cy="117" r="10" fill="#6B3FA0" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.3s" begin="0.9s" fill="freeze"/></circle>
+            <text x="205" y="121" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">D</text>
+            <line x1="125" y1="85" x2="83" y2="112" stroke="#C0392B" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.3s" begin="1.1s" fill="freeze"/></line>
+            <circle cx="75" cy="117" r="10" fill="#C0392B" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.3s" begin="1.1s" fill="freeze"/></circle>
+            <text x="75" y="121" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">E</text>
+            <line x1="120" y1="72" x2="60" y2="72" stroke="#0D9488" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.3s" begin="1.3s" fill="freeze"/></line>
+            <circle cx="50" cy="72" r="10" fill="#0D9488" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.3s" begin="1.3s" fill="freeze"/></circle>
+            <text x="50" y="76" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">F</text>
+            <text x="140" y="142" text-anchor="middle" font-size="9" fill="#5A6472" font-weight="600">1 Challenge → Many Possibilities</text>
+          </svg>
+        </div>
+        <div class="dim-body-wrap">
+          <div class="dim-num">DIMENSION 03</div>
+          <div class="dim-title-row">
+            <span class="dim-icon">💡</span>
+            <span class="dim-title"><span class="lang-en">Creative Divergence</span><span class="lang-bm">Perbezaan Kreatif</span></span>
+          </div>
+          <div class="dim-desc"><span class="lang-en">Generate a <strong>wide range of ideas</strong> before narrowing. The first idea is rarely the best. Quantity before quality in ideation — structured tools like SCAMPER unlock options you'd never reach intuitively.</span><span class="lang-bm">Jana <strong>pelbagai idea</strong> sebelum menyempitkan pilihan. Idea pertama jarang yang terbaik. Kuantiti sebelum kualiti dalam ideasi — alat seperti SCAMPER membuka pilihan yang tak terjangkau secara intuitif.</span></div>
+          <div class="dim-insight"><span class="lang-en">💡 Teams using structured ideation generate 5× more usable options than free brainstorm</span><span class="lang-bm">💡 Pasukan dengan ideasi berstruktur menjana 5× lebih banyak pilihan berbanding sumbangsaran bebas</span></div>
+        </div>
+      </div>
+
+      <!-- D4: Systematic Evaluation -->
+      <div class="dim-card">
+        <div class="dim-visual">
+          <svg viewBox="0 0 280 148" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">
+            <rect x="44" y="20" width="88" height="50" fill="#f0fdf4" stroke="#c8d8f4" stroke-width="1.2"/>
+            <rect x="132" y="20" width="88" height="50" fill="#fff7ed" stroke="#c8d8f4" stroke-width="1.2"/>
+            <rect x="44" y="70" width="88" height="50" fill="#fafafa" stroke="#c8d8f4" stroke-width="1.2"/>
+            <rect x="132" y="70" width="88" height="50" fill="#fef2f2" stroke="#c8d8f4" stroke-width="1.2"/>
+            <text x="88" y="40" text-anchor="middle" font-size="9" fill="#1B7A3B" font-weight="800">🎯 DO NOW</text>
+            <text x="88" y="54" text-anchor="middle" font-size="8" fill="#1B7A3B">High Impact · Easy</text>
+            <text x="176" y="40" text-anchor="middle" font-size="9" fill="#D4870A" font-weight="800">📋 PLAN</text>
+            <text x="176" y="54" text-anchor="middle" font-size="8" fill="#D4870A">High Impact · Hard</text>
+            <text x="88" y="90" text-anchor="middle" font-size="9" fill="#5A6472" font-weight="800">⚡ QUICK WIN</text>
+            <text x="88" y="104" text-anchor="middle" font-size="8" fill="#5A6472">Low Impact · Easy</text>
+            <text x="176" y="90" text-anchor="middle" font-size="9" fill="#C0392B" font-weight="800">🗑️ DROP</text>
+            <text x="176" y="104" text-anchor="middle" font-size="8" fill="#C0392B">Low Impact · Hard</text>
+            <text x="20" y="45" font-size="8" fill="#1E3A5F" font-weight="700" text-anchor="middle" transform="rotate(-90,20,45)">HIGH</text>
+            <text x="20" y="95" font-size="8" fill="#5A6472" text-anchor="middle" transform="rotate(-90,20,95)">LOW</text>
+            <text x="8" y="70" font-size="7" fill="#8A95A0" text-anchor="middle" transform="rotate(-90,8,70)">IMPACT</text>
+            <text x="88" y="135" text-anchor="middle" font-size="8" fill="#1E3A5F" font-weight="700">← EASY</text>
+            <text x="176" y="135" text-anchor="middle" font-size="8" fill="#5A6472">DIFFICULT →</text>
+            <circle r="7" fill="#D4870A" stroke="#fff" stroke-width="1.5">
+              <animate attributeName="cx" values="176;88" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1" keyTimes="0;1"/>
+              <animate attributeName="cy" values="95;40" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1" keyTimes="0;1"/>
+              <animate attributeName="opacity" values="0;1;1;0" dur="2s" repeatCount="indefinite" keyTimes="0;0.1;0.85;1"/>
+            </circle>
+          </svg>
+        </div>
+        <div class="dim-body-wrap">
+          <div class="dim-num">DIMENSION 04</div>
+          <div class="dim-title-row">
+            <span class="dim-icon">⚖️</span>
+            <span class="dim-title"><span class="lang-en">Systematic Evaluation</span><span class="lang-bm">Penilaian Sistematik</span></span>
+          </div>
+          <div class="dim-desc"><span class="lang-en">Compare options against <strong>clear, agreed criteria</strong> — not gut feel or politics. The Impact-Feasibility grid and Weighted Decision Matrix make judgment <em>explicit and shared</em>, so teams align on evidence.</span><span class="lang-bm">Bandingkan pilihan terhadap <strong>kriteria yang jelas dan dipersetujui</strong> — bukan gerak hati atau politik. Grid Impak-Kemungkinan menjadikan pertimbangan <em>jelas dan dikongsi</em>.</span></div>
+          <div class="dim-insight"><span class="lang-en">💡 Structured evaluation helps teams reach consensus faster with higher buy-in</span><span class="lang-bm">💡 Penilaian berstruktur membantu pasukan mencapai konsensus lebih cepat dengan sokongan lebih tinggi</span></div>
+        </div>
+      </div>
+
+      <!-- D5: Clear Communication (SCR Pyramid) -->
+      <div class="dim-card">
+        <div class="dim-visual">
+          <svg viewBox="0 0 280 148" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif" overflow="visible">
+            <!-- S layer — top (wide trapezoid, blue) -->
+            <polygon points="100,8 180,8 210,52 70,52" fill="#2563AB" opacity="0">
+              <animate attributeName="opacity" values="0;1" dur="0.4s" begin="1.2s" fill="freeze"/>
+            </polygon>
+            <!-- C layer — middle -->
+            <polygon points="70,52 210,52 240,96 40,96" fill="#D4870A" opacity="0">
+              <animate attributeName="opacity" values="0;1" dur="0.4s" begin="0.65s" fill="freeze"/>
+            </polygon>
+            <!-- R layer — bottom (widest) -->
+            <polygon points="40,96 240,96 268,140 12,140" fill="#1B7A3B" opacity="0">
+              <animate attributeName="opacity" values="0;1" dur="0.4s" begin="0.1s" fill="freeze"/>
+            </polygon>
+            <!-- Text painted last — always on top -->
+            <text x="140" y="33" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">S — Situation</text>
+            <text x="140" y="46" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.8)">Set the context</text>
+            <text x="140" y="76" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">C — Complication</text>
+            <text x="140" y="89" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.8)">The challenge / problem</text>
+            <text x="140" y="119" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">R — Resolution</text>
+            <text x="140" y="132" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.85)">★ Lead with your recommendation</text>
+          </svg>
+        </div>
+        <div class="dim-body-wrap">
+          <div class="dim-num">DIMENSION 05</div>
+          <div class="dim-title-row">
+            <span class="dim-icon">📣</span>
+            <span class="dim-title"><span class="lang-en">Clear Communication</span><span class="lang-bm">Komunikasi Jelas</span></span>
+          </div>
+          <div class="dim-desc"><span class="lang-en">Structure solutions for <strong>executive decision-making</strong> using the SCR framework (Situation → Complication → Resolution). Lead with your recommendation. Brilliant solutions fail when communicated poorly.</span><span class="lang-bm">Susun penyelesaian untuk <strong>pembuatan keputusan eksekutif</strong> menggunakan rangka kerja SCR. Pimpin dengan cadangan anda. Penyelesaian terbaik sekalipun gagal jika dikomunikasikan dengan buruk.</span></div>
+          <div class="dim-insight"><span class="lang-en">💡 SCR-structured proposals are significantly more likely to get immediate leadership approval</span><span class="lang-bm">💡 Cadangan berstruktur SCR jauh lebih cenderung mendapat kelulusan segera daripada kepimpinan</span></div>
+        </div>
+      </div>
+
+      <!-- D6: Cultural Embedding -->
+      <div class="dim-card">
+        <div class="dim-visual">
+          <svg viewBox="0 0 280 148" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">
+            <circle cx="140" cy="72" r="22" fill="none" stroke="#D4870A" stroke-width="1.2">
+              <animate attributeName="r" values="22;65" dur="2.5s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.7;0" dur="2.5s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="140" cy="72" r="22" fill="none" stroke="#D4870A" stroke-width="1.2">
+              <animate attributeName="r" values="22;65" dur="2.5s" begin="0.9s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.7;0" dur="2.5s" begin="0.9s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="140" cy="72" r="17" fill="#1E3A5F"/>
+            <text x="140" y="78" text-anchor="middle" font-size="15">👤</text>
+            <line x1="140" y1="55" x2="140" y2="26" stroke="#2563AB" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.3s" begin="0.6s" fill="freeze"/></line>
+            <circle cx="140" cy="18" r="12" fill="#2563AB" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.3s" begin="0.6s" fill="freeze"/></circle>
+            <text x="140" y="23" text-anchor="middle" font-size="12">👤</text>
+            <line x1="158" y1="62" x2="190" y2="40" stroke="#2563AB" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.3s" begin="0.8s" fill="freeze"/></line>
+            <circle cx="200" cy="34" r="12" fill="#2563AB" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.3s" begin="0.8s" fill="freeze"/></circle>
+            <text x="200" y="39" text-anchor="middle" font-size="12">👤</text>
+            <line x1="122" y1="62" x2="90" y2="40" stroke="#2563AB" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.3s" begin="1.0s" fill="freeze"/></line>
+            <circle cx="80" cy="34" r="12" fill="#2563AB" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.3s" begin="1.0s" fill="freeze"/></circle>
+            <text x="80" y="39" text-anchor="middle" font-size="12">👤</text>
+            <line x1="158" y1="82" x2="190" y2="104" stroke="#1B7A3B" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.3s" begin="1.3s" fill="freeze"/></line>
+            <circle cx="200" cy="110" r="12" fill="#1B7A3B" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.3s" begin="1.3s" fill="freeze"/></circle>
+            <text x="200" y="115" text-anchor="middle" font-size="12">👤</text>
+            <line x1="122" y1="82" x2="90" y2="104" stroke="#1B7A3B" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.3s" begin="1.6s" fill="freeze"/></line>
+            <circle cx="80" cy="110" r="12" fill="#1B7A3B" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.3s" begin="1.6s" fill="freeze"/></circle>
+            <text x="80" y="115" text-anchor="middle" font-size="12">👤</text>
+            <line x1="140" y1="89" x2="140" y2="118" stroke="#1B7A3B" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.3s" begin="1.8s" fill="freeze"/></line>
+            <circle cx="140" cy="126" r="12" fill="#1B7A3B" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.3s" begin="1.8s" fill="freeze"/></circle>
+            <text x="140" y="131" text-anchor="middle" font-size="12">👤</text>
+            <text x="140" y="148" text-anchor="middle" font-size="8" fill="#1E3A5F" font-weight="700">1 Practitioner → Divisional Culture</text>
+          </svg>
+        </div>
+        <div class="dim-body-wrap">
+          <div class="dim-num">DIMENSION 06</div>
+          <div class="dim-title-row">
+            <span class="dim-icon">🌱</span>
+            <span class="dim-title"><span class="lang-en">Cultural Embedding</span><span class="lang-bm">Penyerapan Budaya</span></span>
+          </div>
+          <div class="dim-desc"><span class="lang-en">Build Thinking Smart as a <strong>divisional practice</strong>, not just a personal habit. Individual skills alone don't transform organisations — you need structures, rituals, and consistent leadership behaviour that make structured thinking the default.</span><span class="lang-bm">Bina Pemikiran Pintar sebagai <strong>amalan bahagian</strong>, bukan sekadar tabiat peribadi. Kemahiran individu sahaja tidak mengubah organisasi — anda memerlukan struktur, ritual dan tingkah laku kepimpinan yang konsisten.</span></div>
+          <div class="dim-insight"><span class="lang-en">💡 A workshop creates awareness. Only embedded structures create lasting culture change.</span><span class="lang-bm">💡 Bengkel mencipta kesedaran. Hanya struktur yang tertanam mencipta perubahan budaya yang berkekalan.</span></div>
+        </div>
+      </div>
+
+    </div><!-- end dim-grid -->
+
+    <div class="card">
+      <div class="dim-flow">
+        <div class="dim-flow-label"><span class="lang-en">How the 6 Dimensions Work Together</span><span class="lang-bm">Bagaimana 6 Dimensi Bekerja Bersama</span></div>
+        <div class="dim-flow-steps">
+          <div class="dim-flow-step"><div class="dfs-icon">🎯</div><div class="dfs-label">DEFINE</div></div>
+          <div class="dim-flow-arrow">→</div>
+          <div class="dim-flow-step"><div class="dfs-icon">📊</div><div class="dfs-label">ANALYSE</div></div>
+          <div class="dim-flow-arrow">→</div>
+          <div class="dim-flow-step"><div class="dfs-icon">💡</div><div class="dfs-label">IDEATE</div></div>
+          <div class="dim-flow-arrow">→</div>
+          <div class="dim-flow-step"><div class="dfs-icon">⚖️</div><div class="dfs-label">EVALUATE</div></div>
+          <div class="dim-flow-arrow">→</div>
+          <div class="dim-flow-step"><div class="dfs-icon">📣</div><div class="dfs-label">COMMUNICATE</div></div>
+          <div class="dim-flow-arrow">→</div>
+          <div class="dim-flow-step"><div class="dfs-icon">🌱</div><div class="dfs-label">EMBED</div></div>
+        </div>
+        <p class="dim-flow-desc"><span class="lang-en">Today's workshop covers all 6 dimensions in sequence — you will apply each one to your own real workplace challenge throughout the day.</span><span class="lang-bm">Bengkel hari ini merangkumi kesemua 6 dimensi secara berurutan — anda akan menerapkan setiap satu pada cabaran tempat kerja sebenar anda sepanjang hari.</span></p>
+      </div>
+    </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">📋</span> <span class="lang-en">Activity 1 — Think Smart: Apply the 6 Dimensions</span><span class="lang-bm">Aktiviti 1 — Fikir Pintar: Guna 6 Dimensi</span></div>
+
+    <p class="act1-intro"><span class="lang-en">You have been randomly assigned a workplace scenario below. Working individually (or in a small group), apply <strong>all 6 Dimensions of Thinking Smart</strong> to analyse and respond to it. Open each dimension, read the guiding question, and write your response.</span><span class="lang-bm">Anda telah ditugaskan secara rawak kepada senario tempat kerja di bawah. Bekerja secara individu (atau dalam kumpulan kecil), gunakan <strong>kesemua 6 Dimensi Pemikiran Pintar</strong> untuk menganalisis dan memberi respons. Buka setiap dimensi, baca soalan panduan, dan tulis respons anda.</span></p>
+
+    <!-- Randomly assigned scenario -->
+    <div class="act1-scenario" id="act1-sc">
+      <div class="act1-sc-badge">🎲 <span id="act1-sc-num">Scenario</span></div>
+      <div class="act1-sc-title" id="act1-sc-title">Loading…</div>
+      <div class="act1-sc-body" id="act1-sc-body"></div>
+      <div class="act1-sc-q"><span class="lang-en">Challenge Question</span><span class="lang-bm">Soalan Cabaran</span><span id="act1-sc-q"></span></div>
+      <button class="act1-shuffle" onclick="act1Shuffle()">🔀 <span class="lang-en">Assign me a different scenario</span><span class="lang-bm">Tugaskan senario lain</span></button>
+    </div>
+
+    <!-- 6-Dimension Worksheet -->
+    <div class="act1-worksheet">
+
+      <div class="ads" id="ads1">
+        <div class="ads-head" onclick="adsToggle('ads1')">
+          <div class="ads-num">1</div>
+          <span class="ads-icon">🎯</span>
+          <div class="ads-dim"><span class="lang-en">Problem-First Mindset — Define it properly</span><span class="lang-bm">Minda Masalah-Dahulu — Definisikan dengan betul</span></div>
+          <span class="ads-chevron">▼</span>
+        </div>
+        <div class="ads-body">
+          <div class="ads-prompt"><strong><span class="lang-en">Guiding question</span><span class="lang-bm">Soalan panduan</span></strong><span class="lang-en">Before jumping to solutions — what exactly is the problem? Who is affected, when does it happen, and what is the measurable impact? Use 5W1H to frame it clearly.</span><span class="lang-bm">Sebelum melompat ke penyelesaian — apakah masalah sebenar? Siapa yang terjejas, bila ia berlaku, dan apakah kesannya yang boleh diukur? Gunakan 5W1H untuk menyatakan dengan jelas.</span></div>
+          <textarea class="ads-ta" id="ta-d1" placeholder="Write your problem definition here…" oninput="act1Save('d1',this.value)"></textarea>
+        </div>
+      </div>
+
+      <div class="ads" id="ads2">
+        <div class="ads-head" onclick="adsToggle('ads2')">
+          <div class="ads-num">2</div>
+          <span class="ads-icon">📊</span>
+          <div class="ads-dim"><span class="lang-en">Evidence-Based Thinking — What do the facts say?</span><span class="lang-bm">Pemikiran Berasaskan Bukti — Apa kata fakta?</span></div>
+          <span class="ads-chevron">▼</span>
+        </div>
+        <div class="ads-body">
+          <div class="ads-prompt"><strong><span class="lang-en">Guiding question</span><span class="lang-bm">Soalan panduan</span></strong><span class="lang-en">What data, observations, or evidence would you gather to understand this problem better? What assumptions are you making that need to be tested?</span><span class="lang-bm">Apakah data, pemerhatian, atau bukti yang perlu dikumpul untuk memahami masalah ini dengan lebih baik? Apakah andaian yang anda buat yang perlu diuji?</span></div>
+          <textarea class="ads-ta" id="ta-d2" placeholder="List the evidence you would collect or already have…" oninput="act1Save('d2',this.value)"></textarea>
+        </div>
+      </div>
+
+      <div class="ads" id="ads3">
+        <div class="ads-head" onclick="adsToggle('ads3')">
+          <div class="ads-num">3</div>
+          <span class="ads-icon">💡</span>
+          <div class="ads-dim"><span class="lang-en">Creative Divergence — Generate multiple options</span><span class="lang-bm">Perbezaan Kreatif — Jana pelbagai pilihan</span></div>
+          <span class="ads-chevron">▼</span>
+        </div>
+        <div class="ads-body">
+          <div class="ads-prompt"><strong><span class="lang-en">Guiding question</span><span class="lang-bm">Soalan panduan</span></strong><span class="lang-en">Generate at least 4 possible solutions — including unexpected or unconventional ones. Do not evaluate yet. Quantity over quality at this stage.</span><span class="lang-bm">Jana sekurang-kurangnya 4 penyelesaian yang mungkin — termasuk yang tidak dijangka atau tidak konvensional. Jangan nilai dulu. Kuantiti melebihi kualiti pada peringkat ini.</span></div>
+          <textarea class="ads-ta" id="ta-d3" placeholder="Idea 1:&#10;Idea 2:&#10;Idea 3:&#10;Idea 4:" oninput="act1Save('d3',this.value)"></textarea>
+        </div>
+      </div>
+
+      <div class="ads" id="ads4">
+        <div class="ads-head" onclick="adsToggle('ads4')">
+          <div class="ads-num">4</div>
+          <span class="ads-icon">⚖️</span>
+          <div class="ads-dim"><span class="lang-en">Systematic Evaluation — Prioritise with a matrix</span><span class="lang-bm">Penilaian Sistematik — Utamakan dengan matriks</span></div>
+          <span class="ads-chevron">▼</span>
+        </div>
+        <div class="ads-body">
+          <div class="ads-prompt"><strong><span class="lang-en">Guiding question</span><span class="lang-bm">Soalan panduan</span></strong><span class="lang-en">Rate each idea from D3 on two axes: (a) Impact — how much does it solve the problem? (b) Feasibility — how easy is it to implement? Which idea lands in the HIGH IMPACT / HIGH FEASIBILITY quadrant?</span><span class="lang-bm">Nilaikan setiap idea dari D3 pada dua paksi: (a) Impak — sejauh mana ia menyelesaikan masalah? (b) Kebolehlaksanaan — sejauh mana mudah untuk dilaksanakan? Idea mana yang berada di kuadran IMPAK TINGGI / KEBOLEHLAKSANAAN TINGGI?</span></div>
+          <textarea class="ads-ta" id="ta-d4" placeholder="Evaluate your ideas here and pick the best one…" oninput="act1Save('d4',this.value)"></textarea>
+        </div>
+      </div>
+
+      <div class="ads" id="ads5">
+        <div class="ads-head" onclick="adsToggle('ads5')">
+          <div class="ads-num">5</div>
+          <span class="ads-icon">📢</span>
+          <div class="ads-dim"><span class="lang-en">Clear Communication — Frame it with SCR</span><span class="lang-bm">Komunikasi Jelas — Rangkakan dengan SCR</span></div>
+          <span class="ads-chevron">▼</span>
+        </div>
+        <div class="ads-body">
+          <div class="ads-prompt"><strong><span class="lang-en">Guiding question</span><span class="lang-bm">Soalan panduan</span></strong><span class="lang-en">Write a 3-part SCR response to present your chosen solution: <b>S</b>ituation (set the context), <b>C</b>omplication (the problem + why it matters), <b>R</b>esolution (your recommended action — lead with this).</span><span class="lang-bm">Tulis respons SCR 3 bahagian untuk membentangkan penyelesaian anda: <b>S</b>ituasi (tetapkan konteks), <b>C</b>omplikasi (masalah + mengapa penting), <b>R</b>esolusi (cadangan tindakan anda — mulakan dengan ini).</span></div>
+          <textarea class="ads-ta" id="ta-d5" style="min-height:110px;" placeholder="S — Situation:&#10;&#10;C — Complication:&#10;&#10;R — Resolution (lead with this):" oninput="act1Save('d5',this.value)"></textarea>
+        </div>
+      </div>
+
+      <div class="ads" id="ads6">
+        <div class="ads-head" onclick="adsToggle('ads6')">
+          <div class="ads-num">6</div>
+          <span class="ads-icon">🌱</span>
+          <div class="ads-dim"><span class="lang-en">Cultural Embedding — Make it stick</span><span class="lang-bm">Penyerapan Budaya — Jadikan ia kekal</span></div>
+          <span class="ads-chevron">▼</span>
+        </div>
+        <div class="ads-body">
+          <div class="ads-prompt"><strong><span class="lang-en">Guiding question</span><span class="lang-bm">Soalan panduan</span></strong><span class="lang-en">How would you ensure this solution becomes a lasting habit or system — not just a one-off fix? What would you put in place so the problem does not recur in 6 months?</span><span class="lang-bm">Bagaimana anda memastikan penyelesaian ini menjadi tabiat atau sistem yang kekal — bukan sekadar penyelesaian sekali? Apakah yang akan anda laksanakan supaya masalah tidak berulang dalam 6 bulan?</span></div>
+          <textarea class="ads-ta" id="ta-d6" placeholder="Describe the system or habit that makes this stick…" oninput="act1Save('d6',this.value)"></textarea>
+        </div>
+      </div>
+
+    </div><!-- end worksheet -->
+
+    <div class="act1-submit-row">
+      <button class="act1-submit-btn" id="act1-submit-btn" onclick="act1Submit()">📤 <span class="lang-en">Submit my responses</span><span class="lang-bm">Hantar respons saya</span></button>
+      <span class="act1-save-note" id="act1-saved-note"></span>
+    </div>
+
+  </div><!-- end card -->
+
+  
+          <div class="activity-tiers" id="activity-tiers">
+            <div class="tiers-intro">
+              <h3><span class="lang-en">🎯 Chapter 1 — Tiered Activities</span><span class="lang-bm">🎯 Bab 1 — Aktiviti Berperingkat</span></h3>
+              <p><span class="lang-en">Complete each tier to deepen your understanding. Each tier unlocks after the previous one.</span><span class="lang-bm">Lengkapkan setiap peringkat untuk memperdalam pemahaman anda. Setiap peringkat dibuka selepas yang sebelumnya.</span></p>
+            </div>
+
+            <!-- ── TIER 1: Quiz ── -->
+            <div class="activity-tier" id="tier-1">
+              <div class="tier-header" onclick="togglePanel('t1')">
+                <span class="tier-badge t1">T1</span>
+                <div class="tier-title">
+                  <strong><span class="lang-en">Knowledge Check — Quiz</span><span class="lang-bm">Semakan Pengetahuan — Kuiz</span></strong>
+                  <span class="tier-desc"><span class="lang-en">Test your understanding of key concepts</span><span class="lang-bm">Uji pemahaman anda tentang konsep utama</span></span>
+                </div>
+                <span id="t1-badge" class="tier-status-badge"></span>
+                <span class="tier-toggle">▶</span>
+              </div>
+              <div class="tier-panel" id="t1-panel" style="display:none">
+                <div class="quiz-container">
+
+            <div class="quiz-q" id="t1-q1">
+              <div class="quiz-q-num"><span class="lang-en">Question 1 of 4</span><span class="lang-bm">Soalan 1 daripada 4</span></div>
+              <div class="quiz-q-text"><span class="lang-en">Which statement BEST describes <strong>critical thinking</strong>?</span><span class="lang-bm">Pernyataan manakah yang TERBAIK menggambarkan <strong>pemikiran kritis</strong>?</span></div>
+              <div class="quiz-opts" id="t1-q1-opts">
+              <div class="quiz-opt" onclick="selectOpt('t1','q1',0)"><span class="opt-key">A</span><span class="lang-en">Quickly generating solutions under pressure without pausing to evaluate them.</span><span class="lang-bm">Menjana penyelesaian dengan cepat di bawah tekanan tanpa berhenti untuk menilainya.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q1',1)"><span class="opt-key">B</span><span class="lang-en">Following established procedures without questioning their effectiveness.</span><span class="lang-bm">Mengikut prosedur yang ditetapkan tanpa mempersoalkan keberkesanannya.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q1',2)"><span class="opt-key">C</span><span class="lang-en">Systematically evaluating evidence, assumptions, and arguments before reaching a conclusion.</span><span class="lang-bm">Menilai bukti, andaian, dan hujah secara sistematik sebelum membuat kesimpulan.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q1',3)"><span class="opt-key">D</span><span class="lang-en">Delegating complex problems to subject matter experts and accepting their verdict.</span><span class="lang-bm">Mendelegasikan masalah kompleks kepada pakar dan menerima keputusan mereka.</span></div>
+              </div>
+              <div class="quiz-feedback" id="t1-q1-fb"></div>
+            </div>
+            <div class="quiz-q" id="t1-q2">
+              <div class="quiz-q-num"><span class="lang-en">Question 2 of 4</span><span class="lang-bm">Soalan 2 daripada 4</span></div>
+              <div class="quiz-q-text"><span class="lang-en">Which scenario BEST demonstrates <strong>analytical thinking</strong>?</span><span class="lang-bm">Senario manakah yang TERBAIK menunjukkan <strong>pemikiran analitikal</strong>?</span></div>
+              <div class="quiz-opts" id="t1-q2-opts">
+              <div class="quiz-opt" onclick="selectOpt('t1','q2',0)"><span class="opt-key">A</span><span class="lang-en">A manager immediately implements the first solution suggested by the team.</span><span class="lang-bm">Seorang pengurus terus melaksanakan penyelesaian pertama yang dicadangkan oleh pasukan.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q2',1)"><span class="opt-key">B</span><span class="lang-en">An analyst questions the data source and breaks the problem into smaller components before recommending action.</span><span class="lang-bm">Seorang penganalisis mempersoalkan sumber data dan memecah masalah kepada komponen yang lebih kecil sebelum mengesyorkan tindakan.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q2',2)"><span class="opt-key">C</span><span class="lang-en">A team votes on the most popular option and proceeds.</span><span class="lang-bm">Pasukan mengundi pilihan yang paling popular dan meneruskannya.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q2',3)"><span class="opt-key">D</span><span class="lang-en">A supervisor assigns the problem to the newest team member to handle independently.</span><span class="lang-bm">Penyelia menugaskan masalah kepada ahli pasukan paling baharu untuk diselesaikan secara bebas.</span></div>
+              </div>
+              <div class="quiz-feedback" id="t1-q2-fb"></div>
+            </div>
+            <div class="quiz-q" id="t1-q3">
+              <div class="quiz-q-num"><span class="lang-en">Question 3 of 4</span><span class="lang-bm">Soalan 3 daripada 4</span></div>
+              <div class="quiz-q-text"><span class="lang-en">A service complaint has been received. What should a critical thinker do <strong>FIRST</strong>?</span><span class="lang-bm">Aduan perkhidmatan telah diterima. Apakah yang perlu dilakukan oleh pemikir kritis <strong>PERTAMA</strong>?</span></div>
+              <div class="quiz-opts" id="t1-q3-opts">
+              <div class="quiz-opt" onclick="selectOpt('t1','q3',0)"><span class="opt-key">A</span><span class="lang-en">Immediately retrain all frontline staff to prevent future complaints.</span><span class="lang-bm">Segera melatih semula semua kakitangan barisan hadapan untuk mencegah aduan masa hadapan.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q3',1)"><span class="opt-key">B</span><span class="lang-en">Assign blame to the most junior team member and issue a warning.</span><span class="lang-bm">Menyalahkan ahli pasukan paling junior dan mengeluarkan amaran.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q3',2)"><span class="opt-key">C</span><span class="lang-en">Investigate root causes by systematically asking why the problem occurred before taking action.</span><span class="lang-bm">Menyiasat punca akar dengan bertanya mengapa masalah berlaku secara sistematik sebelum mengambil tindakan.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q3',3)"><span class="opt-key">D</span><span class="lang-en">Benchmark against competitors and copy their best practice immediately.</span><span class="lang-bm">Membuat penanda aras dengan pesaing dan segera meniru amalan terbaik mereka.</span></div>
+              </div>
+              <div class="quiz-feedback" id="t1-q3-fb"></div>
+            </div>
+            <div class="quiz-q" id="t1-q4">
+              <div class="quiz-q-num"><span class="lang-en">Question 4 of 4</span><span class="lang-bm">Soalan 4 daripada 4</span></div>
+              <div class="quiz-q-text"><span class="lang-en">A report concludes that "morale is low because of heavy workload." What is the MOST <strong>critical evaluation</strong> of this conclusion?</span><span class="lang-bm">Laporan menyimpulkan bahawa "semangat rendah kerana beban kerja yang berat." Apakah <strong>penilaian paling kritis</strong> terhadap kesimpulan ini?</span></div>
+              <div class="quiz-opts" id="t1-q4-opts">
+              <div class="quiz-opt" onclick="selectOpt('t1','q4',0)"><span class="opt-key">A</span><span class="lang-en">Accept it because it was prepared by a senior manager.</span><span class="lang-bm">Terima kerana ia disediakan oleh pengurus kanan.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q4',1)"><span class="opt-key">B</span><span class="lang-en">Quickly summarize and share it with all departments.</span><span class="lang-bm">Ringkaskan dengan cepat dan kongsikan dengan semua jabatan.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q4',2)"><span class="opt-key">C</span><span class="lang-en">Question whether workload is truly the root cause — could leadership style, lack of recognition, or unclear processes be factors too?</span><span class="lang-bm">Persoalkan sama ada beban kerja benar-benar punca akar — bolehkah gaya kepimpinan, kurangnya pengiktirafan, atau proses yang tidak jelas juga menjadi faktor?</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q4',3)"><span class="opt-key">D</span><span class="lang-en">Ask a colleague to review it instead.</span><span class="lang-bm">Minta rakan sekerja untuk menyemaknya.</span></div>
+              </div>
+              <div class="quiz-feedback" id="t1-q4-fb"></div>
+            </div>
+                  <div class="quiz-actions">
+                    <button class="btn-submit" onclick="submitT1Quiz(1)" id="t1-submit-btn" disabled>
+                      <span class="lang-en">Submit Quiz</span><span class="lang-bm">Hantar Kuiz</span>
+                    </button>
+                    <div class="quiz-score-row" id="t1-score-row" style="display:none">
+                      <span id="t1-score-label"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ── TIER 2: Reorder ── -->
+            <div class="activity-tier" id="tier-2">
+              <div class="tier-header" onclick="togglePanel('t2')">
+                <span class="tier-badge t2">T2</span>
+                <div class="tier-title">
+                  <strong><span class="lang-en">Sequence Challenge — Put It in Order</span><span class="lang-bm">Cabaran Urutan — Susun Mengikut Urutan</span></strong>
+                  <span class="tier-desc"><span class="lang-en">Arrange the steps in the correct sequence</span><span class="lang-bm">Susun langkah-langkah mengikut urutan yang betul</span></span>
+                </div>
+                <span id="t2-badge" class="tier-status-badge"></span>
+                <span class="tier-toggle">▶</span>
+              </div>
+              <div class="tier-panel" id="t2-panel" style="display:none">
+                <div class="ro-container">
+                  <div class="ro-scenario">
+                    <strong><span class="lang-en">Scenario</span><span class="lang-bm">Senario</span></strong>
+                    <span class="lang-en">Staff morale in a government department has declined significantly over the past quarter. Apply the Evidence → Reasoning → Conclusion framework. The three blocks below are in the wrong order — click them in the correct sequence.</span>
+                    <span class="lang-bm">Semangat kakitangan dalam sebuah jabatan kerajaan telah menurun dengan ketara dalam suku lepas. Gunakan rangka kerja Bukti → Penaakulan → Kesimpulan. Tiga blok di bawah dalam urutan yang salah — klik mengikut urutan yang betul.</span>
+                  </div>
+                  <p class="ro-instructions"><span class="lang-en">👆 Tap each block in order: first Evidence (B), then Reasoning (C), then Conclusion (A).</span><span class="lang-bm">👆 Ketik setiap blok mengikut urutan: dahulu Bukti (B), kemudian Penaakulan (C), kemudian Kesimpulan (A).</span></p>
+                  <div class="ro-blocks" id="ro-blocks">
+              <div class="ro-block" id="ro-b0" onclick="pickBlock(0)">
+                <div class="ro-num" id="ro-n0">—</div>
+                <div>
+                  <span class="ro-label"><span class="lang-en">Block A</span><span class="lang-bm">Blok A</span></span>
+                  <span class="lang-en">"CONCLUSION: Based on the evidence and reasoning, the core issue is not workload volume itself — it is the absence of a clear escalation policy. Staff do not know what to do when overloaded, so stress accumulates silently until it surfaces as low morale."</span>
+                  <span class="lang-bm">"KESIMPULAN: Berdasarkan bukti dan penaakulan, isu teras bukan jumlah beban kerja itu sendiri — ia adalah ketiadaan polisi eskalasi yang jelas. Kakitangan tidak tahu apa yang perlu dilakukan apabila terlebih beban, jadi tekanan terkumpul secara senyap sehingga muncul sebagai semangat rendah."</span>
+                </div>
+              </div>
+              <div class="ro-block" id="ro-b1" onclick="pickBlock(1)">
+                <div class="ro-num" id="ro-n1">—</div>
+                <div>
+                  <span class="ro-label"><span class="lang-en">Block B</span><span class="lang-bm">Blok B</span></span>
+                  <span class="lang-en">"EVIDENCE: A staff survey reveals 73% feel overwhelmed. Leave requests increased 40% last quarter. Exit interviews cite 'lack of support and guidance' — not 'too much work' — as the primary reason for resignation."</span>
+                  <span class="lang-bm">"BUKTI: Tinjauan kakitangan mendedahkan 73% berasa terlebih beban. Permohonan cuti meningkat 40% suku lepas. Temu bual keluar menyebut 'kurangnya sokongan dan bimbingan' — bukan 'terlalu banyak kerja' — sebagai sebab utama perletakan jawatan."</span>
+                </div>
+              </div>
+              <div class="ro-block" id="ro-b2" onclick="pickBlock(2)">
+                <div class="ro-num" id="ro-n2">—</div>
+                <div>
+                  <span class="ro-label"><span class="lang-en">Block C</span><span class="lang-bm">Blok C</span></span>
+                  <span class="lang-en">"REASONING: Analysing the evidence reveals a pattern — units with clear SOPs and supervisor check-ins report lower stress despite similar workloads. The data points to a systemic support gap, not individual capacity issues."</span>
+                  <span class="lang-bm">"PENAAKULAN: Menganalisis bukti mendedahkan corak — unit dengan SOP yang jelas dan semakan penyelia melaporkan tekanan lebih rendah walaupun mempunyai beban kerja yang serupa. Data menunjuk kepada jurang sokongan sistemik, bukan isu kapasiti individu."</span>
+                </div>
+              </div>
+                  </div>
+                  <div class="ro-result" id="ro-result"></div>
+                  <button class="btn-reset" onclick="resetReorder()" id="ro-reset-btn" style="display:none">
+                    <span class="lang-en">↺ Try Again</span><span class="lang-bm">↺ Cuba Lagi</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- ── TIER 3: SCR Writing ── -->
+            <div class="activity-tier" id="tier-3">
+              <div class="tier-header" onclick="toggleT3Panel()">
+                <span class="tier-badge t3">T3</span>
+                <div class="tier-title">
+                  <strong><span class="lang-en">SCR Writing — Situation · Complication · Resolution</span><span class="lang-bm">Penulisan SCR — Situasi · Komplikasi · Resolusi</span></strong>
+                  <span class="tier-desc"><span class="lang-en">Write an SCR brief about applying critical thinking to identify and resolve a real workplace issue.</span><span class="lang-bm">Tulis taklimat SCR tentang menggunakan pemikiran kritis untuk mengenal pasti dan menyelesaikan isu tempat kerja yang sebenar.</span></span>
+                </div>
+                <span id="t3-badge" class="tier-status-badge"></span>
+                <span class="tier-toggle">▶</span>
+              </div>
+              <div class="tier-panel t3-panel" id="t3-panel" style="display:none">
+                <div class="t3-block">
+                  <label class="t3-label"><span class="lang-en">Select your scenario</span><span class="lang-bm">Pilih senario anda</span></label>
+                  <select class="t3-select" id="act1-topic" onchange="showScenarioHint(this.value)">
+                    <option value=""><span class="lang-en">— Choose your scenario —</span></option>
+              <option value="1">The Office Pantry Problem / Masalah Pantri Pejabat</option>
+              <option value="2">The Never-Ending WhatsApp Group / Kumpulan WhatsApp Tidak Berkesudahan</option>
+              <option value="3">The 15-Minute Lunch Break / Waktu Makan Tengah Hari 15 Minit</option>
+              <option value="4">The Parking Puzzle / Teka-teki Tempat Letak Kereta</option>
+              <option value="5">The Rainy-Day Event / Acara Hari Hujan</option>
+              <option value="6">The Empty Seminar Room / Bilik Seminar Kosong</option>
+              <option value="7">The Low-Participation Programme / Program Penyertaan Rendah</option>
+              <option value="8">The SPM Paper Leak Issue / Isu Bocor Kertas SPM</option>
+              <option value="9">The Viral WhatsApp Message / Mesej WhatsApp Viral</option>
+              <option value="10">The Two-Hour Meeting / Mesyuarat Dua Jam</option>
+                  </select>
+                  <div class="t3-hint" id="act1-sc-hint" style="display:none"></div>
+                </div>
+                <div class="t3-block">
+                  <label class="t3-label"><span class="lang-en">Your role / position</span><span class="lang-bm">Peranan / jawatan anda</span></label>
+                  <input type="text" class="t3-input" id="act1-role" placeholder="e.g. Unit Head / Ketua Unit">
+                </div>
+                <div class="t3-block">
+                  <label class="t3-label">📍 <strong><span class="lang-en">S — Situation</span><span class="lang-bm">S — Situasi</span></strong><br>
+                    <small><span class="lang-en">Set the context. What is the background? Who is involved? (40–60 words)</span><span class="lang-bm">Tetapkan konteks. Apakah latar belakangnya? Siapa yang terlibat? (40–60 patah perkataan)</span></small>
+                  </label>
+                  <textarea class="t3-textarea" id="act1-s" rows="4" oninput="updateCount('act1-s','act1-s-count',40,60)" placeholder="Describe the situation..."></textarea>
+                  <div class="t3-count" id="act1-s-count">0 / 40–60 words</div>
+                </div>
+                <div class="t3-block">
+                  <label class="t3-label">⚡ <strong><span class="lang-en">C — Complication</span><span class="lang-bm">C — Komplikasi</span></strong><br>
+                    <small><span class="lang-en">What is the problem or challenge? What makes it urgent or significant? (40–60 words)</span><span class="lang-bm">Apakah masalah atau cabarannya? Apakah yang menjadikannya mendesak atau signifikan? (40–60 patah perkataan)</span></small>
+                  </label>
+                  <textarea class="t3-textarea" id="act1-c" rows="4" oninput="updateCount('act1-c','act1-c-count',40,60)" placeholder="Describe the complication..."></textarea>
+                  <div class="t3-count" id="act1-c-count">0 / 40–60 words</div>
+                </div>
+                <div class="t3-block">
+                  <label class="t3-label">✅ <strong><span class="lang-en">R — Resolution</span><span class="lang-bm">R — Resolusi</span></strong><br>
+                    <small><span class="lang-en">What is your proposed solution or action plan? How does it address the complication? (40–60 words)</span><span class="lang-bm">Apakah cadangan penyelesaian atau pelan tindakan anda? Bagaimana ia menangani komplikasi? (40–60 patah perkataan)</span></small>
+                  </label>
+                  <textarea class="t3-textarea" id="act1-r" rows="4" oninput="updateCount('act1-r','act1-r-count',40,60)" placeholder="Describe the resolution..."></textarea>
+                  <div class="t3-count" id="act1-r-count">0 / 40–60 words</div>
+                </div>
+                <button class="btn-submit t3-submit" id="act1-submit-btn" onclick="submitActivity1()">
+                  <span class="lang-en">Submit SCR Brief</span><span class="lang-bm">Hantar Taklimat SCR</span>
+                </button>
+                <div class="act-success" id="act1-success" style="display:none">
+                  <span class="lang-en">✅ Your SCR brief has been submitted!</span><span class="lang-bm">✅ Taklimat SCR anda telah dihantar!</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- ── TIER 4: Slide Planning ── -->
+            <div class="activity-tier" id="tier-4">
+              <div class="tier-header" onclick="togglePanel('t4')">
+                <span class="tier-badge t4">T4</span>
+                <div class="tier-title">
+                  <strong><span class="lang-en">Slide Planning — Present Your Solution</span><span class="lang-bm">Perancangan Slaid — Bentangkan Penyelesaian Anda</span></strong>
+                  <span class="tier-desc"><span class="lang-en">Design a 3-slide deck presenting your critical thinking analysis and recommended action.</span><span class="lang-bm">Reka set slaid 3 slaid membentangkan analisis pemikiran kritis dan tindakan yang disyorkan.</span></span>
+                </div>
+                <span id="t4-badge" class="tier-status-badge"></span>
+                <span class="tier-toggle">▶</span>
+              </div>
+              <div class="tier-panel" id="t4-panel" style="display:none">
+                <div class="t4-container">
+                  <p class="t4-intro"><span class="lang-en">Plan a 3-slide deck to present your analysis and recommendation. Think about what each slide should communicate.</span><span class="lang-bm">Rancang set slaid 3 slaid untuk membentangkan analisis dan cadangan anda. Fikirkan apa yang perlu dikomunikasikan oleh setiap slaid.</span></p>
+                  <div class="t4-slides">
+                    <div class="t4-slide">
+                      <div class="t4-slide-num"><span class="lang-en">Slide 1 — The Problem</span><span class="lang-bm">Slaid 1 — Masalah</span></div>
+                      <label class="t4-label"><span class="lang-en">What situation or problem will you present? What is the evidence?</span><span class="lang-bm">Situasi atau masalah apakah yang akan anda bentangkan? Apakah buktnya?</span></label>
+                      <textarea class="t4-textarea" id="act1-t4-s" rows="3" oninput="updateCount('act1-t4-s','act1-t4-s-count',20,50)" placeholder="Slide 1 key points..."></textarea>
+                      <div class="t3-count" id="act1-t4-s-count">0 / 20–50 words</div>
+                    </div>
+                    <div class="t4-slide">
+                      <div class="t4-slide-num"><span class="lang-en">Slide 2 — The Analysis</span><span class="lang-bm">Slaid 2 — Analisis</span></div>
+                      <label class="t4-label"><span class="lang-en">What is the core complication or root cause? What insight does your analysis reveal?</span><span class="lang-bm">Apakah komplikasi teras atau punca akar? Apakah pandangan yang didedahkan oleh analisis anda?</span></label>
+                      <textarea class="t4-textarea" id="act1-t4-c" rows="3" oninput="updateCount('act1-t4-c','act1-t4-c-count',20,50)" placeholder="Slide 2 key points..."></textarea>
+                      <div class="t3-count" id="act1-t4-c-count">0 / 20–50 words</div>
+                    </div>
+                    <div class="t4-slide">
+                      <div class="t4-slide-num"><span class="lang-en">Slide 3 — The Recommendation</span><span class="lang-bm">Slaid 3 — Cadangan</span></div>
+                      <label class="t4-label"><span class="lang-en">What action do you recommend? What is the expected outcome or next step?</span><span class="lang-bm">Tindakan apa yang anda syorkan? Apakah hasil yang dijangkakan atau langkah seterusnya?</span></label>
+                      <textarea class="t4-textarea" id="act1-t4-r" rows="3" oninput="updateCount('act1-t4-r','act1-t4-r-count',20,50)" placeholder="Slide 3 key points..."></textarea>
+                      <div class="t3-count" id="act1-t4-r-count">0 / 20–50 words</div>
+                    </div>
+                  </div>
+                  <div class="t4-ask-block">
+                    <label class="t4-label"><span class="lang-en">What is the ONE ask you would make to your audience?</span><span class="lang-bm">Apakah SATU permintaan yang anda ingin buat kepada audiens anda?</span></label>
+                    <input type="text" class="t3-input" id="act1-t4-ask" placeholder="e.g. Approve the budget / Luluskan bajet">
+                  </div>
+                  <button class="btn-submit t4-submit" onclick="submitT4(1)">
+                    <span class="lang-en">Submit Slide Plan</span><span class="lang-bm">Hantar Pelan Slaid</span>
+                  </button>
+                  <div class="act-success" id="t4-success" style="display:none">
+                    <span class="lang-en">✅ Your slide plan has been saved!</span><span class="lang-bm">✅ Pelan slaid anda telah disimpan!</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- ═══ END TIER ACTIVITIES ═══ -->
+<div class="ch-nav">
+    <div class="ch-complete-wrap">
+      <button class="ch-complete-btn" id="cc-1" onclick="markComplete('1')"><span class="lang-en">✓ Mark Chapter 1 as Read</span><span class="lang-bm">✓ Tandakan Bab 1 Selesai Dibaca</span></button>
+    </div>
+    <button class="cta alt" style="color:var(--navy);border-color:#dce4ee;" onclick="switchChapter('home')"><span class="lang-en">← All Chapters</span><span class="lang-bm">← Semua Bab</span></button>
+    <button class="cta primary" onclick="switchChapter('2')"><span class="lang-en">Chapter 2: Defining the Problem →</span><span class="lang-bm">Bab 2: Mendefinisikan Masalah →</span></button>
+  </div><!-- end ch-nav -->
+  </div><!-- end .chapter -->
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-brand-block">
+      <div class="fb-tagline"><span class="lang-en">See · Think · Explore · Marvel</span><span class="lang-bm">Lihat · Fikir · Terokai · Kagum</span></div>
+      <div class="fb-name">UMPSA STEM Lab</div>
+    </div>
+    <div class="f-meta">
+      <span>© 2026 Nurul Hazlina Noordin · UMPSA STEM Lab Engineering Education Initiative</span>
+      <a href="https://ee.ump.edu.my/hazlina/#portfolio" target="_blank" rel="noopener" class="f-icon-btn" title="Website">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </a>
+      <a href="mailto:hazlina@umpsa.edu.my" class="f-icon-btn" title="Email">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 4 10 9 10-9"/></svg>
+      </a>
+    </div>
+    <nav class="f-links" aria-label="Footer navigation">
+      <a href="index.html"><span class="lang-en">Home</span><span class="lang-bm">Utama</span></a>
+      <a href="chapter-1.html"><span class="lang-en">Chapter 1</span><span class="lang-bm">Bab 1</span></a>
+      <a href="chapter-2.html"><span class="lang-en">Chapter 2</span><span class="lang-bm">Bab 2</span></a>
+      <a href="chapter-3.html"><span class="lang-en">Chapter 3</span><span class="lang-bm">Bab 3</span></a>
+      <a href="chapter-4.html"><span class="lang-en">Chapter 4</span><span class="lang-bm">Bab 4</span></a>
+      <a href="chapter-5.html"><span class="lang-en">Chapter 5</span><span class="lang-bm">Bab 5</span></a>
+      <a href="chapter-6.html"><span class="lang-en">Chapter 6</span><span class="lang-bm">Bab 6</span></a>
+      <a href="chapter-7.html"><span class="lang-en">Chapter 7</span><span class="lang-bm">Bab 7</span></a>
+    </nav>
+    <hr class="f-divider">
+    <p class="f-bottom">UMPSA STEM Lab Engineering Education Initiative · Thinking Smart Workshop</p>
+  </div>
+</footer>
+
+<script>const THIS_CHAPTER = '1';</script>
+<script>
+// ── Activity 1 — Scenario Worksheet ──────────────────────────────
+const ACT1_SCENARIOS = [
+  {
+    title: "The Office Pantry Problem",
+    body: "Coffee, tea and snacks keep running out before lunchtime. Some staff take more than their share, while others hardly get any.",
+    q: "How can we make the pantry fair and convenient for everyone without increasing the budget?"
+  },
+  {
+    title: "The Never-Ending WhatsApp Group",
+    body: "Important announcements are buried among hundreds of messages, forwarded videos and unrelated conversations.",
+    q: "How can we make communication more effective without creating another group?"
+  },
+  {
+    title: "The 15-Minute Lunch Break",
+    body: "Everyone wants to buy lunch at the same time. The queue is long, food runs out quickly and people return late.",
+    q: "How can we improve the lunch experience without adding more staff or facilities?"
+  },
+  {
+    title: "The Parking Puzzle",
+    body: "Staff and students complain about limited parking. Some parking spaces remain occupied for hours, while others struggle to find a space.",
+    q: "How can we make campus parking more efficient without building a new car park?"
+  },
+  {
+    title: "The Rainy-Day Event",
+    body: "Your team has organised an outdoor campus event for 100 participants. On the event day, it rains heavily.",
+    q: "How can we save the event and still give participants a good experience?"
+  },
+  {
+    title: "The Empty Seminar Room",
+    body: "A seminar room is booked for several hours, but sometimes nobody uses it. Meanwhile, other groups cannot find available rooms.",
+    q: "How can we improve room utilisation without making the booking process complicated?"
+  },
+  {
+    title: "The Low-Participation Programme",
+    body: "Your division organises an interesting programme, but only a small number of people register.",
+    q: "How can we increase participation without spending more money on promotion?"
+  },
+  {
+    title: "The SPM Paper Leak Issue",
+    body: "Following reports of an alleged examination paper leak, students and parents are worried, and unverified information is circulating online.",
+    q: "How should the relevant education authorities communicate, protect examination fairness and rebuild public confidence?"
+  },
+  {
+    title: "The Viral WhatsApp Message",
+    body: "A message claiming that a university or government agency has introduced a new policy goes viral. People start forwarding it before its authenticity is confirmed.",
+    q: "How can we respond quickly, verify information and prevent unnecessary panic?"
+  },
+  {
+    title: "The Two-Hour Meeting",
+    body: "A meeting scheduled for 30 minutes regularly takes two hours. Some people dominate the discussion, while others remain silent.",
+    q: "How can we make meetings shorter, more productive and inclusive?"
+  }
+];
+
+function act1Init() {
+  // Load saved scenario index or pick a new one
+  let idx = parseInt(localStorage.getItem('act1_sc_idx'));
+  if (isNaN(idx) || idx < 0 || idx >= ACT1_SCENARIOS.length) {
+    idx = Math.floor(Math.random() * ACT1_SCENARIOS.length);
+    localStorage.setItem('act1_sc_idx', idx);
+  }
+  act1Render(idx);
+
+  // Restore saved textarea values
+  ['d1','d2','d3','d4','d5','d6'].forEach(k => {
+    const v = localStorage.getItem('act1_' + k);
+    if (v) { const el = document.getElementById('ta-' + k); if (el) el.value = v; }
+  });
+
+  // Open first dimension by default
+  document.getElementById('ads1').classList.add('open');
+}
+
+// 10 vivid, distinct colors — one per scenario (visible from across a room)
+const ACT1_COLORS = [
+  '#A93226', // 1 Crimson red
+  '#1A5276', // 2 Deep blue
+  '#1E8449', // 3 Forest green
+  '#7D3C98', // 4 Purple
+  '#0E7975', // 5 Dark teal
+  '#C97119', // 6 Amber orange
+  '#1A237E', // 7 Indigo
+  '#A63062', // 8 Magenta/berry
+  '#5D6D7E', // 9 Steel blue-grey
+  '#186A3B', // 10 Deep emerald
+];
+// Badge accent colors (lighter, to stand out against the dark backgrounds)
+const ACT1_BADGE_COLORS = [
+  '#E74C3C','#2E86C1','#27AE60','#A569BD',
+  '#17A589','#F0A500','#5C6BC0','#E91E8C',
+  '#85929E','#1ABC9C'
+];
+
+function act1Render(idx) {
+  const sc = ACT1_SCENARIOS[idx];
+  document.getElementById('act1-sc-num').textContent = 'Scenario ' + (idx + 1) + ' of ' + ACT1_SCENARIOS.length;
+  document.getElementById('act1-sc-title').textContent = (idx + 1) + '. ' + sc.title;
+  document.getElementById('act1-sc-body').textContent = sc.body;
+  document.getElementById('act1-sc-q').textContent = sc.q;
+  // Save scenario title so later chapters can reference it
+  localStorage.setItem('act1_sc_title', sc.title);
+  // Apply per-scenario color
+  const card = document.getElementById('act1-sc');
+  if (card) card.style.background = ACT1_COLORS[idx] || 'var(--navy)';
+  const badge = document.querySelector('.act1-sc-badge');
+  if (badge) badge.style.background = ACT1_BADGE_COLORS[idx] || 'var(--gold)';
+}
+
+function act1Shuffle() {
+  // Clear saved answers when reshuffling
+  ['d1','d2','d3','d4','d5','d6'].forEach(k => {
+    localStorage.removeItem('act1_' + k);
+    const el = document.getElementById('ta-' + k);
+    if (el) el.value = '';
+  });
+  document.getElementById('act1-saved-note').textContent = '';
+  const idx = Math.floor(Math.random() * ACT1_SCENARIOS.length);
+  localStorage.setItem('act1_sc_idx', idx);
+  act1Render(idx);
+}
+
+function act1Save(key, val) {
+  localStorage.setItem('act1_' + key, val);
+}
+
+function act1SaveAll() {
+  ['d1','d2','d3','d4','d5','d6'].forEach(k => {
+    const el = document.getElementById('ta-' + k);
+    if (el) localStorage.setItem('act1_' + k, el.value);
+  });
+  const note = document.getElementById('act1-saved-note');
+  note.textContent = '✓ Saved to this device';
+  setTimeout(() => { note.textContent = ''; }, 3000);
+}
+
+function act1Submit() {
+  // First save all locally
+  act1SaveAll();
+
+  const btn  = document.getElementById('act1-submit-btn');
+  const note = document.getElementById('act1-saved-note');
+  const idx  = parseInt(localStorage.getItem('act1_sc_idx') || '0');
+  const sc   = ACT1_SCENARIOS[idx] || {};
+
+  // Gather participant profile from registration
+  let participant = {};
+  try { participant = JSON.parse(localStorage.getItem('ts_workshop_participant') || '{}'); } catch(e) {}
+
+  // Gather all 6 dimension answers
+  const answers = {};
+  ['d1','d2','d3','d4','d5','d6'].forEach(k => {
+    const el = document.getElementById('ta-' + k);
+    answers[k] = el ? el.value.trim() : '';
+  });
+
+  const payload = {
+    event:          'ch1_act1_submit',
+    chapter:        '1',
+    timestamp:      new Date().toISOString(),
+    // Participant
+    name:           participant.name        || '',
+    staff_id:       participant.staff_id    || '',
+    email:          participant.email       || '',
+    gender:         participant.gender      || '',
+    institution:    participant.institution || '',
+    department:     participant.department  || '',
+    // Scenario
+    scenario_num:   idx + 1,
+    scenario_title: sc.title || '',
+    scenario_body:  sc.body  || '',
+    scenario_q:     sc.q     || '',
+    // Dimension responses
+    d1_clarity:         answers.d1,
+    d2_evidence:        answers.d2,
+    d3_reasoning:       answers.d3,
+    d4_implication:     answers.d4,
+    d5_perspective:     answers.d5,
+    d6_embedding:       answers.d6
+  };
+
+  // Store submission record locally
+  localStorage.setItem('act1_submitted', JSON.stringify({ timestamp: payload.timestamp, scenario_num: payload.scenario_num }));
+
+  // POST to GAS (graceful fallback if URL not yet configured)
+  if (typeof GAS_URL !== 'undefined' && GAS_URL.startsWith('https://')) {
+    btn.disabled = true;
+    btn.innerHTML = '⏳ <span>Submitting…</span>';
+    try {
+      fetch(GAS_URL, { method:'POST', mode:'no-cors',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify(payload)
+      }).then(() => {
+        btn.disabled = false;
+        btn.innerHTML = '✅ <span class="lang-en">Submitted!</span><span class="lang-bm">Dihantar!</span>';
+        note.textContent = '✓ Responses submitted to facilitator';
+        setTimeout(() => {
+          btn.innerHTML = '📤 <span class="lang-en">Submit responses</span><span class="lang-bm">Hantar respons</span>';
+          note.textContent = '';
+        }, 5000);
+      }).catch(() => {
+        btn.disabled = false;
+        btn.innerHTML = '📤 <span class="lang-en">Submit responses</span><span class="lang-bm">Hantar respons</span>';
+        note.textContent = '⚠ Could not reach server — responses saved locally';
+        setTimeout(() => { note.textContent = ''; }, 4000);
+      });
+    } catch(e) {
+      btn.disabled = false;
+      note.textContent = '⚠ Submission error — responses saved locally';
+      setTimeout(() => { note.textContent = ''; }, 4000);
+    }
+  } else {
+    // GAS not yet configured — just confirm local save
+    note.textContent = '💾 Saved locally (submission enabled after GAS setup)';
+    setTimeout(() => { note.textContent = ''; }, 4000);
+  }
+}
+
+function adsToggle(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+// Run on load
+document.addEventListener('DOMContentLoaded', act1Init);
+
+  // ═══ TIER ACTIVITIES — CH1 ═══════════════════════════════════════════
+  (function() {
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbxpVhFHKNlaEeFlPo7TC5X2EOjXA0oGrLJGRXVwTjqU0242rpFjonT0QgIzOnQ9cU7s/exec';
+    function tsPost(payload) {
+      const p = JSON.parse(localStorage.getItem('ts_workshop_participant') || '{}');
+      fetch(GAS_URL, {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.assign({ staff_id: p.staff_id, name: p.name, department: p.department, timestamp: new Date().toISOString() }, payload))
+      }).catch(()=>{});
+    }
+
+    // ── T1 Quiz ──
+    const T1_ANSWERS = {q1:2, q2:1, q3:2, q4:2};
+    const T1_FEEDBACK_EN = [{ ok:'Correct! Critical thinking involves disciplined evaluation of evidence and assumptions — not speed or popularity.', err:'Not quite. Critical thinking is systematic evaluation of evidence and assumptions (C) — not quick responses, group consensus, or simply delegating.' }, { ok:'Correct! Questioning data and assumptions before acting is analytical thinking — breaking the problem into components.', err:'Not quite. Questioning data and assumptions to break the problem into components is analytical thinking (B).' }, { ok:'Correct! Investigating root causes before acting is the hallmark of critical thinking.', err:'Not quite. Jumping to action, blaming, or benchmarking alone skips the critical step — identifying root causes first (C).' }, { ok:'Correct! Questioning a conclusion\'s context and completeness is the highest critical thinking move.', err:'Not quite. Option C questions the validity of a conclusion by identifying missing context — that is critical evaluation at its best.' }];
+    const T1_FEEDBACK_BM = [{ ok:'Betul! Pemikiran kritis melibatkan penilaian bukti dan andaian secara berdisiplin — bukan kelajuan atau populariti.', err:'Belum tepat. Pemikiran kritis ialah penilaian sistematik bukti dan andaian (C) — bukan tindak balas pantas, konsensus kumpulan, atau mendelegasikan.' }, { ok:'Betul! Mempersoalkan data dan andaian sebelum bertindak ialah pemikiran analitikal — memecah masalah kepada komponen.', err:'Belum tepat. Mempersoalkan data dan andaian untuk memecah masalah kepada komponen ialah pemikiran analitikal (B).' }, { ok:'Betul! Menyiasat punca akar sebelum bertindak adalah ciri khas pemikiran kritis.', err:'Belum tepat. Terus bertindak, menyalahkan, atau hanya membuat penanda aras melangkau langkah kritikal — mengenal pasti punca akar dahulu (C).' }, { ok:'Betul! Mempersoalkan konteks dan kelengkapan kesimpulan adalah langkah pemikiran kritis tertinggi.', err:'Belum tepat. Pilihan C mempersoalkan kesahihan kesimpulan dengan mengenal pasti konteks yang hilang — itulah penilaian kritis yang terbaik.' }];
+    const NUM_Q = 4;
+    let t1Selections = {};
+    let t1Submitted = false;
+    const getLang = () => document.documentElement.lang || localStorage.getItem('ts_lang') || 'en';
+
+    window.selectOpt = function(tier, qid, idx) {
+      if (tier !== 't1' || t1Submitted) return;
+      t1Selections[qid] = idx;
+      const opts = document.querySelectorAll('#t1-' + qid + '-opts .quiz-opt');
+      opts.forEach((el, i) => {
+        el.classList.toggle('selected', i === idx);
+      });
+      document.getElementById('t1-submit-btn').disabled = Object.keys(t1Selections).length < NUM_Q;
+    };
+
+    window.submitT1Quiz = function(chNum) {
+      if (t1Submitted) return;
+      t1Submitted = true;
+      document.getElementById('t1-submit-btn').disabled = true;
+      let score = 0;
+      const lang = getLang();
+      for (let i = 1; i <= NUM_Q; i++) {
+        const qid = 'q' + i;
+        const sel = t1Selections[qid];
+        const correct = T1_ANSWERS[qid];
+        const isOk = sel === correct;
+        if (isOk) score++;
+        const fb = document.getElementById('t1-' + qid + '-fb');
+        const fbData = lang === 'bm' ? T1_FEEDBACK_BM[i-1] : T1_FEEDBACK_EN[i-1];
+        fb.innerHTML = isOk
+          ? '<span class="fb-ok">✅ ' + fbData.ok + '</span>'
+          : '<span class="fb-err">❌ ' + fbData.err + '</span>';
+        fb.style.display = 'block';
+        const opts = document.querySelectorAll('#t1-' + qid + '-opts .quiz-opt');
+        opts.forEach((el, i2) => {
+          if (i2 === correct) el.classList.add('correct');
+          else if (i2 === sel && sel !== correct) el.classList.add('wrong');
+        });
+      }
+      const pct = Math.round(score / NUM_Q * 100);
+      const scoreRow = document.getElementById('t1-score-row');
+      scoreRow.style.display = 'block';
+      scoreRow.innerHTML = lang === 'bm'
+        ? '<span class="score-' + (pct >= 75 ? 'good' : 'low') + '">📊 ' + score + '/' + NUM_Q + ' betul (' + pct + '%)</span>'
+        : '<span class="score-' + (pct >= 75 ? 'good' : 'low') + '">📊 ' + score + '/' + NUM_Q + ' correct (' + pct + '%)</span>';
+      const badge = document.getElementById('t1-badge');
+      badge.textContent = pct >= 75 ? '✅ Done' : '⚠️ ' + pct + '%';
+      badge.className = 'tier-status-badge ' + (pct >= 75 ? 'done' : 'partial');
+      tsPost({ event: 'act1_t1', chapter: '1', t1_score: score, t1_pct: pct, t1_done: true });
+    };
+
+    // ── T2 Reorder ──
+    const RO_CORRECT = [1, 2, 0];
+    let roOrder = [];
+    let roLocked = false;
+
+    window.pickBlock = function(idx) {
+      if (roLocked) return;
+      const block = document.getElementById('ro-b' + idx);
+      if (block.classList.contains('selected') || block.classList.contains('placed')) return;
+      roOrder.push(idx);
+      const num = document.getElementById('ro-n' + idx);
+      num.textContent = roOrder.length;
+      block.classList.add('placed');
+      if (roOrder.length === RO_CORRECT.length) checkReorder();
+    };
+
+    function checkReorder() {
+      roLocked = true;
+      const lang = getLang();
+      const isOk = roOrder.every((v, i) => v === RO_CORRECT[i]);
+      const result = document.getElementById('ro-result');
+      if (isOk) {
+        result.innerHTML = '<span class="ro-ok">✅ ' + (lang === 'bm' ? 'Betul! Urutan tepat.' : 'Correct! Perfect sequence.') + '</span>';
+        result.className = 'ro-result ok';
+        const badge = document.getElementById('t2-badge');
+        badge.textContent = '✅ Done';
+        badge.className = 'tier-status-badge done';
+        document.getElementById('ro-reset-btn').style.display = 'none';
+        tsPost({ event: 'act1_t2', chapter: '1', t2_done: true, t2_order: roOrder.join(',') });
+      } else {
+        result.innerHTML = '<span class="ro-err">❌ ' + (lang === 'bm' ? 'Urutan tidak tepat. Cuba lagi.' : 'Sequence incorrect. Try again.') + '</span>';
+        result.className = 'ro-result err';
+        document.getElementById('ro-reset-btn').style.display = 'inline-block';
+        const badge = document.getElementById('t2-badge');
+        badge.textContent = '⚠️';
+        badge.className = 'tier-status-badge partial';
+      }
+    }
+
+    window.resetReorder = function() {
+      roOrder = [];
+      roLocked = false;
+      const n_blocks = RO_CORRECT.length;
+      for (let i = 0; i < n_blocks; i++) {
+        const block = document.getElementById('ro-b' + i);
+        block.classList.remove('placed','selected');
+        document.getElementById('ro-n' + i).textContent = '—';
+      }
+      document.getElementById('ro-result').innerHTML = '';
+      document.getElementById('ro-result').className = 'ro-result';
+      document.getElementById('ro-reset-btn').style.display = 'none';
+    };
+
+    // ── Tier panel toggles ──
+    window.togglePanel = function(tier) {
+      const panel = document.getElementById(tier + '-panel');
+      const toggle = document.querySelector('#tier-' + (tier==='t1'?1:tier==='t2'?2:4) + ' .tier-toggle');
+      if (!panel) return;
+      const open = panel.style.display !== 'none';
+      panel.style.display = open ? 'none' : 'block';
+      if (toggle) toggle.textContent = open ? '▶' : '▼';
+    };
+
+    window.toggleT3Panel = function() {
+      const panel = document.getElementById('t3-panel');
+      const toggle = document.querySelector('#tier-3 .tier-toggle');
+      if (!panel) return;
+      const open = panel.style.display !== 'none';
+      panel.style.display = open ? 'none' : 'block';
+      if (toggle) toggle.textContent = open ? '▶' : '▼';
+    };
+
+    // ── Scenario hints ──
+    const SCENARIO_HINTS = {
+  '1': { en: 'Canteen is meant to be a shared relaxation space. What policies, times, or behaviours are creating conflict?', bm: 'Pantri dimaksudkan sebagai ruang santai bersama. Polisi, waktu, atau tingkah laku apakah yang mewujudkan konflik?' },
+  '2': { en: 'What is the purpose of a work WhatsApp group? When does it stop serving that purpose?', bm: 'Apakah tujuan kumpulan WhatsApp kerja? Bilakah ia berhenti memenuhi tujuan tersebut?' },
+  '3': { en: 'Is 15 minutes actually enough for a proper break? What systemic factors are behind this constraint?', bm: 'Adakah 15 minit benar-benar cukup untuk rehat yang baik? Apakah faktor sistemik di sebalik kekangan ini?' },
+  '4': { en: 'How do people decide who deserves a parking spot? What is the actual demand vs supply?', bm: 'Bagaimana orang memutuskan siapa yang layak mendapat tempat letak kereta? Apakah permintaan sebenar berbanding bekalan?' },
+  '5': { en: 'What would a \'successful\' rainy-day event look like? What can be planned vs adapted in real time?', bm: 'Bagaimana rupa \'acara hari hujan yang berjaya\'? Apa yang boleh dirancang berbanding disesuaikan dalam masa nyata?' },
+  '6': { en: 'Why is the room empty? Is it a promotion problem, a relevance problem, or something else?', bm: 'Mengapa bilik itu kosong? Adakah masalah promosi, masalah relevansi, atau sesuatu yang lain?' },
+  '7': { en: 'Who should be participating and why aren\'t they? Is the barrier awareness, timing, relevance, or motivation?', bm: 'Siapa yang sepatutnya menyertai dan mengapa mereka tidak hadir? Adakah halangnya kesedaran, masa, relevansi, atau motivasi?' },
+  '8': { en: 'How does misinformation spread? What structures help contain it quickly and credibly?', bm: 'Bagaimana maklumat salah tersebar? Struktur apakah yang membantu mengekangnya dengan cepat dan boleh dipercayai?' },
+  '9': { en: 'What makes a message \'go viral\'? What are the responsibilities of a civil servant when this happens?', bm: 'Apakah yang menjadikan mesej \'viral\'? Apakah tanggungjawab penjawat awam apabila ini berlaku?' },
+  '10': { en: 'What would a \'necessary\' 2-hour meeting look like? What makes meetings expand beyond what\'s needed?', bm: 'Bagaimana rupa mesyuarat 2 jam yang \'perlu\'? Apakah yang menyebabkan mesyuarat mengembang melebihi keperluan?' }
+};
+    window.showScenarioHint = function(val) {
+      const hintDiv = document.getElementById('act1-sc-hint');
+      if (!hintDiv) return;
+      if (!val || !SCENARIO_HINTS[val]) { hintDiv.style.display='none'; return; }
+      const lang = getLang();
+      const hint = SCENARIO_HINTS[val];
+      hintDiv.innerHTML = '💡 ' + (lang==='bm' ? hint.bm : hint.en);
+      hintDiv.style.display = 'block';
+    };
+
+    // ── Word counter ──
+    window.updateCount = function(textId, countId, min, max) {
+      const ta = document.getElementById(textId);
+      const cd = document.getElementById(countId);
+      if (!ta || !cd) return;
+      const words = ta.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+      let cls = '';
+      if (words < min) cls = 'count-low';
+      else if (words > max) cls = 'count-over';
+      else cls = 'count-ok';
+      cd.textContent = words + ' / ' + min + '–' + max + ' words';
+      cd.className = 't3-count ' + cls;
+    };
+
+    // ── T3 Submit ──
+    window.submitActivity1 = function() {
+      const topic = document.getElementById('act1-topic').value;
+      const role  = document.getElementById('act1-role').value.trim();
+      const s     = document.getElementById('act1-s').value.trim();
+      const c     = document.getElementById('act1-c').value.trim();
+      const r     = document.getElementById('act1-r').value.trim();
+      if (!topic || !role || !s || !c || !r) {
+        const lang = getLang();
+        alert(lang === 'bm' ? 'Sila lengkapkan semua medan.' : 'Please complete all fields.');
+        return;
+      }
+      const btn = document.getElementById('act1-submit-btn');
+      btn.disabled = true;
+      tsPost({ event: 'activity_submit', chapter: '1', scenario: topic, role: role, t3_situation: s, t3_complication: c, t3_resolution: r, t3_done: true });
+      document.getElementById('act1-success').style.display = 'block';
+      const badge = document.getElementById('t3-badge');
+      badge.textContent = '✅ Done';
+      badge.className = 'tier-status-badge done';
+    };
+
+    // ── T4 Submit ──
+    window.submitT4 = function(chNum) {
+      const s   = document.getElementById('act' + chNum + '-t4-s').value.trim();
+      const c   = document.getElementById('act' + chNum + '-t4-c').value.trim();
+      const r   = document.getElementById('act' + chNum + '-t4-r').value.trim();
+      const ask = document.getElementById('act' + chNum + '-t4-ask').value.trim();
+      if (!s || !c || !r) {
+        const lang = getLang();
+        alert(lang === 'bm' ? 'Sila lengkapkan ketiga-tiga slaid.' : 'Please complete all three slides.');
+        return;
+      }
+      tsPost({ event: 'act' + chNum + '_t4', chapter: String(chNum), t4_situation: s, t4_complication: c, t4_resolution: r, t4_ask: ask, t4_done: true });
+      document.getElementById('t4-success').style.display = 'block';
+      const badge = document.getElementById('t4-badge');
+      badge.textContent = '✅ Done';
+      badge.className = 'tier-status-badge done';
+    };
+
+    // Auto-populate T3 scenario from Ch1 localStorage if available
+    (function() {
+      const saved = localStorage.getItem('act1_sc_title');
+      if (saved) {
+        const sel = document.getElementById('act1-topic');
+        if (sel) {
+          for (let i = 0; i < sel.options.length; i++) {
+            if (sel.options[i].text.startsWith(saved.split('/')[0].trim())) {
+              sel.selectedIndex = i;
+              showScenarioHint(sel.value);
+              break;
+            }
+          }
+        }
+      }
+    })();
+  })();
+  // ═══ END TIER ACTIVITIES — CH1 ═══════════════════════════════════════
+
+</script>
+<script src="shared.js"></script>
+</body>
+</html>

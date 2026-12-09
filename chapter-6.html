@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 6: Communicating Solutions | Thinking Smart Workshop</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23D4870A'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='14' font-weight='900' fill='%23fff' font-family='Arial'%3ETS%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#1E3A5F;--gold:#D4870A;--gold-lt:#F5A623;--white:#FFFFFF;
+  --lbg:#F4F7FB;--blue:#2563AB;--txt:#1A2340;--grey:#5A6472;
+  --grn:#1B7A3B;--red:#C0392B;--pur:#6B3FA0;--teal:#0D9488;
+  --radius:10px;--shadow:0 2px 16px rgba(30,58,95,.10);
+  --nav-h:52px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--lbg);color:var(--txt);}
+.tagline-strip{display:flex;height:40px;overflow:hidden;}
+.ts-chevron{flex:1;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#fff;position:relative;}
+.ts-chevron:not(:last-child)::after{content:'';position:absolute;right:-18px;top:0;width:0;height:0;border-top:20px solid transparent;border-bottom:20px solid transparent;z-index:5;}
+.ts-c1{background:#2563AB;z-index:4;}.ts-c1::after{border-left:18px solid #2563AB;}
+.ts-c2{background:#C0392B;z-index:3;}.ts-c2::after{border-left:18px solid #C0392B;}
+.ts-c3{background:#D4870A;z-index:2;}.ts-c3::after{border-left:18px solid #D4870A;}
+.ts-c4{background:#0D9488;z-index:1;}
+.sitenav{background:var(--navy);position:sticky;top:0;z-index:200;box-shadow:0 2px 16px rgba(0,0,0,.22);}
+.sitenav .wrap{max-width:980px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:4px;height:var(--nav-h);}
+.brand{font-size:16px;font-weight:900;color:#fff;text-decoration:none;letter-spacing:-.3px;margin-right:8px;white-space:nowrap;cursor:pointer;}
+.brand span{font-size:11px;font-weight:500;color:rgba(255,255,255,.55);display:block;letter-spacing:.2px;margin-top:-2px;}
+.nl{font-size:13px;font-weight:600;color:rgba(255,255,255,.75);text-decoration:none;padding:6px 12px;border-radius:6px;white-space:nowrap;transition:all .15s;cursor:pointer;background:none;border:none;}
+.nl:hover,.nl.active{background:rgba(255,255,255,.12);color:#fff;}
+.spacer{flex:1;}
+.navsel{position:relative;}
+.navsel summary{font-size:13px;font-weight:600;color:rgba(255,255,255,.75);padding:6px 14px 6px 12px;border-radius:6px;cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;transition:all .15s;white-space:nowrap;}
+.navsel summary::-webkit-details-marker{display:none;}
+.navsel summary::after{content:'▾';font-size:10px;color:rgba(255,255,255,.5);}
+.navsel summary:hover,.navsel[open] summary{background:rgba(255,255,255,.12);color:#fff;}
+.navmenu{position:absolute;top:calc(100% + 6px);left:0;background:#fff;border-radius:var(--radius);box-shadow:0 8px 32px rgba(0,0,0,.18);min-width:280px;padding:8px 0;z-index:300;}
+.navmenu a{display:block;padding:9px 18px;font-size:13px;color:var(--txt);text-decoration:none;transition:background .12s;}
+.navmenu a:hover{background:var(--lbg);}
+.navmenu a b{color:var(--navy);margin-right:4px;}
+.navmenu a.active{background:#fff8ed;color:var(--gold);}
+.cta{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;padding:11px 22px;border-radius:8px;text-decoration:none;transition:all .2s;cursor:pointer;border:none;}
+.cta.primary{background:var(--gold);color:#fff;}
+.cta.primary:hover{background:var(--gold-lt);}
+.cta.alt{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.25);}
+.cta.alt:hover{background:rgba(255,255,255,.2);}
+.ch-progress{max-width:980px;margin:0 auto;padding:24px 20px 0;}
+.cp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;}
+.cp-cell{background:#fff;border-radius:8px;box-shadow:var(--shadow);padding:12px 8px;text-align:center;cursor:pointer;transition:all .2s;border:2px solid transparent;}
+.cp-cell:hover{border-color:var(--gold);transform:translateY(-2px);}
+.cp-cell.active-ch{border-color:var(--gold);background:#fff8ed;}
+.cp-cell .cpn{font-size:11px;font-weight:800;color:var(--grey);text-transform:uppercase;letter-spacing:1px;}
+.cp-cell .cpt{font-size:11px;font-weight:700;color:var(--navy);margin-top:3px;line-height:1.3;}
+@media(max-width:620px){.cp-grid{grid-template-columns:repeat(4,1fr);}}
+.site-body{max-width:980px;margin:0 auto;padding:32px 20px 60px;}
+.chapter{display:block;animation:fadein .4s ease-out;}
+@keyframes fadein{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ── Chapter Hero ── */
+.ch-hero{background:var(--navy);color:#fff;border-radius:var(--radius);padding:28px 30px;margin-bottom:28px;position:relative;overflow:hidden;}
+.ch-hero::before{content:'';position:absolute;left:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.03);}
+.ch-hero::after{content:'';position:absolute;right:-30px;top:-30px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.04);}
+.ch-hero .ch-num{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gold-lt);margin-bottom:8px;}
+.ch-hero h2{font-size:24px;font-weight:800;line-height:1.2;margin-bottom:8px;}
+.ch-hero .ch-sub{font-size:13px;font-weight:700;color:var(--gold-lt);margin-bottom:10px;font-style:italic;}
+.ch-hero .ch-tagline{font-size:14px;color:rgba(255,255,255,.75);line-height:1.6;max-width:600px;}
+.ch-hero .ch-lo{margin-top:16px;background:rgba(255,255,255,.08);border-radius:8px;padding:14px 16px;font-size:13px;color:rgba(255,255,255,.85);line-height:1.6;}
+.ch-hero .ch-lo strong{color:var(--gold-lt);}
+
+/* ── Cards ── */
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin-bottom:20px;}
+.card-title{font-size:13px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid #f0e8d8;display:flex;align-items:center;gap:8px;}
+.card-title .ct-icon{font-size:17px;}
+
+/* ── Stat Strip (animated) ── */
+.stat-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px;}
+@media(max-width:540px){.stat-strip{grid-template-columns:1fr 1fr;}}
+.stat-cell{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 16px;text-align:center;position:relative;overflow:hidden;}
+.stat-cell::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--gold);}
+.stat-num{font-size:36px;font-weight:900;color:var(--navy);line-height:1;display:block;}
+.stat-label{font-size:12px;color:var(--grey);margin-top:6px;line-height:1.4;}
+.stat-cell.c2::after{background:var(--blue);}
+.stat-cell.c3::after{background:var(--grn);}
+
+/* ── Case Studies ── */
+.case-study{background:#fff;border:1.5px solid #e0e8f4;border-radius:var(--radius);overflow:hidden;margin-bottom:16px;}
+.cs-header{background:var(--navy);color:#fff;padding:10px 16px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;}
+.cs-header .cs-org{color:var(--gold-lt);}
+.cs-body{padding:14px 16px;font-size:13.5px;color:var(--txt);line-height:1.65;}
+.cs-body .cs-insight{font-size:13px;font-weight:800;color:var(--blue);margin-top:10px;padding:8px 12px;background:var(--lbg);border-radius:6px;}
+.cs-body .cs-discussion{font-size:13px;color:var(--grey);margin-top:10px;font-style:italic;}
+
+/* ── SCR Framework ── */
+.scr-block{display:flex;flex-direction:column;gap:12px;margin-top:4px;}
+.scr-part{border-radius:8px;padding:16px 18px;position:relative;overflow:hidden;}
+.scr-part.s{background:#e8f0fb;border-left:4px solid var(--blue);}
+.scr-part.c{background:#fff3e0;border-left:4px solid var(--gold);}
+.scr-part.r{background:#e8f5e9;border-left:4px solid var(--grn);}
+.scr-part .sp-label{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.scr-part.s .sp-label{color:var(--blue);}
+.scr-part.c .sp-label{color:var(--gold);}
+.scr-part.r .sp-label{color:var(--grn);}
+.scr-part p{font-size:13.5px;color:var(--txt);line-height:1.6;}
+.scr-part .sp-big{font-size:48px;font-weight:900;position:absolute;right:16px;top:50%;transform:translateY(-50%);opacity:.08;line-height:1;}
+.scr-part.s .sp-big{color:var(--blue);}
+.scr-part.c .sp-big{color:var(--gold);}
+.scr-part.r .sp-big{color:var(--grn);}
+
+/* ── Tip / Check ── */
+.tip-box{background:#f0f7ff;border:1.5px solid #c8d8f0;border-radius:8px;padding:12px 16px;margin-top:14px;font-size:13.5px;color:var(--blue);line-height:1.6;}
+.tip-box::before{content:"💡 ";}
+.check-list{list-style:none;margin-top:4px;}
+.check-list li{font-size:14px;color:var(--txt);line-height:1.6;margin-bottom:8px;padding-left:26px;position:relative;}
+.check-list li::before{position:absolute;left:0;top:1px;font-size:15px;}
+.check-list li.do::before{content:"✅";}
+.check-list li.dont::before{content:"❌";}
+
+/* ── Communication Do/Don't comparison ── */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px;}
+@media(max-width:540px){.compare-grid{grid-template-columns:1fr;}}
+.compare-col{border-radius:8px;overflow:hidden;}
+.compare-col-head{padding:10px 14px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;}
+.compare-col.good .compare-col-head{background:#e8f5e9;color:var(--grn);}
+.compare-col.bad .compare-col-head{background:#fce8e8;color:var(--red);}
+.compare-col-body{background:var(--lbg);padding:12px 14px;}
+.compare-col-body li{font-size:13px;color:var(--txt);line-height:1.6;margin-bottom:7px;padding-left:22px;position:relative;list-style:none;}
+.compare-col.good .compare-col-body li::before{content:"✓";position:absolute;left:0;color:var(--grn);font-weight:800;}
+.compare-col.bad .compare-col-body li::before{content:"✗";position:absolute;left:0;color:var(--red);font-weight:800;}
+
+/* ── Before/After SCR Flipper ── */
+.scr-flipper{margin-top:16px;}
+.scr-flip-tabs{display:flex;gap:0;border-radius:8px 8px 0 0;overflow:hidden;border:2px solid #e0e8f4;border-bottom:none;}
+.scr-flip-tab{flex:1;padding:10px;text-align:center;font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;transition:all .2s;border:none;background:var(--lbg);color:var(--grey);}
+.scr-flip-tab.active{background:var(--navy);color:#fff;}
+.scr-flip-panel{border:2px solid #e0e8f4;border-radius:0 0 8px 8px;padding:16px;min-height:120px;font-size:13.5px;line-height:1.65;color:var(--txt);}
+.scr-flip-panel.hidden{display:none;}
+.scr-flip-panel .flip-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;color:var(--grey);}
+.scr-flip-panel.before-panel .flip-label{color:var(--red);}
+.scr-flip-panel.after-panel .flip-label{color:var(--grn);}
+.scr-flip-panel.before-panel{background:#fff8f8;}
+.scr-flip-panel.after-panel{background:#f0fff4;}
+
+/* ── Animated reveal (scroll) ── */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease;}
+.reveal.visible{opacity:1;transform:none;}
+.reveal-delay-1{transition-delay:.1s;}
+.reveal-delay-2{transition-delay:.2s;}
+.reveal-delay-3{transition-delay:.3s;}
+
+/* ── Presentation Tips Accordion ── */
+.tips-accordion{margin-top:4px;display:flex;flex-direction:column;gap:8px;}
+.tip-row{border:1.5px solid #e0e8f4;border-radius:8px;overflow:hidden;}
+.tip-row-head{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;background:#fff;user-select:none;}
+.tip-row-head .tr-icon{font-size:18px;flex-shrink:0;}
+.tip-row-head .tr-title{font-size:14px;font-weight:700;color:var(--navy);flex:1;}
+.tip-row-head .tr-arrow{font-size:12px;color:var(--grey);transition:transform .2s;}
+.tip-row.open .tr-arrow{transform:rotate(180deg);}
+.tip-row-body{font-size:13.5px;color:var(--grey);line-height:1.6;padding:0 14px;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .2s;}
+.tip-row.open .tip-row-body{padding:0 14px 14px;max-height:300px;}
+
+/* ── Activity Submission Form ── */
+.activity-box{background:var(--navy);color:#fff;border-radius:var(--radius);padding:20px 24px;margin-top:4px;}
+.activity-box .ab-title{font-size:13px;font-weight:800;color:var(--gold-lt);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;}
+.activity-tiers{display:flex;flex-direction:column;gap:8px;}
+.activity-tier{display:flex;gap:12px;align-items:flex-start;}
+.tier-badge{flex-shrink:0;background:var(--gold);color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:4px;margin-top:2px;}
+.tier-badge.t2{background:rgba(255,255,255,.2);}
+.tier-badge.t3{background:rgba(255,255,255,.3);}
+.tier-badge.t4{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);}
+.tier-desc{font-size:13px;color:rgba(255,255,255,.85);line-height:1.55;}
+.tier-desc strong{color:#fff;}
+
+/* ── T3 inline expandable panel ── */
+.t3-block{display:flex;flex-direction:column;gap:0;width:100%;}
+.t3-header{display:flex;gap:12px;align-items:flex-start;}
+.t3-actions{display:flex;gap:8px;align-items:center;flex-shrink:0;margin-top:2px;}
+.t3-toggle-btn{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:6px;font-size:11px;font-weight:800;padding:3px 10px;cursor:pointer;transition:all .2s;font-family:inherit;white-space:nowrap;}
+.t3-toggle-btn:hover{background:rgba(255,255,255,.3);}
+.t3-done-badge{display:none;background:#16a34a;color:#fff;border-radius:6px;font-size:11px;font-weight:800;padding:3px 10px;white-space:nowrap;}
+.t3-done-badge.show{display:inline-block;}
+.t3-panel{max-height:0;overflow:hidden;transition:max-height .4s ease,opacity .3s;opacity:0;margin-top:0;}
+.t3-panel.open{max-height:1200px;opacity:1;margin-top:14px;}
+.t3-inner-form{background:#fff;border-radius:8px;padding:20px 22px;}
+.t3-inner-form .fi-label{display:block;font-size:11px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px;}
+.t3-inner-form .fi-hint{font-size:12px;color:var(--grey);margin-bottom:5px;}
+.t3-inner-form textarea,.t3-inner-form input[type=text],.t3-inner-form select{width:100%;padding:11px 13px;border:2px solid #d8e4f0;border-radius:7px;font-size:14px;color:var(--txt);font-family:inherit;line-height:1.6;transition:border .15s;outline:none;background:#fff;}
+.t3-inner-form select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%231E3A5F' d='M6 8L0 0h12z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:36px;cursor:pointer;}
+.t3-inner-form select option[value=""]{color:#94a3b8;}
+.t3-inner-form textarea{resize:vertical;min-height:84px;}
+.t3-inner-form textarea:focus,.t3-inner-form input:focus,.t3-inner-form select:focus{border-color:var(--blue);}
+.t3-inner-form .fi-scr-s textarea:focus{border-color:var(--blue);}
+.t3-inner-form .fi-scr-c textarea:focus{border-color:var(--gold);}
+.t3-inner-form .fi-scr-r textarea:focus{border-color:var(--grn);}
+.t3-inner-form .fi{margin-bottom:16px;}
+.t3-inner-form .fi-topic-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+@media(max-width:540px){.t3-inner-form .fi-topic-row{grid-template-columns:1fr;}}
+.sc-hint{margin-top:7px;background:#eef4ff;border-left:3px solid var(--blue);border-radius:0 6px 6px 0;padding:8px 12px;font-size:12.5px;color:#374151;line-height:1.5;}
+
+/* ── T1/T2/T4 inner activity panels ── */
+.tx-inner{background:#fff;border-radius:8px;padding:20px 22px;}
+/* Quiz (T1) */
+.quiz-q{margin-bottom:22px;}
+.quiz-q-num{font-size:10px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.quiz-q-text{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:12px;line-height:1.5;}
+.quiz-opts{display:flex;flex-direction:column;gap:8px;}
+.quiz-opt{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;border:2px solid #d8e4f0;border-radius:8px;cursor:pointer;transition:all .15s;font-size:13.5px;color:var(--txt);line-height:1.5;}
+.quiz-opt:hover{border-color:var(--blue);background:#f0f6ff;}
+.quiz-opt.selected{border-color:var(--blue);background:#f0f6ff;}
+.quiz-opt.correct{border-color:#16a34a;background:#f0fdf4;color:#166534;}
+.quiz-opt.wrong{border-color:#dc2626;background:#fef2f2;color:#991b1b;}
+.quiz-opt .opt-key{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.quiz-opt.correct .opt-key{background:#16a34a;}
+.quiz-opt.wrong .opt-key{background:#dc2626;}
+.quiz-feedback{font-size:12.5px;margin-top:8px;padding:8px 12px;border-radius:6px;display:none;line-height:1.5;}
+.quiz-feedback.show-ok{display:block;background:#f0fdf4;color:#166534;border-left:3px solid #16a34a;}
+.quiz-feedback.show-err{display:block;background:#fef2f2;color:#991b1b;border-left:3px solid #dc2626;}
+.quiz-score-banner{text-align:center;padding:14px 16px;border-radius:8px;margin-bottom:16px;font-weight:800;font-size:15px;}
+.quiz-score-banner.pass{background:#f0fdf4;color:#166534;border:2px solid #86efac;}
+.quiz-score-banner.fail{background:#fef2f2;color:#991b1b;border:2px solid #fca5a5;}
+.quiz-retry-btn{background:transparent;border:2px solid var(--navy);color:var(--navy);border-radius:7px;padding:8px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:8px;}
+.quiz-retry-btn:hover{background:var(--navy);color:#fff;}
+/* Reorder (T2) */
+.ro-scenario{background:#eef4ff;border-radius:8px;padding:12px 15px;margin-bottom:16px;font-size:13px;color:var(--navy);line-height:1.6;}
+.ro-scenario strong{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--blue);margin-bottom:4px;}
+.ro-instructions{font-size:13px;color:var(--grey);margin-bottom:12px;line-height:1.5;}
+.ro-blocks{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.ro-block{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:2px solid #d8e4f0;border-radius:8px;cursor:pointer;transition:all .2s;font-size:13.5px;color:var(--txt);line-height:1.6;position:relative;}
+.ro-block:hover{border-color:var(--blue);background:#f8faff;}
+.ro-block.picked{border-color:var(--blue);background:#eff6ff;}
+.ro-block.locked{cursor:default;}
+.ro-num{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px;opacity:0;transition:opacity .2s;}
+.ro-block.picked .ro-num{opacity:1;}
+.ro-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--grey);display:block;margin-bottom:3px;}
+.ro-result{padding:10px 14px;border-radius:8px;margin-bottom:12px;font-size:13.5px;font-weight:700;display:none;}
+.ro-result.ok{background:#f0fdf4;color:#166534;border:2px solid #86efac;display:block;}
+.ro-result.err{background:#fef2f2;color:#991b1b;border:2px solid #fca5a5;display:block;}
+/* Slide planning (T4) */
+.slide-plans{display:flex;flex-direction:column;gap:14px;margin-bottom:18px;}
+.slide-card{border:2px solid #d8e4f0;border-radius:10px;overflow:hidden;}
+.slide-card-head{padding:10px 15px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#fff;}
+.slide-card-head.s-head{background:var(--blue);}
+.slide-card-head.c-head{background:var(--gold);}
+.slide-card-head.r-head{background:var(--grn);}
+.slide-card-body{padding:12px 15px;}
+.slide-card-hint{font-size:12px;color:var(--grey);margin-bottom:8px;line-height:1.4;}
+.slide-card-body textarea{width:100%;padding:10px 12px;border:2px solid #d8e4f0;border-radius:7px;font-size:13.5px;color:var(--txt);font-family:inherit;resize:vertical;min-height:70px;line-height:1.6;transition:border .15s;outline:none;}
+.slide-card-body textarea:focus{border-color:var(--blue);}
+.slide-ask{background:#fff9e6;border:2px solid var(--gold);border-radius:10px;padding:14px 16px;margin-bottom:16px;}
+.slide-ask label{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--gold);margin-bottom:6px;}
+.slide-ask input{width:100%;padding:10px 12px;border:2px solid #fde68a;border-radius:7px;font-size:14px;color:var(--txt);font-family:inherit;outline:none;transition:border .15s;}
+.slide-ask input:focus{border-color:var(--gold);}
+
+/* ── SCR Submission Form ── */
+.submission-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-top:20px;}
+.submission-header{background:linear-gradient(135deg,var(--navy) 0%,#2a4e78 100%);padding:20px 26px;color:#fff;}
+.submission-header h3{font-size:18px;font-weight:800;margin-bottom:4px;}
+.submission-header p{font-size:13px;color:rgba(255,255,255,.75);line-height:1.5;}
+.submission-body{padding:24px 26px;}
+.form-field{margin-bottom:18px;}
+.form-field label{display:block;font-size:11px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;}
+.form-field .field-hint{font-size:12px;color:var(--grey);margin-bottom:6px;}
+.form-field textarea{width:100%;padding:12px 14px;border:2px solid #d8e4f0;border-radius:8px;font-size:14px;color:var(--txt);font-family:inherit;resize:vertical;min-height:88px;line-height:1.6;transition:border .15s;outline:none;}
+.form-field textarea:focus{border-color:var(--blue);}
+.form-field.scr-s textarea:focus{border-color:var(--blue);}
+.form-field.scr-c textarea:focus{border-color:var(--gold);}
+.form-field.scr-r textarea:focus{border-color:var(--grn);}
+.scr-label-s{background:#e8f0fb;color:var(--blue);border-radius:4px;padding:2px 7px;font-size:11px;font-weight:800;margin-left:6px;}
+.scr-label-c{background:#fff3e0;color:var(--gold);border-radius:4px;padding:2px 7px;font-size:11px;font-weight:800;margin-left:6px;}
+.scr-label-r{background:#e8f5e9;color:var(--grn);border-radius:4px;padding:2px 7px;font-size:11px;font-weight:800;margin-left:6px;}
+.char-count{font-size:11px;color:var(--grey);text-align:right;margin-top:4px;}
+.char-count.warn{color:var(--gold);}
+.char-count.ok{color:var(--grn);}
+.form-topic-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;}
+@media(max-width:540px){.form-topic-row{grid-template-columns:1fr;}}
+.form-topic-row input{width:100%;padding:10px 12px;border:2px solid #d8e4f0;border-radius:8px;font-size:14px;color:var(--txt);font-family:inherit;outline:none;transition:border .15s;}
+.form-topic-row input:focus{border-color:var(--blue);}
+.form-topic-row label{display:block;font-size:11px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;}
+.submit-btn{width:100%;background:var(--navy);color:#fff;border:none;border-radius:8px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px;}
+.submit-btn:hover:not(:disabled){background:var(--blue);transform:translateY(-1px);}
+.submit-btn:disabled{background:#94a3b8;cursor:default;transform:none;}
+.submit-btn .btn-spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;display:none;}
+.submit-btn.loading .btn-spinner{display:block;}
+.submit-btn.loading .btn-text{display:none;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.success-banner{display:none;background:#e8f5e9;border:2px solid #86efac;border-radius:8px;padding:16px 18px;margin-top:16px;text-align:center;}
+.success-banner .sb-icon{font-size:28px;margin-bottom:6px;}
+.success-banner .sb-title{font-size:15px;font-weight:800;color:var(--grn);margin-bottom:4px;}
+.success-banner .sb-sub{font-size:13px;color:#166534;line-height:1.5;}
+
+/* ── 3-min countdown visual ── */
+.scr-timer-demo{background:var(--lbg);border-radius:8px;padding:16px;margin-top:14px;display:flex;align-items:center;gap:16px;}
+.scr-timer-circle{width:70px;height:70px;flex-shrink:0;position:relative;}
+.scr-timer-circle svg{transform:rotate(-90deg);}
+.scr-timer-circle .tcd-bg{fill:none;stroke:#e0e8f4;stroke-width:5;}
+.scr-timer-circle .tcd-fg{fill:none;stroke:var(--gold);stroke-width:5;stroke-linecap:round;stroke-dasharray:188;stroke-dashoffset:188;transition:stroke-dashoffset 1s linear;}
+.scr-timer-circle .tcd-fg.animated{stroke-dashoffset:0;}
+.tcd-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:var(--navy);}
+.scr-timer-info{flex:1;}
+.scr-timer-info .sti-title{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:4px;}
+.scr-timer-info .sti-desc{font-size:13px;color:var(--grey);line-height:1.5;}
+
+/* ── Chapter nav ── */
+.ch-nav{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;}
+.ch-complete-wrap{text-align:center;padding:24px 0 12px;border-top:1px solid rgba(30,58,95,.08);margin-top:28px;}
+.ch-complete-btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--navy);background:transparent;color:var(--navy);border-radius:8px;padding:10px 24px;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;font-family:inherit;}
+.ch-complete-btn:hover{background:var(--navy);color:#fff;}
+.ch-complete-btn.done{background:#16a34a;border-color:#16a34a;color:#fff;cursor:default;}
+.ch-complete-btn.done:hover{background:#16a34a;}
+.cp-cell.ch-done{border-top-color:#16a34a;}
+.cp-cell.ch-done .cpn{color:#16a34a;}
+
+/* ── Footer ── */
+footer{background:#0d2318;color:rgba(255,255,255,.65);margin-top:60px;padding:40px 20px 28px;}
+footer .wrap{max-width:980px;margin:0 auto;}
+footer .f-brand-block{text-align:center;margin-bottom:28px;}
+footer .fb-tagline{font-size:14px;font-weight:700;color:rgba(255,255,255,.85);letter-spacing:.5px;margin-bottom:4px;}
+footer .fb-name{font-size:11px;font-weight:800;color:rgba(255,255,255,.45);letter-spacing:3px;text-transform:uppercase;}
+footer .f-meta{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:28px;font-size:12px;color:rgba(255,255,255,.4);}
+footer .f-icon-btn{width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,.55);text-decoration:none;transition:all .2s;flex-shrink:0;}
+footer .f-icon-btn:hover{border-color:rgba(255,255,255,.7);color:#fff;}
+footer .f-icon-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+footer .f-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin-bottom:0;}
+footer .f-links a{font-size:12.5px;color:rgba(255,255,255,.5);text-decoration:none;padding:4px 10px;transition:color .15s;white-space:nowrap;}
+footer .f-links a::after{content:'·';margin-left:10px;color:rgba(255,255,255,.2);}
+footer .f-links a:last-child::after{display:none;}
+footer .f-links a:hover{color:rgba(255,255,255,.9);}
+footer .f-divider{border:none;border-top:1px solid rgba(255,255,255,.08);margin:22px 0 16px;}
+footer .f-bottom{font-size:11px;color:rgba(255,255,255,.25);text-align:center;}
+
+/* ── Registration ── */
+.reg-overlay{position:fixed;inset:0;background:rgba(15,25,50,.88);z-index:999;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);}
+.reg-overlay.hidden{display:none;}
+.reg-modal{background:#fff;border-radius:16px;padding:40px;max-width:500px;width:calc(100% - 40px);box-shadow:0 32px 80px rgba(0,0,0,.4);}
+.reg-dots{display:flex;gap:7px;margin-bottom:18px;}
+.reg-dot{width:10px;height:10px;border-radius:50%;}
+.reg-modal h2{font-size:22px;font-weight:800;color:var(--navy);margin-bottom:5px;}
+.reg-sub{font-size:13px;color:var(--grey);margin-bottom:24px;line-height:1.5;}
+.rf-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.rf-full{margin-bottom:12px;}
+.reg-form label{display:block;font-size:11px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px;}
+.reg-form input,.reg-form select{width:100%;padding:10px 13px;border:1.5px solid #d8dde4;border-radius:8px;font-size:14px;color:var(--txt);outline:none;background:#fff;transition:border .15s;font-family:inherit;}
+.reg-form input:focus,.reg-form select:focus{border-color:var(--blue);}
+.reg-submit{width:100%;background:var(--navy);color:#fff;border:none;border-radius:8px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;margin-top:8px;transition:background .15s;font-family:inherit;}
+.reg-submit:hover{background:var(--blue);}
+.pc-chip{display:none;align-items:center;gap:8px;background:rgba(255,255,255,.1);border-radius:20px;padding:4px 12px 4px 6px;}
+.pc-chip.show{display:flex;}
+.pc-avatar{width:28px;height:28px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;flex-shrink:0;}
+.pc-info{line-height:1.25;}
+.pc-name{font-size:12px;font-weight:600;color:rgba(255,255,255,.9);}
+.pc-id{font-size:10px;color:rgba(255,255,255,.5);}
+
+/* ── Bilingual ── */
+html[lang="bm"] .lang-en{display:none;}
+html[lang="en"] .lang-bm{display:none;}
+.lang-toggle{display:flex;background:rgba(255,255,255,.12);border-radius:20px;padding:2px;margin-left:8px;}
+.lt-btn{font-size:11px;font-weight:800;color:rgba(255,255,255,.55);padding:4px 11px;border-radius:16px;cursor:pointer;border:none;background:transparent;letter-spacing:.5px;transition:all .2s;font-family:inherit;}
+.lt-btn.active{background:#fff;color:var(--navy);}
+</style>
+</head>
+<body>
+
+<div class="tagline-strip" aria-hidden="true">
+  <div class="ts-chevron ts-c1"><span class="lang-en">SEE</span><span class="lang-bm">LIHAT</span></div>
+  <div class="ts-chevron ts-c2"><span class="lang-en">THINK</span><span class="lang-bm">FIKIR</span></div>
+  <div class="ts-chevron ts-c3"><span class="lang-en">EXPLORE</span><span class="lang-bm">TEROKAI</span></div>
+  <div class="ts-chevron ts-c4"><span class="lang-en">MARVEL</span><span class="lang-bm">KAGUM</span></div>
+</div>
+
+<div class="reg-overlay" id="reg-overlay">
+  <div class="reg-modal">
+    <div class="reg-dots">
+      <div class="reg-dot" style="background:#2563AB"></div>
+      <div class="reg-dot" style="background:#C0392B"></div>
+      <div class="reg-dot" style="background:#D4870A"></div>
+      <div class="reg-dot" style="background:#0D9488"></div>
+    </div>
+    <h2><span class="lang-en">Thinking Smart Workshop</span><span class="lang-bm">Bengkel Pemikiran Pintar</span></h2>
+    <p class="reg-sub"><span class="lang-en">Please register to access the interactive reference guide. Your chapter progress will be saved automatically.</span><span class="lang-bm">Sila daftar untuk mengakses panduan rujukan interaktif ini. Kemajuan bab anda akan disimpan secara automatik.</span></p>
+    <form class="reg-form" id="reg-form" onsubmit="handleRegister(event)">
+      <div class="rf-full"><label><span class="lang-en">Full Name *</span><span class="lang-bm">Nama Penuh *</span></label><input type="text" id="rf-name" required placeholder="e.g. Dr. Ahmad Bin Ali"></div>
+      <div class="rf-row">
+        <div><label><span class="lang-en">Staff / Employee ID *</span><span class="lang-bm">No. Staf / Pekerja *</span></label><input type="text" id="rf-id" required placeholder="e.g. P12345"></div>
+        <div><label><span class="lang-en">Gender</span><span class="lang-bm">Jantina</span></label><select id="rf-gender"><option value="">— Select —</option><option value="Male">Male</option><option value="Female">Female</option></select></div>
+      </div>
+      <div class="rf-full"><label><span class="lang-en">Email *</span><span class="lang-bm">E-mel *</span></label><input type="email" id="rf-email" required placeholder="you@institution.edu.my"></div>
+      <div class="rf-row">
+        <div><label><span class="lang-en">Institution / Organisation</span><span class="lang-bm">Institusi / Organisasi</span></label><input type="text" id="rf-institution" placeholder="e.g. UMPSA"></div>
+        <div><label><span class="lang-en">Department / Unit</span><span class="lang-bm">Jabatan / Unit</span></label><input type="text" id="rf-dept" placeholder="e.g. HR Division"></div>
+      </div>
+      <button type="submit" class="reg-submit"><span class="lang-en">▶ Enter Workshop</span><span class="lang-bm">▶ Masuk Bengkel</span></button>
+    </form>
+  </div>
+</div>
+
+<nav class="sitenav" aria-label="Main navigation">
+  <div class="wrap">
+    <a class="brand" href="index.html">UMPSA STEM Lab <span><span class="lang-en">Thinking Smart Workshop</span><span class="lang-bm">Bengkel Pemikiran Pintar</span></span></a>
+    <a class="nl" href="index.html" id="nav-home"><span class="lang-en">Overview</span><span class="lang-bm">Gambaran</span></a>
+    <details class="navsel" id="chapters-dropdown">
+      <summary><span class="lang-en">Chapters</span><span class="lang-bm">Bab</span></summary>
+      <div class="navmenu" role="menu">
+        <a href="chapter-1.html" data-nav="1"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 1:</b> <span class="lang-en">The Thinking Revolution</span><span class="lang-bm">Revolusi Pemikiran</span></a>
+        <a href="chapter-2.html" data-nav="2"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 2:</b> <span class="lang-en">Defining the Problem</span><span class="lang-bm">Mendefinisikan Masalah</span></a>
+        <a href="chapter-3.html" data-nav="3"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 3:</b> <span class="lang-en">Root Cause Analysis</span><span class="lang-bm">Analisis Punca Akar</span></a>
+        <a href="chapter-4.html" data-nav="4"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 4:</b> <span class="lang-en">Creative Ideation</span><span class="lang-bm">Ideasi Kreatif</span></a>
+        <a href="chapter-5.html" data-nav="5"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 5:</b> <span class="lang-en">Evaluating Solutions</span><span class="lang-bm">Menilai Penyelesaian</span></a>
+        <a href="chapter-6.html" class="active" data-nav="6"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 6:</b> <span class="lang-en">Communicating Solutions</span><span class="lang-bm">Berkomunikasi Penyelesaian</span></a>
+        <a href="chapter-7.html" data-nav="7"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 7:</b> <span class="lang-en">Building a Thinking Smart Culture</span><span class="lang-bm">Membina Budaya Pemikiran Pintar</span></a>
+      </div>
+    </details>
+    <div class="spacer"></div>
+    <div class="lang-toggle">
+      <button class="lt-btn active" id="lt-en" onclick="setLang('en')">EN</button>
+      <button class="lt-btn" id="lt-bm" onclick="setLang('bm')">BM</button>
+    </div>
+    <div class="pc-chip" id="pc-chip">
+      <div class="pc-avatar" id="pc-avatar">?</div>
+      <div class="pc-info">
+        <div class="pc-name" id="pc-name">—</div>
+        <div class="pc-id" id="pc-id">—</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="ch-progress" id="ch-progress-bar">
+  <div class="cp-grid" id="cp-grid"></div>
+</div>
+
+<main class="site-body">
+  <div class="chapter">
+
+  <!-- Hero -->
+  <div class="ch-hero">
+    <div class="ch-num"><span class="lang-en">Chapter 6 of 7 · Activity 6 · 3:15–4:00 PM</span><span class="lang-bm">Bab 6 daripada 7 · Aktiviti 6 · 3:15–4:00 PTG</span></div>
+    <h2><span class="lang-en">Communicating Solutions</span><span class="lang-bm">Berkomunikasi Penyelesaian</span></h2>
+    <div class="ch-sub"><span class="lang-en">The SCR Framework for Executive Audiences</span><span class="lang-bm">Rangka Kerja SCR untuk Khalayak Eksekutif</span></div>
+    <div class="ch-tagline"><span class="lang-en">The most rigorous analysis in the world has zero impact if it cannot be communicated clearly. Executives need decisions, not presentations — lead with the bottom line, every time.</span><span class="lang-bm">Analisis paling teliti di dunia mempunyai kesan sifar jika ia tidak dapat dikomunikasikan dengan jelas. Eksekutif memerlukan keputusan, bukan pembentangan — pimpin dengan kesimpulan, setiap masa.</span></div>
+    <div class="ch-lo"><strong><span class="lang-en">Learning Outcome:</span><span class="lang-bm">Hasil Pembelajaran:</span></strong> <span class="lang-en">Construct and deliver a structured executive briefing using the SCR framework, with a clear recommendation, supporting evidence, and a specific call to action — in 3 minutes or less.</span><span class="lang-bm">Bina dan sampaikan taklimat eksekutif berstruktur menggunakan rangka kerja SCR, dengan cadangan yang jelas, bukti sokongan, dan tindakan khusus — dalam masa 3 minit atau kurang.</span></div>
+  </div>
+
+  <!-- Impact Stats -->
+  <div class="stat-strip reveal">
+    <div class="stat-cell">
+      <span class="stat-num" data-target="3">0</span><span style="font-size:28px;font-weight:900;color:var(--navy);">×</span>
+      <div class="stat-label"><span class="lang-en">More likely to get <strong>immediate approval</strong> with SCR structure</span><span class="lang-bm">Lebih berkemungkinan mendapat <strong>kelulusan segera</strong> dengan struktur SCR</span></div>
+    </div>
+    <div class="stat-cell c2">
+      <span class="stat-num" data-target="12">0</span><span style="font-size:16px;font-weight:900;color:var(--blue);display:inline-block;margin-top:8px;">min</span>
+      <div class="stat-label"><span class="lang-en">Avg briefing time <strong>reduced</strong> from 45 min (UKM 2024)</span><span class="lang-bm">Purata masa taklimat <strong>dikurangkan</strong> daripada 45 min (UKM 2024)</span></div>
+    </div>
+    <div class="stat-cell c3">
+      <span class="stat-num" data-target="71">0</span><span style="font-size:28px;font-weight:900;color:var(--grn);">%</span>
+      <div class="stat-label"><span class="lang-en">Initiative <strong>approval rate</strong> after SCR training (up from 34%)</span><span class="lang-bm"><strong>Kadar kelulusan</strong> inisiatif selepas latihan SCR (naik daripada 34%)</span></div>
+    </div>
+  </div>
+
+  <!-- Case Studies -->
+  <div class="card reveal">
+    <div class="card-title"><span class="ct-icon">📖</span> <span class="lang-en">Case Studies — The Power of Structure</span><span class="lang-bm">Kajian Kes — Kuasa Struktur</span></div>
+    <div class="case-study">
+      <div class="cs-header"><span class="lang-en">Case Study — </span><span class="lang-bm">Kajian Kes — </span><span class="cs-org">McKinsey · Minto's Pyramid Principle</span></div>
+      <div class="cs-body">
+        <span class="lang-en">Barbara Minto's Pyramid Principle states: <strong>answer first, then justify.</strong> The SCR narrative variant has become the global standard for executive briefings. SCR-structured proposals are <strong>3× more likely to receive immediate approval</strong> than narrative-first formats that build context before reaching a recommendation.</span>
+        <span class="lang-bm">Prinsip Piramid Barbara Minto menyatakan: <strong>jawab dahulu, kemudian justifikasi.</strong> Varian naratif SCR telah menjadi standard global untuk taklimat eksekutif. Cadangan berstruktur SCR adalah <strong>3× lebih berkemungkinan mendapat kelulusan segera</strong> berbanding format naratif-dahulu yang membina konteks sebelum mencapai cadangan.</span>
+        <div class="cs-insight"><span class="lang-en">"Executives don't want stories — they want decisions."</span><span class="lang-bm">"Eksekutif tidak mahu cerita — mereka mahu keputusan."</span></div>
+        <div class="cs-discussion"><span class="lang-en">Discussion: How do you currently present proposals? What response do you get?</span><span class="lang-bm">Perbincangan: Bagaimana anda kini membentangkan cadangan? Apakah respons yang anda dapat?</span></div>
+      </div>
+    </div>
+    <div class="case-study">
+      <div class="cs-header"><span class="lang-en">Case Study — </span><span class="lang-bm">Kajian Kes — </span><span class="cs-org">UKM · Strategic Plan Communication (2024)</span></div>
+      <div class="cs-body">
+        <span class="lang-en">UKM trained all HoDs in SCR briefing for their 2024–2028 strategic planning cycle. When presenting new research centre proposals, teams using SCR reduced briefing time from <strong>45 minutes to 12 minutes</strong>, while approval rates for new initiatives increased from <strong>34% to 71%</strong>.</span>
+        <span class="lang-bm">UKM melatih semua Ketua Jabatan dalam taklimat SCR untuk kitaran perancangan strategik 2024–2028 mereka. Semasa membentangkan cadangan pusat penyelidikan baru, pasukan yang menggunakan SCR mengurangkan masa taklimat daripada <strong>45 minit kepada 12 minit</strong>, sementara kadar kelulusan inisiatif baru meningkat daripada <strong>34% kepada 71%</strong>.</span>
+        <div class="cs-insight"><span class="lang-en">Lead with resolution. Build trust through clarity.</span><span class="lang-bm">Pimpin dengan resolusi. Bina kepercayaan melalui kejelasan.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCR Framework -->
+  <div class="card reveal reveal-delay-1">
+    <div class="card-title"><span class="ct-icon">📣</span> <span class="lang-en">The SCR Framework</span><span class="lang-bm">Rangka Kerja SCR</span></div>
+    <div class="scr-block">
+      <div class="scr-part s">
+        <div class="sp-big">S</div>
+        <div class="sp-label"><span class="lang-en">S — Situation</span><span class="lang-bm">S — Situasi</span></div>
+        <p><span class="lang-en">The current, objective state of affairs. No controversy — just grounded fact that orients the reader in 1–2 sentences. This is what everyone agrees is true right now.</span><span class="lang-bm">Keadaan semasa yang objektif. Tiada kontroversi — hanya fakta berasas yang mengorientasikan pembaca dalam 1–2 ayat. Ini adalah apa yang semua orang bersetuju adalah benar sekarang.</span></p>
+      </div>
+      <div class="scr-part c">
+        <div class="sp-big">C</div>
+        <div class="sp-label"><span class="lang-en">C — Complication</span><span class="lang-bm">C — Komplikasi</span></div>
+        <p><span class="lang-en">What has changed, or what tension exists, that makes the current situation no longer adequate? This is the "however…" pivot. State it calmly and factually — not as a complaint.</span><span class="lang-bm">Apa yang telah berubah, atau ketegangan apa yang wujud, yang menjadikan situasi semasa tidak lagi mencukupi? Ini adalah pivot "bagaimanapun…". Nyatakannya dengan tenang dan faktual — bukan sebagai aduan.</span></p>
+      </div>
+      <div class="scr-part r">
+        <div class="sp-big">R</div>
+        <div class="sp-label"><span class="lang-en">R — Resolution</span><span class="lang-bm">R — Resolusi</span></div>
+        <p><span class="lang-en">Your clear recommendation — specific, actionable, with a timeline and cost estimate where possible. This is the "bottom line up front." It should stand alone without further explanation.</span><span class="lang-bm">Cadangan anda yang jelas — spesifik, boleh dilaksanakan, dengan garis masa dan anggaran kos jika boleh. Ini adalah "intinya di hadapan." Ia harus berdiri sendiri tanpa penjelasan lebih lanjut.</span></p>
+      </div>
+    </div>
+    <!-- 3-min timer demo -->
+    <div class="scr-timer-demo">
+      <div class="scr-timer-circle" id="scr-timer">
+        <svg width="70" height="70" viewBox="0 0 70 70">
+          <circle class="tcd-bg" cx="35" cy="35" r="30"/>
+          <circle class="tcd-fg" id="tcd-ring" cx="35" cy="35" r="30"/>
+        </svg>
+        <div class="tcd-label">3 min</div>
+      </div>
+      <div class="scr-timer-info">
+        <div class="sti-title"><span class="lang-en">The 3-Minute Executive Standard</span><span class="lang-bm">Standard Eksekutif 3 Minit</span></div>
+        <div class="sti-desc"><span class="lang-en">A well-constructed SCR briefing should be deliverable in 3 minutes or less. If you cannot state your Situation, Complication, and Resolution clearly within this window, your brief is not yet ready.</span><span class="lang-bm">Taklimat SCR yang dibina dengan baik harus boleh disampaikan dalam masa 3 minit atau kurang. Jika anda tidak dapat menyatakan Situasi, Komplikasi, dan Resolusi anda dengan jelas dalam tempoh ini, ringkasan anda belum bersedia.</span></div>
+      </div>
+    </div>
+    <div class="tip-box"><span class="lang-en">The <strong>Resolution</strong> should stand alone — if the decision-maker stops you after the R, they have everything needed to decide. Supporting analysis comes <em>after</em>, not before.</span><span class="lang-bm"><strong>Resolusi</strong> harus berdiri sendiri — jika pembuat keputusan menghentikan anda selepas R, mereka mempunyai semua yang diperlukan untuk memutuskan. Analisis sokongan datang <em>selepas</em>, bukan sebelum.</span></div>
+  </div>
+
+  <!-- Worked Example with Before/After Flipper -->
+  <div class="card reveal">
+    <div class="card-title"><span class="ct-icon">📋</span> <span class="lang-en">SCR in Action — Before & After</span><span class="lang-bm">SCR dalam Tindakan — Sebelum & Selepas</span></div>
+    <div class="scr-flipper">
+      <div class="scr-flip-tabs">
+        <button class="scr-flip-tab active" onclick="showFlip('before',this)"><span class="lang-en">❌ Narrative-First (Avoid)</span><span class="lang-bm">❌ Naratif-Dahulu (Elakkan)</span></button>
+        <button class="scr-flip-tab" onclick="showFlip('after',this)"><span class="lang-en">✅ SCR Structure (Use This)</span><span class="lang-bm">✅ Struktur SCR (Guna Ini)</span></button>
+      </div>
+      <div class="scr-flip-panel before-panel" id="flip-before">
+        <div class="flip-label"><span class="lang-en">What most people do — builds context before the ask</span><span class="lang-bm">Apa yang kebanyakan orang lakukan — membina konteks sebelum permintaan</span></div>
+        <p><span class="lang-en">"Good morning, Dato'. I wanted to bring to your attention that our department has been operating since 2019. We have 1,200 students and 42 staff. As you may know, the accreditation framework was revised last year. We have been examining our compliance documents and have noticed that our compliance rate has dropped to 67%. We have been considering several options. One is to hire more staff. Another is to reorganise our internal processes. We also looked at an external consultant. After much deliberation, we believe that a Compliance Coordination Unit might be a good idea..."</span><span class="lang-bm">"Selamat pagi, Dato'. Saya ingin membawa kepada perhatian anda bahawa jabatan kami telah beroperasi sejak 2019. Kami mempunyai 1,200 pelajar dan 42 staf. Seperti yang anda mungkin tahu, kerangka akreditasi telah disemak tahun lepas. Kami telah memeriksa dokumen pematuhan kami dan mendapati bahawa kadar pematuhan kami telah jatuh kepada 67%..."</span></p>
+      </div>
+      <div class="scr-flip-panel after-panel hidden" id="flip-after">
+        <div class="flip-label"><span class="lang-en">SCR — leads with the resolution, earns 3 minutes of attention</span><span class="lang-bm">SCR — pimpin dengan resolusi, dapatkan 3 minit perhatian</span></div>
+        <div class="scr-block" style="margin-top:0;">
+          <div class="scr-part s" style="padding:10px 14px;"><div class="sp-label" style="font-size:11px;"><span class="lang-en">S — Situation</span><span class="lang-bm">S — Situasi</span></div><p style="font-size:13px;"><span class="lang-en">"Our department serves 1,200 students annually with a 1:28 staff ratio, operating under our 2019 resource model."</span><span class="lang-bm">"Jabatan kami melayani 1,200 pelajar setiap tahun dengan nisbah staf 1:28, beroperasi di bawah model sumber 2019 kami."</span></p></div>
+          <div class="scr-part c" style="padding:10px 14px;"><div class="sp-label" style="font-size:11px;"><span class="lang-en">C — Complication</span><span class="lang-bm">C — Komplikasi</span></div><p style="font-size:13px;"><span class="lang-en">"The new accreditation framework has pushed our compliance rate to 67%, placing us at risk of downgrade in the next audit."</span><span class="lang-bm">"Kerangka akreditasi baru telah menolak kadar pematuhan kami kepada 67%, menempatkan kami berisiko penurunan gred dalam audit seterusnya."</span></p></div>
+          <div class="scr-part r" style="padding:10px 14px;"><div class="sp-label" style="font-size:11px;"><span class="lang-en">R — Resolution</span><span class="lang-bm">R — Resolusi</span></div><p style="font-size:13px;"><span class="lang-en">"We recommend establishing a Compliance Coordination Unit by Q2 2026 — restoring compliance to 95% within 18 months at RM 85,000/year."</span><span class="lang-bm">"Kami mengesyorkan menubuhkan Unit Koordinasi Pematuhan menjelang Q2 2026 — memulihkan pematuhan kepada 95% dalam tempoh 18 bulan pada RM 85,000/tahun."</span></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Do's and Don'ts -->
+  <div class="card reveal reveal-delay-1">
+    <div class="card-title"><span class="ct-icon">🎯</span> <span class="lang-en">Executive Communication — Do's & Don'ts</span><span class="lang-bm">Komunikasi Eksekutif — Buat & Jangan Buat</span></div>
+    <div class="compare-grid">
+      <div class="compare-col good">
+        <div class="compare-col-head"><span class="lang-en">✅ Do This</span><span class="lang-bm">✅ Lakukan Ini</span></div>
+        <div class="compare-col-body">
+          <ul>
+            <li><span class="lang-en"><strong>Open with the resolution</strong> — your recommendation in one clear sentence</span><span class="lang-bm"><strong>Buka dengan resolusi</strong> — cadangan anda dalam satu ayat yang jelas</span></li>
+            <li><span class="lang-en"><strong>Quantify everything</strong> — cost, timeline, impact (RM, %, weeks)</span><span class="lang-bm"><strong>Kuantifikasikan segalanya</strong> — kos, garis masa, impak (RM, %, minggu)</span></li>
+            <li><span class="lang-en"><strong>Name a decision</strong> — "We need approval to proceed by [date]"</span><span class="lang-bm"><strong>Namakan keputusan</strong> — "Kami memerlukan kelulusan untuk meneruskan menjelang [tarikh]"</span></li>
+            <li><span class="lang-en"><strong>Use active voice</strong> — "We recommend" not "It is recommended that"</span><span class="lang-bm"><strong>Gunakan suara aktif</strong> — "Kami mengesyorkan" bukan "Adalah disyorkan bahawa"</span></li>
+            <li><span class="lang-en"><strong>Prepare for 2 questions</strong> — "What's the risk if we don't?" and "What's the alternative?"</span><span class="lang-bm"><strong>Bersedia untuk 2 soalan</strong> — "Apa risiko jika tidak?" dan "Apa alternatifnya?"</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="compare-col bad">
+        <div class="compare-col-head"><span class="lang-en">❌ Avoid This</span><span class="lang-bm">❌ Elakkan Ini</span></div>
+        <div class="compare-col-body">
+          <ul>
+            <li><span class="lang-en"><strong>Backstory first</strong> — "Since we started in 2019…" loses attention immediately</span><span class="lang-bm"><strong>Sejarah dahulu</strong> — "Sejak kami mula pada 2019…" kehilangan perhatian serta-merta</span></li>
+            <li><span class="lang-en"><strong>Vague language</strong> — "some savings", "fairly soon", "we think this might"</span><span class="lang-bm"><strong>Bahasa kabur</strong> — "beberapa penjimatan", "agak segera", "kami fikir ini mungkin"</span></li>
+            <li><span class="lang-en"><strong>No ask</strong> — finishing without a clear call-to-action leaves no decision point</span><span class="lang-bm"><strong>Tiada permintaan</strong> — mengakhiri tanpa tindakan yang jelas tidak meninggalkan titik keputusan</span></li>
+            <li><span class="lang-en"><strong>Passive voice</strong> — "Studies have shown" hides accountability</span><span class="lang-bm"><strong>Suara pasif</strong> — "Kajian telah menunjukkan" menyembunyikan akauntabiliti</span></li>
+            <li><span class="lang-en"><strong>All options equal</strong> — "Here are 5 options" without a recommendation is not leadership</span><span class="lang-bm"><strong>Semua pilihan sama</strong> — "Ini 5 pilihan" tanpa cadangan bukan kepimpinan</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Presentation Tips Accordion -->
+  <div class="card reveal">
+    <div class="card-title"><span class="ct-icon">💬</span> <span class="lang-en">Delivery Tips — 5 Executive Presence Moves</span><span class="lang-bm">Tips Penyampaian — 5 Langkah Kehadiran Eksekutif</span></div>
+    <div class="tips-accordion" id="tips-accordion">
+      <div class="tip-row" onclick="toggleTip(this)">
+        <div class="tip-row-head">
+          <div class="tr-icon">⏱️</div>
+          <div class="tr-title"><span class="lang-en">Start with the punchline — always</span><span class="lang-bm">Mulakan dengan kesimpulan — sentiasa</span></div>
+          <div class="tr-arrow">▾</div>
+        </div>
+        <div class="tip-row-body"><span class="lang-en">Your opening sentence is your Resolution. Practise saying it cold: "We recommend [X] by [date] at [cost], which will [outcome]." If you fumble this sentence, rehearse more. Executives decide in the first 60 seconds whether to continue listening.</span><span class="lang-bm">Ayat pembuka anda adalah Resolusi anda. Amalkan mengatakannya secara langsung: "Kami mengesyorkan [X] menjelang [tarikh] pada [kos], yang akan [hasil]." Jika anda tergagap ayat ini, buat lebih banyak latihan. Eksekutif memutuskan dalam 60 saat pertama sama ada hendak terus mendengar.</span></div>
+      </div>
+      <div class="tip-row" onclick="toggleTip(this)">
+        <div class="tip-row-head">
+          <div class="tr-icon">📊</div>
+          <div class="tr-title"><span class="lang-en">One number per sentence</span><span class="lang-bm">Satu nombor setiap ayat</span></div>
+          <div class="tr-arrow">▾</div>
+        </div>
+        <div class="tip-row-body"><span class="lang-en">Humans cannot process multiple data points simultaneously in speech. "It costs RM 85,000 per year" lands. "It costs RM 85,000 per year, saving RM 240,000 and improving compliance by 28 percentage points" does not. Lead one fact, then pause. Let it land before the next one.</span><span class="lang-bm">Manusia tidak dapat memproses berbilang titik data secara serentak dalam ucapan. "Ia berharga RM 85,000 setahun" difahami. "Ia berharga RM 85,000 setahun, menjimatkan RM 240,000 dan meningkatkan pematuhan sebanyak 28 mata peratusan" tidak. Pimpin satu fakta, kemudian berhenti. Biarkan ia mendarat sebelum yang seterusnya.</span></div>
+      </div>
+      <div class="tip-row" onclick="toggleTip(this)">
+        <div class="tip-row-head">
+          <div class="tr-icon">🛑</div>
+          <div class="tr-title"><span class="lang-en">Silence is a tool — use it</span><span class="lang-bm">Senyap adalah alat — gunakannya</span></div>
+          <div class="tr-arrow">▾</div>
+        </div>
+        <div class="tip-row-body"><span class="lang-en">After stating the Resolution, pause for 2 seconds. Most presenters rush to fill silence with more words, diluting the impact. Executives are processing — give them the room to react. Silence signals confidence. The person who fills every gap in a meeting is perceived as nervous, not thorough.</span><span class="lang-bm">Selepas menyatakan Resolusi, berhenti sebentar selama 2 saat. Kebanyakan pembentang tergesa-gesa untuk mengisi kesunyian dengan lebih banyak perkataan, mencairkan impak. Eksekutif sedang memproses — berikan mereka ruang untuk bertindak balas. Senyap menandakan keyakinan. Orang yang mengisi setiap jurang dalam mesyuarat dilihat sebagai gugup, bukan teliti.</span></div>
+      </div>
+      <div class="tip-row" onclick="toggleTip(this)">
+        <div class="tip-row-head">
+          <div class="tr-icon">🎯</div>
+          <div class="tr-title"><span class="lang-en">Anticipate the top 3 objections</span><span class="lang-bm">Jangka 3 bantahan utama</span></div>
+          <div class="tr-arrow">▾</div>
+        </div>
+        <div class="tip-row-body"><span class="lang-en">Every executive will probe: (1) "What's the cost — total, not annual?" (2) "What's the risk if we don't do this?" (3) "Have you considered Option B?" Prepare a crisp one-sentence answer for each. Write them on a card. Knowing your objections turns Q&A from threat to demonstration of mastery.</span><span class="lang-bm">Setiap eksekutif akan menyiasat: (1) "Berapa kosnya — keseluruhan, bukan tahunan?" (2) "Apa risiko jika kami tidak melakukan ini?" (3) "Adakah anda mempertimbangkan Pilihan B?" Sediakan jawapan satu ayat yang ringkas untuk setiap satu. Tulis di atas kad. Mengetahui bantahan anda mengubah S&J daripada ancaman kepada demonstrasi kepakaran.</span></div>
+      </div>
+      <div class="tip-row" onclick="toggleTip(this)">
+        <div class="tip-row-head">
+          <div class="tr-icon">✅</div>
+          <div class="tr-title"><span class="lang-en">Close with the specific ask</span><span class="lang-bm">Tutup dengan permintaan spesifik</span></div>
+          <div class="tr-arrow">▾</div>
+        </div>
+        <div class="tip-row-body"><span class="lang-en">Every executive briefing must end with a named action: "I need approval to proceed by [date]", "I am seeking a budget allocation of RM X", "I need a decision between Option A and Option B today." An open ending wastes the meeting. A specific ask respects the decision-maker's time and authority.</span><span class="lang-bm">Setiap taklimat eksekutif mesti berakhir dengan tindakan yang dinamakan: "Saya memerlukan kelulusan untuk meneruskan menjelang [tarikh]", "Saya sedang mencari peruntukan belanjawan RM X", "Saya memerlukan keputusan antara Pilihan A dan Pilihan B hari ini." Penutup terbuka membazirkan mesyuarat. Permintaan khusus menghormati masa dan wewenang pembuat keputusan.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Activity Description -->
+  <div class="card reveal">
+    <div class="card-title"><span class="ct-icon">📋</span> <span class="lang-en">Activity 6 Overview</span><span class="lang-bm">Gambaran Aktiviti 6</span></div>
+    <div class="activity-box">
+      <div class="ab-title"><span class="lang-en">Activity 6 — Your SCR Pitch</span><span class="lang-bm">Aktiviti 6 — Ucapan SCR Anda</span></div>
+      <div class="activity-tiers">
+        <!-- ── T1: SCR Quiz ── -->
+        <div class="activity-tier">
+          <div class="tier-badge" id="t1-badge">T1</div>
+          <div class="t3-block">
+            <div class="t3-header">
+              <div class="tier-desc"><strong><span class="lang-en">Quiz:</span><span class="lang-bm">Kuiz:</span></strong> <span class="lang-en">Identify correctly-structured SCR examples from a set of executive briefs (4 MCQ)</span><span class="lang-bm">Kenal pasti contoh SCR yang berstruktur dengan betul dari set taklimat eksekutif (4 MCQ)</span></div>
+              <div class="t3-actions">
+                <span class="t3-done-badge" id="t1-done">✓ Done</span>
+                <button class="t3-toggle-btn" id="t1-toggle" onclick="togglePanel('t1')"><span class="lang-en">📋 Start Quiz</span><span class="lang-bm">📋 Mula Kuiz</span></button>
+              </div>
+            </div>
+            <div class="t3-panel" id="t1-panel">
+              <div class="tx-inner" id="t1-quiz-wrap">
+                <!-- score banner injected here on submit -->
+                <div id="t1-score-banner"></div>
+                <!-- Q1 -->
+                <div class="quiz-q" id="t1-q1">
+                  <div class="quiz-q-num"><span class="lang-en">Question 1 of 4</span><span class="lang-bm">Soalan 1 daripada 4</span></div>
+                  <div class="quiz-q-text"><span class="lang-en">Which of the following briefing openings best represents the <strong>Situation</strong> in an SCR structure?</span><span class="lang-bm">Yang manakah antara pembukaan taklimat berikut paling mewakili <strong>Situasi</strong> dalam struktur SCR?</span></div>
+                  <div class="quiz-opts" id="t1-q1-opts">
+                    <div class="quiz-opt" onclick="selectOpt('t1','q1',0)"><span class="opt-key">A</span><span class="lang-en">"We therefore recommend a 6-month pilot programme starting January 2025."</span><span class="lang-bm">"Kami oleh itu mengesyorkan program perintis 6 bulan bermula Januari 2025."</span></div>
+                    <div class="quiz-opt" onclick="selectOpt('t1','q1',1)"><span class="opt-key">B</span><span class="lang-en">"Our HR policy has remained unchanged since 2018, covering 1,200 staff across 4 campuses."</span><span class="lang-bm">"Polisi HR kami tidak berubah sejak 2018, meliputi 1,200 kakitangan di 4 kampus."</span></div>
+                    <div class="quiz-opt" onclick="selectOpt('t1','q1',2)"><span class="opt-key">C</span><span class="lang-en">"Staff turnover has spiked 40% above the industry average over the past three quarters."</span><span class="lang-bm">"Pusing ganti kakitangan melonjak 40% melebihi purata industri dalam tiga suku tahun lalu."</span></div>
+                    <div class="quiz-opt" onclick="selectOpt('t1','q1',3)"><span class="opt-key">D</span><span class="lang-en">"We explored three alternatives: outsourcing, restructuring, and a recruitment freeze."</span><span class="lang-bm">"Kami meneroka tiga alternatif: outsourcing, penstrukturan semula, dan pembekuan pengambilan."</span></div>
+                  </div>
+                  <div class="quiz-feedback" id="t1-q1-fb"></div>
+                </div>
+                <!-- Q2 -->
+                <div class="quiz-q" id="t1-q2">
+                  <div class="quiz-q-num"><span class="lang-en">Question 2 of 4</span><span class="lang-bm">Soalan 2 daripada 4</span></div>
+                  <div class="quiz-q-text"><span class="lang-en">Which sentence best represents the <strong>Complication</strong> — the problem that disrupts the established situation?</span><span class="lang-bm">Ayat yang manakah paling mewakili <strong>Komplikasi</strong> — masalah yang mengganggu situasi yang telah ditetapkan?</span></div>
+                  <div class="quiz-opts" id="t1-q2-opts">
+                    <div class="quiz-opt" onclick="selectOpt('t1','q2',0)"><span class="opt-key">A</span><span class="lang-en">"The Faculty of Engineering currently has 850 undergraduate students enrolled across 6 programmes."</span><span class="lang-bm">"Fakulti Kejuruteraan kini mempunyai 850 pelajar sarjana muda yang mendaftar dalam 6 program."</span></div>
+                    <div class="quiz-opt" onclick="selectOpt('t1','q2',1)"><span class="opt-key">B</span><span class="lang-en">"We request the Board's approval to invest RM 2.1 million in a new campus safety system."</span><span class="lang-bm">"Kami memohon kelulusan Lembaga untuk melabur RM 2.1 juta dalam sistem keselamatan kampus baharu."</span></div>
+                    <div class="quiz-opt" onclick="selectOpt('t1','q2',2)"><span class="opt-key">C</span><span class="lang-en">"However, three safety incidents in the past 60 days have exposed critical gaps in our current protocols."</span><span class="lang-bm">"Walau bagaimanapun, tiga insiden keselamatan dalam 60 hari lepas telah mendedahkan jurang kritikal dalam protokol semasa kami."</span></div>
+                    <div class="quiz-opt" onclick="selectOpt('t1','q2',3)"><span class="opt-key">D</span><span class="lang-en">"The proposed solution involves upgrading security cameras, adding biometric access, and training 200 staff."</span><span class="lang-bm">"Penyelesaian yang dicadangkan melibatkan naik taraf kamera keselamatan, menambah akses biometrik, dan melatih 200 kakitangan."</span></div>
+                  </div>
+                  <div class="quiz-feedback" id="t1-q2-fb"></div>
+                </div>
+                <!-- Q3 -->
+                <div class="quiz-q" id="t1-q3">
+                  <div class="quiz-q-num"><span class="lang-en">Question 3 of 4</span><span class="lang-bm">Soalan 3 daripada 4</span></div>
+                  <div class="quiz-q-text"><span class="lang-en">A colleague's executive brief opens: <em>"We have been running the annual staff survey since 2015. Recently, results show satisfaction has fallen. We suggest improving communication channels, reviewing promotion criteria, and increasing L&D funding."</em><br>What is the main SCR flaw?</span><span class="lang-bm">Taklimat eksekutif rakan sekerja dibuka: <em>"Kami telah menjalankan tinjauan kakitangan tahunan sejak 2015. Baru-baru ini, keputusan menunjukkan kepuasan telah menurun. Kami mencadangkan penambahbaikan saluran komunikasi, semakan kriteria kenaikan pangkat, dan peningkatan dana P&P."</em><br>Apakah kelemahan SCR utama?</span></div>
+                  <div class="quiz-opts" id="t1-q3-opts">
+                    <div class="quiz-opt" onclick="selectOpt('t1','q3',0)"><span class="opt-key">A</span><span class="lang-en">The Situation is too long and detailed.</span><span class="lang-bm">Situasi terlalu panjang dan terperinci.</span></div>
+                    <div class="quiz-opt" onclick="selectOpt('t1','q3',1)"><span class="opt-key">B</span><span class="lang-en">The Complication is vague ("fallen") and the Resolution lists multiple asks with no single clear request.</span><span class="lang-bm">Komplikasi kabur ("menurun") dan Resolusi menyenaraikan pelbagai permintaan tanpa satu permintaan yang jelas.</span></div>
+                    <div class="quiz-opt" onclick="selectOpt('t1','q3',2)"><span class="opt-key">C</span><span class="lang-en">The brief has no Situation — it jumps straight to the Complication.</span><span class="lang-bm">Taklimat tiada Situasi — terus kepada Komplikasi.</span></div>
+                    <div class="quiz-opt" onclick="selectOpt('t1','q3',3)"><span class="opt-key">D</span><span class="lang-en">The Resolution should come before the Complication in an executive brief.</span><span class="lang-bm">Resolusi harus datang sebelum Komplikasi dalam taklimat eksekutif.</span></div>
+                  </div>
+                  <div class="quiz-feedback" id="t1-q3-fb"></div>
+                </div>
+                <!-- Q4 -->
+                <div class="quiz-q" id="t1-q4">
+                  <div class="quiz-q-num"><span class="lang-en">Question 4 of 4</span><span class="lang-bm">Soalan 4 daripada 4</span></div>
+                  <div class="quiz-q-text"><span class="lang-en">Which closing sentence best represents a strong <strong>Resolution</strong> in an SCR executive brief?</span><span class="lang-bm">Ayat penutup yang manakah paling mewakili <strong>Resolusi</strong> yang kuat dalam taklimat eksekutif SCR?</span></div>
+                  <div class="quiz-opts" id="t1-q4-opts">
+                    <div class="quiz-opt" onclick="selectOpt('t1','q4',0)"><span class="opt-key">A</span><span class="lang-en">"In summary, there are several areas we could look into to address this ongoing challenge."</span><span class="lang-bm">"Secara ringkasnya, terdapat beberapa bidang yang boleh kami lihat untuk menangani cabaran berterusan ini."</span></div>
+                    <div class="quiz-opt" onclick="selectOpt('t1','q4',1)"><span class="opt-key">B</span><span class="lang-en">"We request approval to launch a 90-day cross-departmental task force, with a decision required by Friday 20 December."</span><span class="lang-bm">"Kami memohon kelulusan untuk melancarkan pasukan petugas merentas jabatan selama 90 hari, dengan keputusan diperlukan menjelang Jumaat 20 Disember."</span></div>
+                    <div class="quiz-opt" onclick="selectOpt('t1','q4',2)"><span class="opt-key">C</span><span class="lang-en">"Studies have shown that organisations with strong communication frameworks outperform peers by 25%."</span><span class="lang-bm">"Kajian menunjukkan bahawa organisasi dengan rangka kerja komunikasi yang kukuh mengatasi rakan sebaya sebanyak 25%."</span></div>
+                    <div class="quiz-opt" onclick="selectOpt('t1','q4',3)"><span class="opt-key">D</span><span class="lang-en">"The team has been working hard and we appreciate their dedication to the institution."</span><span class="lang-bm">"Pasukan telah bekerja keras dan kami menghargai dedikasi mereka kepada institusi."</span></div>
+                  </div>
+                  <div class="quiz-feedback" id="t1-q4-fb"></div>
+                </div>
+                <!-- Submit row -->
+                <div style="text-align:center;margin-top:4px;">
+                  <button class="submit-btn" id="t1-submit-btn" onclick="submitQuiz()"><span class="lang-en">✓ Check My Answers</span><span class="lang-bm">✓ Semak Jawapan Saya</span></button>
+                  <button class="quiz-retry-btn" id="t1-retry-btn" style="display:none" onclick="retryQuiz()"><span class="lang-en">↺ Try Again</span><span class="lang-bm">↺ Cuba Lagi</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- ── T2: SCR Reorder ── -->
+        <div class="activity-tier">
+          <div class="tier-badge t2" id="t2-badge">T2</div>
+          <div class="t3-block">
+            <div class="t3-header">
+              <div class="tier-desc"><strong><span class="lang-en">Reorder:</span><span class="lang-bm">Susun semula:</span></strong> <span class="lang-en">Reconstruct a scrambled SCR narrative into the correct S→C→R sequence</span><span class="lang-bm">Bina semula naratif SCR yang bercampur-campur ke dalam urutan S→C→R yang betul</span></div>
+              <div class="t3-actions">
+                <span class="t3-done-badge" id="t2-done">✓ Done</span>
+                <button class="t3-toggle-btn" id="t2-toggle" onclick="togglePanel('t2')"><span class="lang-en">🔀 Reorder</span><span class="lang-bm">🔀 Susun</span></button>
+              </div>
+            </div>
+            <div class="t3-panel" id="t2-panel">
+              <div class="tx-inner">
+                <div class="ro-scenario">
+                  <strong><span class="lang-en">Scenario</span><span class="lang-bm">Senario</span></strong>
+                  <span class="lang-en">A university HR department is presenting to the Vice-Chancellor about staff absenteeism. The three blocks below are the correct S, C, and R — but they appear in the wrong order. Click each block in the correct <strong>S → C → R</strong> sequence.</span>
+                  <span class="lang-bm">Jabatan HR universiti sedang membentangkan kepada Naib Canselor mengenai ketidakhadiran kakitangan. Tiga blok di bawah adalah S, C, dan R yang betul — tetapi ia muncul dalam susunan yang salah. Klik setiap blok mengikut urutan <strong>S → C → R</strong> yang betul.</span>
+                </div>
+                <p class="ro-instructions"><span class="lang-en">👆 Tap each block in order: first the Situation, then the Complication, then the Resolution.</span><span class="lang-bm">👆 Ketik setiap blok mengikut urutan: dahulu Situasi, kemudian Komplikasi, kemudian Resolusi.</span></p>
+                <div class="ro-blocks" id="ro-blocks">
+                  <div class="ro-block" id="ro-b0" onclick="pickBlock(0)">
+                    <div class="ro-num" id="ro-n0">—</div>
+                    <div>
+                      <span class="ro-label"><span class="lang-en">Block A</span><span class="lang-bm">Blok A</span></span>
+                      <span class="lang-en">"We therefore request the VC's approval to pilot a mandatory attendance monitoring system for a 3-month trial period, beginning February 2025, at an estimated cost of RM 45,000."</span>
+                      <span class="lang-bm">"Kami oleh itu memohon kelulusan Naib Canselor untuk merintis sistem pemantauan kehadiran mandatori selama tempoh percubaan 3 bulan, bermula Februari 2025, pada anggaran kos RM 45,000."</span>
+                    </div>
+                  </div>
+                  <div class="ro-block" id="ro-b1" onclick="pickBlock(1)">
+                    <div class="ro-num" id="ro-n1">—</div>
+                    <div>
+                      <span class="ro-label"><span class="lang-en">Block B</span><span class="lang-bm">Blok B</span></span>
+                      <span class="lang-en">"UMPSA's HR Division manages attendance records for 1,850 academic and administrative staff across all three campuses, using the current biometric check-in system introduced in 2019."</span>
+                      <span class="lang-bm">"Bahagian HR UMPSA mengurus rekod kehadiran 1,850 kakitangan akademik dan pentadbiran di tiga kampus, menggunakan sistem daftar masuk biometrik semasa yang diperkenalkan pada 2019."</span>
+                    </div>
+                  </div>
+                  <div class="ro-block" id="ro-b2" onclick="pickBlock(2)">
+                    <div class="ro-num" id="ro-n2">—</div>
+                    <div>
+                      <span class="ro-label"><span class="lang-en">Block C</span><span class="lang-bm">Blok C</span></span>
+                      <span class="lang-en">"However, audit data from Q3 2024 reveals that 23% of staff recorded fewer than 70% attendance, costing an estimated 4,200 productive work-hours per month and triggering three formal complaints from heads of department."</span>
+                      <span class="lang-bm">"Walau bagaimanapun, data audit Q3 2024 mendedahkan bahawa 23% kakitangan mencatatkan kehadiran kurang daripada 70%, menyebabkan anggaran 4,200 jam kerja produktif sebulan dan mencetuskan tiga aduan rasmi daripada ketua jabatan."</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="ro-result" id="ro-result"></div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <button class="submit-btn" id="ro-submit-btn" onclick="submitReorder()"><span class="lang-en">✓ Check Order</span><span class="lang-bm">✓ Semak Susunan</span></button>
+                  <button class="quiz-retry-btn" id="ro-retry-btn" style="display:none" onclick="retryReorder()"><span class="lang-en">↺ Try Again</span><span class="lang-bm">↺ Cuba Lagi</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="activity-tier">
+          <div class="tier-badge t3" id="t3-badge">T3</div>
+          <div class="t3-block">
+            <div class="t3-header">
+              <div class="tier-desc"><strong><span class="lang-en">Write:</span><span class="lang-bm">Tulis:</span></strong> <span class="lang-en">Compose a full SCR briefing (150–200 words) for the solution you selected in Activity 5.</span><span class="lang-bm">Tulis taklimat SCR penuh (150–200 patah perkataan) untuk penyelesaian yang anda pilih dalam Aktiviti 5.</span></div>
+              <div class="t3-actions">
+                <span class="t3-done-badge" id="t3-done">✓ <span class="lang-en">Done</span><span class="lang-bm">Selesai</span></span>
+                <button class="t3-toggle-btn" id="t3-toggle" onclick="toggleT3Panel()"><span class="lang-en">✍️ Open Form</span><span class="lang-bm">✍️ Buka Borang</span></button>
+              </div>
+            </div>
+            <!-- Inline SCR form panel -->
+            <div class="t3-panel" id="t3-panel">
+              <div class="t3-inner-form">
+                <div class="fi-topic-row">
+                  <div>
+                    <label class="fi-label"><span class="lang-en">Your Scenario / Problem</span><span class="lang-bm">Senario / Masalah Anda</span></label>
+                    <select id="act6-topic" onchange="showScenarioHint(this.value)">
+                      <option value="" disabled selected>— Select your scenario —</option>
+                      <option value="The Office Pantry Problem">1. The Office Pantry Problem</option>
+                      <option value="The Never-Ending WhatsApp Group">2. The Never-Ending WhatsApp Group</option>
+                      <option value="The 15-Minute Lunch Break">3. The 15-Minute Lunch Break</option>
+                      <option value="The Parking Puzzle">4. The Parking Puzzle</option>
+                      <option value="The Rainy-Day Event">5. The Rainy-Day Event</option>
+                      <option value="The Empty Seminar Room">6. The Empty Seminar Room</option>
+                      <option value="The Low-Participation Programme">7. The Low-Participation Programme</option>
+                      <option value="The SPM Paper Leak Issue">8. The SPM Paper Leak Issue</option>
+                      <option value="The Viral WhatsApp Message">9. The Viral WhatsApp Message</option>
+                      <option value="The Two-Hour Meeting">10. The Two-Hour Meeting</option>
+                    </select>
+                    <div class="sc-hint" id="act6-sc-hint" style="display:none;"></div>
+                  </div>
+                  <div>
+                    <label class="fi-label"><span class="lang-en">Your Role / Department</span><span class="lang-bm">Peranan / Jabatan Anda</span></label>
+                    <input type="text" id="act6-role" placeholder="e.g. HR Manager, Faculty Dean…">
+                  </div>
+                </div>
+                <div class="fi fi-scr-s">
+                  <label class="fi-label"><span class="lang-en">S — Situation</span><span class="lang-bm">S — Situasi</span> <span class="scr-label-s">SITUATION</span></label>
+                  <div class="fi-hint"><span class="lang-en">What is the current, objective state? (1–2 sentences — facts everyone agrees on)</span><span class="lang-bm">Apakah keadaan semasa yang objektif? (1–2 ayat — fakta yang semua orang bersetuju)</span></div>
+                  <textarea id="act6-s" placeholder="Our department currently…" oninput="updateCount('act6-s','cnt-s',30,80)"></textarea>
+                  <div class="char-count" id="cnt-s"><span class="lang-en">Words: 0 (aim for 20–40)</span><span class="lang-bm">Patah perkataan: 0 (sasaran 20–40)</span></div>
+                </div>
+                <div class="fi fi-scr-c">
+                  <label class="fi-label"><span class="lang-en">C — Complication</span><span class="lang-bm">C — Komplikasi</span> <span class="scr-label-c">COMPLICATION</span></label>
+                  <div class="fi-hint"><span class="lang-en">What has changed or what tension exists? (The "however…" pivot — calm, factual)</span><span class="lang-bm">Apa yang telah berubah atau ketegangan apa yang wujud? (Pivot "bagaimanapun…" — tenang, faktual)</span></div>
+                  <textarea id="act6-c" placeholder="However, since…" oninput="updateCount('act6-c','cnt-c',30,80)"></textarea>
+                  <div class="char-count" id="cnt-c"><span class="lang-en">Words: 0 (aim for 20–40)</span><span class="lang-bm">Patah perkataan: 0 (sasaran 20–40)</span></div>
+                </div>
+                <div class="fi fi-scr-r">
+                  <label class="fi-label"><span class="lang-en">R — Resolution</span><span class="lang-bm">R — Resolusi</span> <span class="scr-label-r">RESOLUTION</span></label>
+                  <div class="fi-hint"><span class="lang-en">Your specific recommendation with timeline, cost, and outcome. (Lead with this — the bottom line up front)</span><span class="lang-bm">Cadangan spesifik anda dengan garis masa, kos, dan hasil. (Pimpin dengan ini — intinya di hadapan)</span></div>
+                  <textarea id="act6-r" placeholder="We recommend…" oninput="updateCount('act6-r','cnt-r',40,100)"></textarea>
+                  <div class="char-count" id="cnt-r"><span class="lang-en">Words: 0 (aim for 30–60)</span><span class="lang-bm">Patah perkataan: 0 (sasaran 30–60)</span></div>
+                </div>
+                <button class="submit-btn" id="act6-submit-btn" onclick="submitActivity6()">
+                  <div class="btn-spinner"></div>
+                  <span class="btn-text"><span class="lang-en">▶ Submit My SCR Briefing</span><span class="lang-bm">▶ Hantar Taklimat SCR Saya</span></span>
+                </button>
+                <div class="success-banner" id="act6-success">
+                  <div class="sb-icon">🎉</div>
+                  <div class="sb-title"><span class="lang-en">SCR Briefing Submitted!</span><span class="lang-bm">Taklimat SCR Dihantar!</span></div>
+                  <div class="sb-sub"><span class="lang-en">Your briefing has been recorded. Well done on crafting your first structured executive brief — take this skill into every meeting from today.</span><span class="lang-bm">Taklimat anda telah direkodkan. Tahniah kerana menghasilkan taklimat eksekutif berstruktur pertama anda — bawa kemahiran ini ke setiap mesyuarat mulai hari ini.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- ── T4: 3-Slide Planning ── -->
+        <div class="activity-tier">
+          <div class="tier-badge t4" id="t4-badge">T4</div>
+          <div class="t3-block">
+            <div class="t3-header">
+              <div class="tier-desc"><strong><span class="lang-en">Present:</span><span class="lang-bm">Bentang:</span></strong> <span class="lang-en">Develop a 3-slide executive deck using SCR to present your solution to leadership. What goes on each slide?</span><span class="lang-bm">Bangunkan set 3 slaid eksekutif menggunakan SCR untuk membentangkan penyelesaian anda kepada kepimpinan. Apa yang ada pada setiap slaid?</span></div>
+              <div class="t3-actions">
+                <span class="t3-done-badge" id="t4-done">✓ Done</span>
+                <button class="t3-toggle-btn" id="t4-toggle" onclick="togglePanel('t4')"><span class="lang-en">🖥️ Plan Deck</span><span class="lang-bm">🖥️ Rancang Slaid</span></button>
+              </div>
+            </div>
+            <div class="t3-panel" id="t4-panel">
+              <div class="tx-inner">
+                <p style="font-size:13px;color:var(--grey);margin-bottom:16px;line-height:1.5;"><span class="lang-en">Plan your 3-slide executive deck. Each slide maps to one part of SCR. Write bullet-point notes on what you would put on each slide for your chosen scenario.</span><span class="lang-bm">Rancang set 3 slaid eksekutif anda. Setiap slaid memetakan ke satu bahagian SCR. Tulis nota poin peluru tentang apa yang anda akan letakkan pada setiap slaid untuk senario pilihan anda.</span></p>
+                <div class="slide-plans">
+                  <!-- Slide 1: Situation -->
+                  <div class="slide-card">
+                    <div class="slide-card-head s-head">
+                      <span class="lang-en">Slide 1 — Situation</span><span class="lang-bm">Slaid 1 — Situasi</span>
+                    </div>
+                    <div class="slide-card-body">
+                      <p class="slide-card-hint"><span class="lang-en">Set the context. What does leadership already know? What is the established norm or background? (1–2 key facts, your data point, the agreed-upon baseline)</span><span class="lang-bm">Tetapkan konteks. Apa yang kepimpinan sudah tahu? Apakah norma atau latar belakang yang telah ditetapkan? (1–2 fakta utama, titik data anda, garis dasar yang dipersetujui)</span></p>
+                      <textarea id="t4-s1" placeholder="e.g. &#10;• Our unit manages 42 staff across 3 departments&#10;• Monthly training cost: RM 8,400&#10;• Current completion rate: 61%"></textarea>
+                    </div>
+                  </div>
+                  <!-- Slide 2: Complication -->
+                  <div class="slide-card">
+                    <div class="slide-card-head c-head">
+                      <span class="lang-en">Slide 2 — Complication</span><span class="lang-bm">Slaid 2 — Komplikasi</span>
+                    </div>
+                    <div class="slide-card-body">
+                      <p class="slide-card-hint"><span class="lang-en">What has changed or gone wrong? What is the gap, threat, or pressure point that makes action urgent right now? (Specific numbers, timeline, impact)</span><span class="lang-bm">Apa yang telah berubah atau salah? Apakah jurang, ancaman, atau titik tekanan yang membuat tindakan mendesak sekarang? (Nombor khusus, garis masa, impak)</span></p>
+                      <textarea id="t4-s2" placeholder="e.g. &#10;• Only 7 of 42 staff completed mandatory upskilling in Q3&#10;• Audit deadline: 31 March 2025&#10;• Risk: compliance failure + RM 25,000 penalty"></textarea>
+                    </div>
+                  </div>
+                  <!-- Slide 3: Resolution -->
+                  <div class="slide-card">
+                    <div class="slide-card-head r-head">
+                      <span class="lang-en">Slide 3 — Resolution</span><span class="lang-bm">Slaid 3 — Resolusi</span>
+                    </div>
+                    <div class="slide-card-body">
+                      <p class="slide-card-hint"><span class="lang-en">Your single clear recommendation. What decision do you need? By when? What will it achieve? (Be specific — avoid listing multiple options)</span><span class="lang-bm">Cadangan tunggal yang jelas. Keputusan apa yang anda perlukan? Bila? Apa yang akan dicapai? (Spesifik — elak menyenaraikan pelbagai pilihan)</span></p>
+                      <textarea id="t4-s3" placeholder="e.g. &#10;• Approve a 6-week blended learning sprint (RM 12,000)&#10;• Target: 100% completion by 28 Feb 2025&#10;• Decision needed: by Friday, 20 Dec 2024"></textarea>
+                    </div>
+                  </div>
+                </div>
+                <!-- Single ask -->
+                <div class="slide-ask">
+                  <label><span class="lang-en">Your single ask to leadership</span><span class="lang-bm">Permintaan tunggal anda kepada kepimpinan</span></label>
+                  <input type="text" id="t4-ask" placeholder="e.g. Approve RM 12,000 budget for the 6-week upskilling sprint by 20 December 2024.">
+                </div>
+                <!-- Submit -->
+                <div style="text-align:center;">
+                  <button class="submit-btn" id="t4-submit-btn" onclick="submitSlides()"><span class="lang-en">✓ Save My Deck Plan</span><span class="lang-bm">✓ Simpan Rancangan Slaid</span></button>
+                </div>
+                <div id="t4-success" style="display:none;margin-top:14px;padding:14px 16px;background:#f0fdf4;border-radius:8px;text-align:center;font-weight:700;color:#166534;font-size:14px;">
+                  <span class="lang-en">🎉 Deck plan saved! You're ready to present.</span><span class="lang-bm">🎉 Rancangan slaid disimpan! Anda bersedia untuk membentang.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chapter Nav -->
+  <div class="ch-nav">
+    <div class="ch-complete-wrap">
+      <button class="ch-complete-btn" id="cc-6" onclick="markComplete('6')"><span class="lang-en">✓ Mark Chapter 6 as Read</span><span class="lang-bm">✓ Tandakan Bab 6 Selesai Dibaca</span></button>
+    </div>
+    <button class="cta alt" style="color:var(--navy);border-color:#dce4ee;" onclick="switchChapter('5')"><span class="lang-en">← Ch 5: Evaluating Solutions</span><span class="lang-bm">← Bab 5: Menilai Penyelesaian</span></button>
+    <button class="cta primary" onclick="switchChapter('7')"><span class="lang-en">Chapter 7: Building Culture →</span><span class="lang-bm">Bab 7: Membina Budaya →</span></button>
+  </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-brand-block">
+      <div class="fb-tagline"><span class="lang-en">See · Think · Explore · Marvel</span><span class="lang-bm">Lihat · Fikir · Terokai · Kagum</span></div>
+      <div class="fb-name">UMPSA STEM Lab</div>
+    </div>
+    <div class="f-meta">
+      <span>© 2026 Nurul Hazlina Noordin · UMPSA STEM Lab Engineering Education Initiative</span>
+      <a href="https://ee.ump.edu.my/hazlina/#portfolio" target="_blank" rel="noopener" class="f-icon-btn" title="Website">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </a>
+      <a href="mailto:hazlina@umpsa.edu.my" class="f-icon-btn" title="Email">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 4 10 9 10-9"/></svg>
+      </a>
+    </div>
+    <nav class="f-links" aria-label="Footer navigation">
+      <a href="index.html"><span class="lang-en">Home</span><span class="lang-bm">Utama</span></a>
+      <a href="chapter-1.html"><span class="lang-en">Chapter 1</span><span class="lang-bm">Bab 1</span></a>
+      <a href="chapter-2.html"><span class="lang-en">Chapter 2</span><span class="lang-bm">Bab 2</span></a>
+      <a href="chapter-3.html"><span class="lang-en">Chapter 3</span><span class="lang-bm">Bab 3</span></a>
+      <a href="chapter-4.html"><span class="lang-en">Chapter 4</span><span class="lang-bm">Bab 4</span></a>
+      <a href="chapter-5.html"><span class="lang-en">Chapter 5</span><span class="lang-bm">Bab 5</span></a>
+      <a href="chapter-6.html"><span class="lang-en">Chapter 6</span><span class="lang-bm">Bab 6</span></a>
+      <a href="chapter-7.html"><span class="lang-en">Chapter 7</span><span class="lang-bm">Bab 7</span></a>
+    </nav>
+    <hr class="f-divider">
+    <p class="f-bottom">UMPSA STEM Lab Engineering Education Initiative · Thinking Smart Workshop</p>
+  </div>
+</footer>
+
+<script>const THIS_CHAPTER = '6';</script>
+<script src="shared.js"></script>
+<script>
+/* ── Scroll Reveal ── */
+(function(){
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  },{threshold:0.1});
+  els.forEach(el=>obs.observe(el));
+})();
+
+/* ── Animated counter ── */
+function animateCount(el){
+  const target = parseInt(el.dataset.target);
+  const dur = 1200;
+  const step = target / (dur/16);
+  let cur = 0;
+  const timer = setInterval(()=>{
+    cur = Math.min(cur + step, target);
+    el.textContent = Math.round(cur);
+    if(cur >= target) clearInterval(timer);
+  },16);
+}
+(function(){
+  const strip = document.querySelector('.stat-strip');
+  const obs = new IntersectionObserver((entries)=>{
+    if(entries[0].isIntersecting){
+      document.querySelectorAll('.stat-num[data-target]').forEach(animateCount);
+      obs.disconnect();
+    }
+  },{threshold:0.3});
+  if(strip) obs.observe(strip);
+})();
+
+/* ── Timer ring animation ── */
+(function(){
+  const ring = document.getElementById('tcd-ring');
+  const timer = document.getElementById('scr-timer');
+  if(!ring || !timer) return;
+  const obs = new IntersectionObserver((entries)=>{
+    if(entries[0].isIntersecting){
+      setTimeout(()=>ring.classList.add('animated'),300);
+      obs.disconnect();
+    }
+  },{threshold:0.5});
+  obs.observe(timer);
+})();
+
+/* ── Before/After SCR Flipper ── */
+function showFlip(which, btn){
+  document.querySelectorAll('.scr-flip-panel').forEach(p=>p.classList.add('hidden'));
+  document.querySelectorAll('.scr-flip-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('flip-'+which).classList.remove('hidden');
+  btn.classList.add('active');
+}
+
+/* ── Tips Accordion ── */
+function toggleTip(row){
+  const isOpen = row.classList.contains('open');
+  document.querySelectorAll('.tip-row').forEach(r=>r.classList.remove('open'));
+  if(!isOpen) row.classList.add('open');
+}
+
+/* ── Word counter ── */
+function updateCount(textareaId, countId, minTarget, maxTarget){
+  const ta = document.getElementById(textareaId);
+  const cnt = document.getElementById(countId);
+  if(!ta || !cnt) return;
+  const words = ta.value.trim().split(/\s+/).filter(w=>w.length>0).length;
+  const isEn = document.documentElement.lang !== 'bm';
+  const label = isEn ? 'Words' : 'Patah perkataan';
+  const aim = isEn ? 'aim' : 'sasaran';
+  cnt.innerHTML = `${label}: <strong>${words}</strong> (${aim} ${minTarget}–${maxTarget})`;
+  cnt.className = 'char-count';
+  if(words >= minTarget && words <= maxTarget) cnt.classList.add('ok');
+  else if(words > 0) cnt.classList.add('warn');
+}
+
+/* ── Scenario descriptions for T3 hint box ── */
+const ACT6_SC_DESC = {
+  "The Office Pantry Problem":       "Coffee, tea and snacks keep running out before lunchtime. Some staff take more than their share, while others hardly get any.",
+  "The Never-Ending WhatsApp Group": "Important announcements are buried among hundreds of messages, forwarded videos and unrelated conversations.",
+  "The 15-Minute Lunch Break":       "Everyone wants to buy lunch at the same time. The queue is long, food runs out quickly and people return late.",
+  "The Parking Puzzle":              "Staff and students complain about limited parking. Some spaces stay occupied for hours while others struggle to find one.",
+  "The Rainy-Day Event":             "Your team has organised an outdoor campus event for 100 participants. On the event day, it rains heavily.",
+  "The Empty Seminar Room":          "A seminar room is booked for several hours but sometimes nobody uses it. Meanwhile, other groups cannot find available rooms.",
+  "The Low-Participation Programme": "Your division organises an interesting programme, but only a small number of people register.",
+  "The SPM Paper Leak Issue":        "Following reports of an alleged examination paper leak, students and parents are worried and unverified information is circulating online.",
+  "The Viral WhatsApp Message":      "A message claiming a university or government agency has introduced a new policy goes viral before its authenticity is confirmed.",
+  "The Two-Hour Meeting":            "A meeting scheduled for 30 minutes regularly takes two hours. Some people dominate the discussion while others remain silent."
+};
+function showScenarioHint(val){
+  const hint = document.getElementById('act6-sc-hint');
+  if(!hint) return;
+  if(val && ACT6_SC_DESC[val]){
+    hint.textContent = ACT6_SC_DESC[val];
+    hint.style.display = 'block';
+  } else {
+    hint.style.display = 'none';
+  }
+}
+
+/* ── Activity 6 — T3 panel toggle ── */
+function toggleT3Panel(){
+  const panel  = document.getElementById('t3-panel');
+  const toggle = document.getElementById('t3-toggle');
+  const isOpen = panel.classList.toggle('open');
+  const isEn   = document.documentElement.lang !== 'bm';
+  if(isOpen){
+    toggle.innerHTML = isEn ? '▲ Close Form' : '▲ Tutup Borang';
+    // Auto-select scenario from Chapter 1 if not yet chosen
+    const topicEl = document.getElementById('act6-topic');
+    if(topicEl && !topicEl.value){
+      const sc1title = localStorage.getItem('act1_sc_title') || '';
+      if(sc1title){
+        const opt = Array.from(topicEl.options).find(o => o.value === sc1title);
+        if(opt){ topicEl.value = sc1title; showScenarioHint(sc1title); }
+      }
+    }
+    setTimeout(()=>{ panel.scrollIntoView({behavior:'smooth', block:'nearest'}); }, 50);
+  } else {
+    toggle.innerHTML = isEn ? '✍️ Open Form' : '✍️ Buka Borang';
+  }
+}
+
+function markT3Done(){
+  const badge  = document.getElementById('t3-badge');
+  const done   = document.getElementById('t3-done');
+  const toggle = document.getElementById('t3-toggle');
+  // Turn the T3 badge green
+  badge.style.background = '#16a34a';
+  badge.style.color      = '#fff';
+  // Show ✓ Done badge, hide Open Form button
+  done.classList.add('show');
+  toggle.style.display = 'none';
+  // Collapse panel after a short delay so user reads the success message
+  setTimeout(()=>{
+    document.getElementById('t3-panel').classList.remove('open');
+  }, 2200);
+}
+
+/* ── Activity 6 Submission ── */
+function submitActivity6(){
+  const topic = document.getElementById('act6-topic').value.trim();
+  const role  = document.getElementById('act6-role').value.trim();
+  const s = document.getElementById('act6-s').value.trim();
+  const c = document.getElementById('act6-c').value.trim();
+  const r = document.getElementById('act6-r').value.trim();
+
+  if(!s || !c || !r){
+    const isEn = document.documentElement.lang !== 'bm';
+    alert(isEn
+      ? 'Please complete all three SCR fields (Situation, Complication, and Resolution) before submitting.'
+      : 'Sila lengkapkan ketiga-tiga medan SCR (Situasi, Komplikasi, dan Resolusi) sebelum menghantar.');
+    return;
+  }
+
+  const btn = document.getElementById('act6-submit-btn');
+  btn.disabled = true;
+  btn.classList.add('loading');
+
+  try {
+    const p = JSON.parse(localStorage.getItem('ts_workshop_participant') || 'null');
+    tsPost({
+      event: 'activity_submit',
+      chapter: '6',
+      activity: 'SCR_Brief',
+      topic, role,
+      scr_situation: s,
+      scr_complication: c,
+      scr_resolution: r,
+      word_count_s: s.split(/\s+/).filter(w=>w).length,
+      word_count_c: c.split(/\s+/).filter(w=>w).length,
+      word_count_r: r.split(/\s+/).filter(w=>w).length,
+      staff_id:    p ? p.staff_id    : '',
+      name:        p ? p.name        : '',
+      institution: p ? p.institution : '',
+      department:  p ? p.department  : '',
+      timestamp:   new Date().toISOString()
+    });
+  } catch(e) {}
+
+  setTimeout(()=>{
+    btn.classList.remove('loading');
+    document.getElementById('act6-success').style.display = 'block';
+    document.getElementById('act6-success').scrollIntoView({behavior:'smooth',block:'center'});
+    markT3Done();
+  }, 800);
+}
+
+/* ══════════════════════════════════════════
+   GENERIC PANEL TOGGLE (T1, T2, T4)
+══════════════════════════════════════════ */
+function togglePanel(id){
+  const panel = document.getElementById(id+'-panel');
+  const toggle = document.getElementById(id+'-toggle');
+  const isOpen = panel.classList.toggle('open');
+  const isEn = document.documentElement.lang !== 'bm';
+  if(isOpen){
+    const labels = {
+      t1: isEn ? '▲ Close Quiz'  : '▲ Tutup Kuiz',
+      t2: isEn ? '▲ Close'       : '▲ Tutup',
+      t4: isEn ? '▲ Close'       : '▲ Tutup'
+    };
+    toggle.textContent = labels[id] || '▲ Close';
+    setTimeout(()=>{ panel.scrollIntoView({behavior:'smooth', block:'nearest'}); }, 50);
+  } else {
+    const labels = {
+      t1: isEn ? '📋 Start Quiz' : '📋 Mula Kuiz',
+      t2: isEn ? '🔀 Reorder'    : '🔀 Susun',
+      t4: isEn ? '🖥️ Plan Deck' : '🖥️ Rancang Slaid'
+    };
+    toggle.textContent = labels[id] || '▼ Open';
+  }
+}
+
+function markTierDone(id, color){
+  color = color || '#16a34a';
+  const badge  = document.getElementById(id+'-badge');
+  const done   = document.getElementById(id+'-done');
+  const toggle = document.getElementById(id+'-toggle');
+  if(badge){ badge.style.background = color; badge.style.color = '#fff'; }
+  if(done)  done.classList.add('show');
+  if(toggle) toggle.style.display = 'none';
+  setTimeout(()=>{
+    const panel = document.getElementById(id+'-panel');
+    if(panel) panel.classList.remove('open');
+  }, 2200);
+}
+
+/* ══════════════════════════════════════════
+   T1 — 4-MCQ QUIZ
+   Answers (0-indexed): q1=1(B), q2=2(C), q3=1(B), q4=1(B)
+══════════════════════════════════════════ */
+const T1_ANSWERS = {q1:1, q2:2, q3:1, q4:1};
+const T1_FEEDBACK_EN = {
+  q1:{ ok:'Correct! Option B sets the established context — who manages what, since when. That\'s a Situation.',
+       err:'Not quite. The Situation establishes the existing context or norm. Option B does that: "HR policy…unchanged since 2018, covering 1,200 staff." Option A is a Resolution (recommendation). Option C is a Complication (spike = problem). Option D is analysis.' },
+  q2:{ ok:'Correct! "Three safety incidents…exposed critical gaps" is the disruption — the Complication that breaks the established norm.',
+       err:'Not quite. The Complication is the disruption or problem. "Three safety incidents…exposed critical gaps" (C) fits that — it breaks the norm. Option A sets context (Situation), B makes a request (Resolution), D outlines a plan (Resolution detail).' },
+  q3:{ ok:'Correct! "Fallen" is vague — no number, no scale. And listing three separate suggestions is three asks, not one clear Resolution.',
+       err:'Look again. The key issue is in both the C and R parts: "fallen" gives no concrete data, and listing communication + promotion + L&D is three separate asks, not one clear Resolution — that\'s Option B.' },
+  q4:{ ok:'Correct! "We request approval…task force…decision required by Friday 20 December" — specific action, specific deadline. That\'s a strong Resolution.',
+       err:'Not quite. A strong Resolution names one specific ask with a deadline. Option B does both. Option A is vague. Option C is a data point with no ask. Option D is appreciation, not a request.' }
+};
+const T1_FEEDBACK_BM = {
+  q1:{ ok:'Betul! Pilihan B menetapkan konteks yang telah ditetapkan — siapa mengurus apa, sejak bila. Itulah Situasi.',
+       err:'Belum tepat. Situasi menetapkan konteks atau norma sedia ada. Pilihan B: "Polisi HR…tidak berubah sejak 2018." Pilihan A adalah Resolusi. Pilihan C adalah Komplikasi. Pilihan D adalah analisis.' },
+  q2:{ ok:'Betul! "Tiga insiden keselamatan…mendedahkan jurang kritikal" adalah gangguan — Komplikasi yang memecahkan norma.',
+       err:'Belum tepat. Komplikasi adalah gangguan atau masalah. Pilihan C: "Tiga insiden keselamatan…mendedahkan jurang kritikal." Pilihan A menetapkan konteks (Situasi), B membuat permintaan (Resolusi), D menggariskan rancangan.' },
+  q3:{ ok:'Betul! "Menurun" adalah kabur — tiada nombor. Dan menyenaraikan tiga cadangan adalah tiga permintaan, bukan satu Resolusi yang jelas.',
+       err:'Cuba lagi. Masalah ada pada C dan R: "menurun" tiada data konkrit, dan menyenaraikan tiga cadangan berasingan bukan satu Resolusi jelas — itu Pilihan B.' },
+  q4:{ ok:'Betul! "Kami memohon kelulusan…pasukan petugas…keputusan menjelang Jumaat 20 Disember" — tindakan spesifik, tarikh akhir spesifik. Itulah Resolusi yang kuat.',
+       err:'Belum tepat. Resolusi yang kuat menamakan satu permintaan spesifik dengan tarikh akhir. Pilihan B: "luluskan pasukan petugas 90 hari, keputusan menjelang Jumaat 20 Disember."' }
+};
+
+let t1Selections = {q1:null, q2:null, q3:null, q4:null};
+let t1Submitted = false;
+
+function selectOpt(tier, qid, idx){
+  if(tier !== 't1' || t1Submitted) return;
+  t1Selections[qid] = idx;
+  const opts = document.querySelectorAll('#t1-'+qid+'-opts .quiz-opt');
+  opts.forEach((o,i)=>{ o.classList.toggle('selected', i === idx); });
+}
+
+function submitQuiz(){
+  const qs = ['q1','q2','q3','q4'];
+  const unanswered = qs.filter(q => t1Selections[q] === null);
+  if(unanswered.length){
+    const isEn = document.documentElement.lang !== 'bm';
+    alert(isEn ? 'Please answer all 4 questions before submitting.' : 'Sila jawab semua 4 soalan sebelum menghantar.');
+    return;
+  }
+  t1Submitted = true;
+  const isEn = document.documentElement.lang !== 'bm';
+  const fb = isEn ? T1_FEEDBACK_EN : T1_FEEDBACK_BM;
+  let score = 0;
+  qs.forEach(qid=>{
+    const sel = t1Selections[qid];
+    const correct = T1_ANSWERS[qid];
+    const opts = document.querySelectorAll('#t1-'+qid+'-opts .quiz-opt');
+    opts.forEach((o,i)=>{
+      o.classList.remove('selected');
+      if(i === correct) o.classList.add('correct');
+      else if(i === sel && sel !== correct) o.classList.add('wrong');
+      o.onclick = null;
+    });
+    const fbEl = document.getElementById('t1-'+qid+'-fb');
+    if(fbEl){
+      const isOk = sel === correct;
+      if(isOk){ score++; fbEl.textContent = fb[qid].ok; fbEl.className='quiz-feedback show-ok'; }
+      else      { fbEl.textContent = fb[qid].err; fbEl.className='quiz-feedback show-err'; }
+    }
+  });
+  const banner = document.getElementById('t1-score-banner');
+  if(banner){
+    const pct = Math.round(score/4*100);
+    const pass = score >= 3;
+    banner.className = 'quiz-score-banner '+(pass?'pass':'fail');
+    if(isEn) banner.innerHTML = pass
+      ? '🎉 Well done! You scored <strong>'+score+'/4 ('+pct+'%)</strong>. You can identify SCR structure!'
+      : 'You scored <strong>'+score+'/4 ('+pct+'%)</strong>. Review the feedback below and try again.';
+    else banner.innerHTML = pass
+      ? '🎉 Tahniah! Anda mendapat <strong>'+score+'/4 ('+pct+'%)</strong>. Anda boleh mengenal pasti struktur SCR!'
+      : 'Anda mendapat <strong>'+score+'/4 ('+pct+'%)</strong>. Semak maklum balas di bawah dan cuba lagi.';
+  }
+  document.getElementById('t1-submit-btn').style.display = 'none';
+  if(score >= 3){
+    document.getElementById('t1-retry-btn').style.display = 'none';
+    const profile = JSON.parse(localStorage.getItem('ts_workshop_participant')||'{}');
+    tsPost({event:'act6_t1',chapter:'6',tier:'T1',score:score,total:4,pct:Math.round(score/4*100),staff_id:profile.staff_id||'',name:profile.name||'',institution:profile.institution||'',department:profile.department||''});
+    markTierDone('t1');
+  } else {
+    document.getElementById('t1-retry-btn').style.display = 'inline-block';
+  }
+}
+
+function retryQuiz(){
+  t1Selections = {q1:null, q2:null, q3:null, q4:null};
+  t1Submitted = false;
+  ['q1','q2','q3','q4'].forEach(qid=>{
+    const opts = document.querySelectorAll('#t1-'+qid+'-opts .quiz-opt');
+    opts.forEach((o,i)=>{
+      o.className='quiz-opt';
+      o.onclick = ()=>selectOpt('t1',qid,i);
+    });
+    const fbEl = document.getElementById('t1-'+qid+'-fb');
+    if(fbEl){ fbEl.className='quiz-feedback'; fbEl.textContent=''; }
+  });
+  const banner = document.getElementById('t1-score-banner');
+  if(banner){ banner.className=''; banner.innerHTML=''; }
+  document.getElementById('t1-submit-btn').style.display = '';
+  document.getElementById('t1-retry-btn').style.display = 'none';
+}
+
+/* ══════════════════════════════════════════
+   T2 — REORDER
+   Correct order S→C→R = Block B(1) → Block C(2) → Block A(0)
+══════════════════════════════════════════ */
+const RO_CORRECT = [1, 2, 0];
+let roOrder = [];
+let roLocked = false;
+
+function pickBlock(idx){
+  if(roLocked) return;
+  if(roOrder.includes(idx)){
+    const pos = roOrder.indexOf(idx);
+    roOrder.splice(pos);
+    [0,1,2].forEach(i=>{
+      if(!roOrder.includes(i)){
+        document.getElementById('ro-b'+i).classList.remove('picked');
+        document.getElementById('ro-n'+i).textContent = '—';
+      }
+    });
+    roOrder.forEach((i,p)=>{ document.getElementById('ro-n'+i).textContent = p+1; });
+    return;
+  }
+  if(roOrder.length >= 3) return;
+  roOrder.push(idx);
+  document.getElementById('ro-b'+idx).classList.add('picked');
+  document.getElementById('ro-n'+idx).textContent = roOrder.length;
+}
+
+function submitReorder(){
+  if(roOrder.length < 3){
+    const isEn = document.documentElement.lang !== 'bm';
+    alert(isEn ? 'Please click all 3 blocks to set their order first.' : 'Sila klik semua 3 blok untuk tetapkan susunannya dahulu.');
+    return;
+  }
+  roLocked = true;
+  const isCorrect = roOrder.every((v,i) => v === RO_CORRECT[i]);
+  const isEn = document.documentElement.lang !== 'bm';
+  const resultEl = document.getElementById('ro-result');
+  if(isCorrect){
+    resultEl.className = 'ro-result ok';
+    resultEl.innerHTML = isEn
+      ? '🎉 Perfect order! <strong>Block B (Situation) → Block C (Complication) → Block A (Resolution)</strong>. That\'s the correct S→C→R sequence.'
+      : '🎉 Susunan sempurna! <strong>Blok B (Situasi) → Blok C (Komplikasi) → Blok A (Resolusi)</strong>. Itulah urutan S→C→R yang betul.';
+    document.getElementById('ro-submit-btn').style.display = 'none';
+    const colours = ['var(--blue)','var(--gold)','var(--grn)'];
+    const bgs     = ['#eff6ff','#fffbeb','#f0fdf4'];
+    const labels  = ['S','C','R'];
+    RO_CORRECT.forEach((blockIdx, pos)=>{
+      const el = document.getElementById('ro-b'+blockIdx);
+      el.style.borderColor = colours[pos];
+      el.style.background  = bgs[pos];
+      const n = document.getElementById('ro-n'+blockIdx);
+      n.style.background = colours[pos];
+      n.textContent = labels[pos];
+    });
+    const profile = JSON.parse(localStorage.getItem('ts_workshop_participant')||'{}');
+    tsPost({event:'act6_t2',chapter:'6',tier:'T2',result:'correct',staff_id:profile.staff_id||'',name:profile.name||'',institution:profile.institution||'',department:profile.department||''});
+    markTierDone('t2');
+  } else {
+    resultEl.className = 'ro-result err';
+    resultEl.innerHTML = isEn
+      ? '❌ Not quite right. The correct order is <strong>S → C → R</strong>: start with what leadership knows (Block B — Situation), then the disruption (Block C — Complication), then your ask (Block A — Resolution). Try again!'
+      : '❌ Belum tepat. Susunan yang betul ialah <strong>S → C → R</strong>: mulakan dengan apa yang kepimpinan tahu (Blok B — Situasi), kemudian gangguan (Blok C — Komplikasi), kemudian permintaan anda (Blok A — Resolusi). Cuba lagi!';
+    document.getElementById('ro-retry-btn').style.display = 'inline-block';
+  }
+}
+
+function retryReorder(){
+  roOrder = [];
+  roLocked = false;
+  [0,1,2].forEach(i=>{
+    const b = document.getElementById('ro-b'+i);
+    b.classList.remove('picked');
+    b.style.borderColor = '';
+    b.style.background = '';
+    b.onclick = ()=>pickBlock(i);
+    const n = document.getElementById('ro-n'+i);
+    n.textContent = '—';
+    n.style.background = '';
+  });
+  const r = document.getElementById('ro-result');
+  r.className = 'ro-result';
+  r.innerHTML = '';
+  document.getElementById('ro-submit-btn').style.display = '';
+  document.getElementById('ro-retry-btn').style.display = 'none';
+}
+
+/* ══════════════════════════════════════════
+   T4 — 3-SLIDE PLANNING
+══════════════════════════════════════════ */
+function submitSlides(){
+  const isEn = document.documentElement.lang !== 'bm';
+  const s1  = (document.getElementById('t4-s1') ||{}).value||'';
+  const s2  = (document.getElementById('t4-s2') ||{}).value||'';
+  const s3  = (document.getElementById('t4-s3') ||{}).value||'';
+  const ask = (document.getElementById('t4-ask')||{}).value||'';
+  if(!s1.trim() || !s2.trim() || !s3.trim() || !ask.trim()){
+    alert(isEn
+      ? 'Please fill in all three slide boxes and your single ask before saving.'
+      : 'Sila isi ketiga-tiga kotak slaid dan permintaan tunggal anda sebelum menyimpan.');
+    return;
+  }
+  document.getElementById('t4-success').style.display = 'block';
+  document.getElementById('t4-submit-btn').style.display = 'none';
+  ['t4-s1','t4-s2','t4-s3','t4-ask'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) el.disabled = true;
+  });
+  const profile = JSON.parse(localStorage.getItem('ts_workshop_participant')||'{}');
+  tsPost({
+    event:'act6_t4', chapter:'6', tier:'T4',
+    slide1_situation:    s1.trim(),
+    slide2_complication: s2.trim(),
+    slide3_resolution:   s3.trim(),
+    single_ask:          ask.trim(),
+    staff_id:    profile.staff_id    || '',
+    name:        profile.name        || '',
+    institution: profile.institution || '',
+    department:  profile.department  || ''
+  });
+  markTierDone('t4', '#6B3FA0');
+}
+</script>
+</body>
+</html>

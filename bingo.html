@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BINGO Kenali Rakan | Thinking Smart</title>
+<meta name="claude:search" content="A mobile human-bingo icebreaker game in Malay for the Thinking Smart workshop warm-up. Players tap one of 25 squares on a 5x5 card, type the name of a fellow participant who matches the statement, and the page announces BINGO when a row, column or diagonal is complete. Navy and gold workshop styling with a coloured chevron strip, like a find-someone-who bingo card.">
+<style>
+/* VOICE: workshop warm-up, matching the Thinking Smart reference site
+   IDEA: the printed bingo card, now tappable on a phone
+   PICTURE: the 5x5 card in a white card, right under the navy hero
+   COLOUR and TYPE: navy #1E3A5F, gold #D4870A, light #F4F7FB; Segoe UI / system
+   LAYOUT: chevron strip, sticky nav, hero, card, rules, dark green footer */
+:root{--navy:#1E3A5F;--gold:#D4870A;--gold-lt:#F5A623;--lbg:#F4F7FB;--blue:#2563AB;--txt:#1A2340;--grey:#5A6472;--teal:#0D9488;--radius:10px;--shadow:0 2px 16px rgba(30,58,95,.10);color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--lbg);color:var(--txt);font-size:16px;line-height:1.5;overflow-x:clip}
+button,input{font-family:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold-lt);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.tagline-strip{display:flex;height:34px;overflow:hidden}
+.ts-chevron{flex:1;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#fff;position:relative}
+.ts-chevron:not(:last-child)::after{content:'';position:absolute;right:-14px;top:0;border-top:17px solid transparent;border-bottom:17px solid transparent;z-index:5}
+.ts-c1{background:#2563AB;z-index:4}.ts-c1::after{border-left:14px solid #2563AB}
+.ts-c2{background:#C0392B;z-index:3}.ts-c2::after{border-left:14px solid #C0392B}
+.ts-c3{background:#D4870A;z-index:2}.ts-c3::after{border-left:14px solid #D4870A}
+.ts-c4{background:#0D9488;z-index:1}
+.sitenav{background:var(--navy);position:sticky;top:0;z-index:20;box-shadow:0 2px 16px rgba(0,0,0,.22)}
+.sitenav .wrap{display:flex;align-items:center;gap:10px;height:52px}
+.brand{font-size:15px;font-weight:900;color:#fff;letter-spacing:-.3px;white-space:nowrap;line-height:1.2}
+.brand span{font-size:11px;font-weight:500;color:rgba(255,255,255,.6);display:block}
+.spacer{flex:1}
+.navpill{font-size:12px;font-weight:700;color:var(--navy);background:var(--gold-lt);border-radius:20px;padding:4px 12px;white-space:nowrap}
+</style>
+<div class="tagline-strip" aria-hidden="true">
+<div class="ts-chevron ts-c1">See</div><div class="ts-chevron ts-c2">Think</div><div class="ts-chevron ts-c3">Explore</div><div class="ts-chevron ts-c4">Marvel</div>
+</div>
+<nav class="sitenav" aria-label="Navigasi">
+<div class="wrap"><div class="brand">UMPSA STEM Lab<span>Thinking Smart Workshop</span></div><div class="spacer"></div><div class="navpill">Warm-Up Activity</div></div>
+</nav>
+
+<style>
+.hero{background:var(--navy);color:#fff;padding:30px 0 70px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:rgba(212,135,10,.10)}
+.hero::after{content:'';position:absolute;left:-60px;bottom:-80px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.04)}
+.hero .wrap{position:relative;z-index:1}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gold-lt);margin-bottom:8px}
+.hero h1{font-size:32px;font-weight:900;line-height:1.1;letter-spacing:-.5px;margin-bottom:8px}
+.hero h1 span{color:var(--gold-lt)}
+.hero .sub{font-size:15px;color:rgba(255,255,255,.75);line-height:1.6}
+</style>
+<header class="hero">
+<div class="wrap">
+<p class="eyebrow">Thinking Smart · From Problems to Solutions</p>
+<h1>BINGO <span>Kenali Rakan</span></h1>
+<p class="sub">Cari rakan yang padan dengan setiap petak, tanya mereka, dan tulis nama mereka. Siapa dapat satu baris dulu?</p>
+</div>
+</header>
+
+<style>
+main{margin-top:-48px;position:relative;z-index:2;padding-bottom:40px}
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 16px;margin-bottom:18px}
+.card-title{font-size:13px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #f0e8d8}
+.me{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.me label{font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.6px;white-space:nowrap}
+.me input{flex:1;font-size:16px;padding:10px 13px;border:1.5px solid #d8dde4;border-radius:8px;color:var(--txt);min-height:44px;outline:none}
+.me input:focus{border-color:var(--blue)}
+.stats{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--grey);margin-bottom:12px}
+.stats b{color:var(--navy)}
+.pill{background:var(--gold);color:#fff;font-weight:800;border-radius:20px;padding:3px 12px;font-size:12px;letter-spacing:.5px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.c{aspect-ratio:1/1.12;border:1.5px solid #d8dde4;border-radius:8px;padding:5px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;color:var(--txt);background:#fff;overflow:hidden;transition:transform .15s,border-color .15s}
+.c:active{transform:scale(.95)}
+.c.a{background:#fff8ed;border-color:#f0e0c4}
+.c .n{font-size:10px;font-weight:800;color:var(--gold);letter-spacing:.5px}
+.c .l{font-size:clamp(10px,2.8vw,13px);line-height:1.2;font-weight:700;color:var(--navy);overflow-wrap:anywhere}
+.c.done{background:var(--navy);border-color:var(--navy)}
+.c.done .n{color:var(--gold-lt)}
+.c.done .l{color:#fff;font-size:clamp(11px,3vw,14px)}
+.c.free{background:var(--gold);border-color:var(--gold);color:#fff;cursor:default;font-weight:900;font-size:clamp(11px,3.2vw,15px);letter-spacing:1px}
+.c.win{box-shadow:0 0 0 3px var(--gold-lt) inset}
+.tools{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;font-size:13.5px;color:var(--grey)}
+.nudge{display:none;font-size:13.5px;color:#C0392B;background:#fdf0ee;border-radius:8px;padding:8px 12px;margin:-4px 0 12px}
+.nudge.on{display:block}
+.sync{font-size:12px;color:var(--grey)}
+.ghost{background:#fff;border:1.5px solid #d8dde4;color:var(--navy);border-radius:8px;padding:10px 14px;min-height:44px;font-size:14px;font-weight:700;white-space:nowrap}
+</style>
+<main class="wrap">
+<section class="card">
+<div class="card-title">Kad Bingo Saya</div>
+<div class="me"><label for="myname">Nama saya</label><input id="myname" autocomplete="name" placeholder="Tulis nama anda"></div>
+<div class="nudge" id="nudge">Tulis nama anda dahulu supaya fasilitator boleh lihat kemajuan anda.</div>
+<div class="stats"><span>Petak: <b id="cnt">0</b> / 24</span><span class="pill" id="lines">0 BINGO</span></div>
+<div class="grid" id="grid" aria-label="Kad bingo 5 kali 5"></div>
+<div class="tools"><span>Tekan petak untuk tulis nama rakan.<br><span id="sync" class="sync"></span></span><button class="ghost" id="reset">Mula semula</button></div>
+</section>
+
+<style>
+.rules ol{padding-left:20px;display:grid;gap:6px;font-size:15px;line-height:1.55}
+.tip-box{background:#f0f7ff;border:1.5px solid #c8d8f0;border-radius:8px;padding:12px 14px;margin-top:14px;font-size:14px;color:var(--blue);line-height:1.6}
+</style>
+<section class="card rules">
+<div class="card-title">Cara Main</div>
+<ol>
+<li>Cari rakan yang padan dengan setiap petak.</li>
+<li>Tanya secara lisan, kemudian tulis nama mereka.</li>
+<li>Satu nama untuk satu petak sahaja. Nama sendiri tidak boleh.</li>
+<li>Petak tengah <b>BEBAS</b>.</li>
+<li>Satu baris penuh (melintang, menegak atau pepenjuru)? Jerit <b>“BINGO!”</b></li>
+</ol>
+<div class="tip-box"><b>Tip:</b> Tanya soalan susulan, “Macam mana boleh jadi?” Bertanya soalan yang betul ialah langkah pertama menyelesaikan masalah.</div>
+</section>
+</main>
+
+<style>
+footer{background:#0d2318;color:rgba(255,255,255,.65);padding:32px 16px 24px;text-align:center}
+.fb-tagline{font-size:14px;font-weight:700;color:rgba(255,255,255,.85);letter-spacing:.5px;margin-bottom:4px}
+.fb-name{font-size:11px;font-weight:800;color:rgba(255,255,255,.5);letter-spacing:3px;text-transform:uppercase;margin-bottom:18px}
+.f-bottom{font-size:11px;color:rgba(255,255,255,.4)}
+</style>
+<footer>
+<div class="fb-tagline">See · Think · Explore · Marvel</div>
+<div class="fb-name">UMPSA STEM Lab</div>
+<p class="f-bottom">© 2026 Nurul Hazlina Noordin · UMPSA STEM Lab Engineering Education Initiative · Thinking Smart Workshop</p>
+</footer>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgba(15,25,50,.75);display:none;align-items:flex-end;justify-content:center;z-index:50;backdrop-filter:blur(4px)}
+.scrim.on{display:flex}
+.sheet{background:#fff;color:var(--txt);width:100%;max-width:640px;border-radius:16px 16px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;animation:up .2s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.sheet .num{font-size:11px;font-weight:800;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase}
+.sheet h2{font-size:21px;font-weight:800;color:var(--navy);line-height:1.25}
+.sheet input{font-size:16px;padding:12px 13px;border:1.5px solid #d8dde4;border-radius:8px;color:var(--txt);min-height:48px;outline:none}
+.sheet input:focus{border-color:var(--blue)}
+.warn{font-size:14px;color:#C0392B;min-height:1em}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{flex:1;min-height:48px;border-radius:8px;border:0;background:var(--navy);color:#fff;font-weight:700;font-size:15px}
+.btn.gold{background:var(--gold)}
+.big{text-align:center;align-items:center}
+.big .bt{font-size:54px;font-weight:900;color:var(--gold);line-height:1;letter-spacing:-1px}
+</style>
+<div class="scrim" id="scrim">
+<form class="sheet" id="sheet">
+<div class="num" id="snum"></div>
+<h2 id="sq"></h2>
+<input id="sin" placeholder="Nama rakan" autocomplete="off" aria-label="Nama rakan">
+<div class="warn" id="swarn"></div>
+<div class="row"><button type="button" class="ghost" id="sclear">Padam</button><button type="button" class="ghost" id="scancel">Batal</button><button class="btn" type="submit">Simpan</button></div>
+</form>
+</div>
+<div class="scrim" id="win"><div class="sheet big"><div class="bt">BINGO!</div><div id="wmsg" style="font-size:16px;color:var(--navy)"></div><button class="btn gold" id="wok" style="width:100%">Teruskan</button></div></div>
+<div class="scrim" id="conf"><div class="sheet"><h2>Mula semula?</h2><div style="color:var(--grey)">Semua nama di kad ini akan dipadam.</div><div class="row"><button class="ghost" id="cno" style="flex:1">Batal</button><button class="btn" id="cyes">Ya, padam</button></div></div></div>
+
+<script>
+{
+const Q=[["Sarapan Nescafe hari ni","Hari ni saya sarapan Nescafe"],["Anak sulung","Saya anak sulung dalam keluarga"],["Cakap 3+ bahasa","Saya boleh bercakap 3 bahasa atau lebih"],["Sesat walau guna Waze","Saya pernah sesat walaupun guna Waze"],["Peminat bola sepak","Saya peminat bola sepak"],
+["Tidur < 6 jam","Saya tidur kurang 6 jam malam tadi"],["Baiki barang sendiri","Saya pernah baiki barang rosak sendiri"],["Lahir bulan Disember","Saya lahir pada bulan Disember"],["Suka teka-teki / Sudoku","Saya suka main teka-teki atau Sudoku"],["Teh tarik setiap hari","Saya minum teh tarik hampir setiap hari"],
+["Bela kucing","Saya bela kucing di rumah"],["Tukar plan saat akhir","Saya pernah tukar rancangan saat akhir — dan berjaya!"],null,["Kidal","Saya menulis dengan tangan kiri"],["Suka senarai to-do","Saya selalu buat senarai “to-do”"],
+["Pernah tinggal luar negara","Saya pernah tinggal di luar negara"],["Masak ikut YouTube","Saya pernah masak ikut resipi YouTube"],["Pernah jadi ketua","Saya pernah jadi ketua projek atau pasukan"],["Bangun < 6 pagi","Saya bangun sebelum 6 pagi hari ni"],["Suka cuba app baharu","Saya suka cuba aplikasi baharu"],
+["Hobi berkebun","Saya ada hobi berkebun"],["4+ adik-beradik","Saya ada lebih 4 adik-beradik"],["Idea luar biasa","Saya pernah selesaikan masalah dengan idea luar biasa"],["Pandu 30+ minit ke sini","Saya memandu lebih 30 minit untuk ke sini"],["Tulis jurnal","Saya suka menulis jurnal"]];
+/* ===== TETAPAN: tampal URL Web App Google Apps Script di sini ===== */
+const SHEET_URL='https://script.google.com/macros/s/AKfycbx51gIlrUTnaMhuuizrJqArl8qXpwZEB8yzIV8F6haOWj5SjleolbjFCfsZ0nRHhQIU/exec';
+/* ================================================================ */
+const KEY='bingo-kenali-rakan-v1';
+const $=id=>document.getElementById(id);
+let st={me:'',names:Array(25).fill(''),seen:0,pid:''};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.names)&&s.names.length===25)st=Object.assign(st,s)}catch(e){}
+if(!st.pid)st.pid='P'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+let timer=null;
+function sync(){
+  if(!SHEET_URL)return;
+  clearTimeout(timer);
+  timer=setTimeout(()=>{
+    if(!st.me.trim()){$('sync').textContent='Belum dihantar: tulis nama anda dahulu.';return}
+    const body={pid:st.pid,name:st.me.trim(),filled:st.names.filter(Boolean).length,lines:winning().length,squares:Q.map((q,i)=>q?[q[0],st.names[i]||'']:null).filter(Boolean)};
+    $('sync').textContent='Menghantar…';
+    fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})
+      .then(()=>{$('sync').textContent='Dihantar kepada fasilitator ✓ '+new Date().toLocaleTimeString('ms-MY',{hour:'2-digit',minute:'2-digit'})})
+      .catch(()=>{$('sync').textContent='Tiada sambungan. Akan cuba lagi bila anda simpan petak seterusnya.'});
+  },700);
+}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}sync()};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const numOf=i=>i<12?i+1:i;
+const pad=i=>String(numOf(i)).padStart(2,'0');
+const LINES=[];
+for(let r=0;r<5;r++)LINES.push([0,1,2,3,4].map(c=>r*5+c));
+for(let c=0;c<5;c++)LINES.push([0,1,2,3,4].map(r=>r*5+c));
+LINES.push([0,6,12,18,24],[4,8,12,16,20]);
+const filled=i=>i===12||!!st.names[i];
+const winning=()=>LINES.filter(l=>l.every(filled));
+let cur=-1;
+function render(){
+  const w=winning(),wset=new Set(w.flat());
+  $('grid').innerHTML=Q.map((q,i)=>{
+    if(!q)return `<div class="c free">BEBAS</div>`;
+    const r=Math.floor(i/5),c=i%5,alt=(r+c)%2?' a':'';
+    const nm=st.names[i];
+    return `<button class="c${nm?' done':alt}${wset.has(i)&&nm?' win':''}" data-i="${i}" aria-label="${esc(q[1])}${nm?', '+esc(nm):''}"><span class="n">${pad(i)}</span><span class="l">${esc(nm||q[0])}</span></button>`;
+  }).join('');
+  $('cnt').textContent=st.names.filter(Boolean).length;
+  $('lines').textContent=w.length+' BINGO';
+  return w.length;
+}
+function open(i){
+  if(!st.me.trim()){$('nudge').classList.add('on');$('myname').focus();return}
+  cur=i;$('snum').textContent='Petak '+pad(i);
+  $('sq').textContent=Q[i][1];$('sin').value=st.names[i]||'';$('swarn').textContent='';
+  $('scrim').classList.add('on');setTimeout(()=>$('sin').focus(),50);
+}
+const close=id=>$(id).classList.remove('on');
+$('grid').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)open(+b.dataset.i)});
+$('sheet').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=$('sin').value.trim().replace(/\s+/g,' ');
+  if(!v){$('swarn').textContent='Tulis nama rakan dahulu.';return}
+  const low=v.toLowerCase();
+  if(st.me&&low===st.me.trim().toLowerCase()){$('swarn').textContent='Nama sendiri tidak boleh. Cari rakan lain!';return}
+  const dup=st.names.findIndex((n,j)=>j!==cur&&n&&n.toLowerCase()===low);
+  if(dup>=0){$('swarn').textContent='Nama ini sudah ada di petak '+pad(dup)+'. Satu nama, satu petak.';return}
+  const before=winning().length;
+  st.names[cur]=v;save();close('scrim');
+  const after=render();
+  if(after>before){
+    const full=st.names.filter(Boolean).length===24;
+    $('wmsg').textContent=full?'Kad penuh! Hebat. Angkat tangan dan beritahu fasilitator.':(after===1?'Satu baris penuh! Jerit “BINGO!” dan angkat tangan.':after+' baris penuh! Teruskan untuk kad penuh.');
+    $('win').classList.add('on');
+  }
+});
+$('sclear').onclick=()=>{st.names[cur]='';save();close('scrim');render()};
+$('scancel').onclick=()=>close('scrim');
+$('scrim').addEventListener('click',e=>{if(e.target.id==='scrim')close('scrim')});
+$('wok').onclick=()=>close('win');
+$('reset').onclick=()=>$('conf').classList.add('on');
+$('cno').onclick=()=>close('conf');
+$('cyes').onclick=()=>{st.names=Array(25).fill('');save();close('conf');render()};
+$('myname').value=st.me;
+$('myname').addEventListener('input',e=>{st.me=e.target.value;if(st.me.trim())$('nudge').classList.remove('on');save()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')['scrim','win','conf'].forEach(close)});
+render();
+if(st.me.trim()&&st.names.some(Boolean))sync();
+}
+</script>
+</body>
+</html>

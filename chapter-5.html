@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 5 — Evaluating Solutions | Thinking Smart Workshop</title>
+<style>
+:root{
+  --navy:#1E3A5F;--gold:#D4870A;--gold-lt:#F5A623;
+  --blue:#2563AB;--grn:#1B7A3B;--red:#C0392B;--pur:#6B3FA0;--teal:#0D9488;
+  --txt:#1e293b;--grey:#64748b;--lbg:#f8fafc;--radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--txt);background:#f1f5f9;line-height:1.6;}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px;}
+.tagline-strip{display:flex;height:40px;overflow:hidden;}
+.ts-chevron{flex:1;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#fff;position:relative;}
+.ts-chevron:not(:last-child)::after{content:'';position:absolute;right:-18px;top:0;width:0;height:0;border-top:20px solid transparent;border-bottom:20px solid transparent;z-index:5;}
+.ts-c1{background:#2563AB;z-index:4;}.ts-c1::after{border-left:18px solid #2563AB;}
+.ts-c2{background:#C0392B;z-index:3;}.ts-c2::after{border-left:18px solid #C0392B;}
+.ts-c3{background:#D4870A;z-index:2;}.ts-c3::after{border-left:18px solid #D4870A;}
+.ts-c4{background:#0D9488;z-index:1;}
+.sitenav{background:var(--navy);padding:0 20px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.2);}
+.sitenav .wrap{display:flex;align-items:center;gap:4px;height:52px;}
+.brand{font-size:14px;font-weight:800;color:#fff;text-decoration:none;margin-right:8px;white-space:nowrap;line-height:1.2;}
+.brand span{display:block;font-size:11px;font-weight:500;color:rgba(255,255,255,.55);}
+.nl{font-size:13px;color:rgba(255,255,255,.65);text-decoration:none;padding:6px 10px;border-radius:6px;white-space:nowrap;transition:all .15s;}
+.nl:hover{background:rgba(255,255,255,.1);color:#fff;}
+.navsel{position:relative;}
+.navsel summary{font-size:13px;color:rgba(255,255,255,.65);padding:6px 10px;border-radius:6px;cursor:pointer;list-style:none;white-space:nowrap;transition:all .15s;}
+.navsel summary::-webkit-details-marker{display:none;}
+.navsel summary:hover,.navsel[open] summary{background:rgba(255,255,255,.1);color:#fff;}
+.navmenu{position:absolute;top:calc(100% + 6px);left:0;background:#fff;border-radius:10px;padding:6px;min-width:240px;box-shadow:0 8px 32px rgba(0,0,0,.18);z-index:200;}
+.navmenu a{display:block;padding:8px 12px;font-size:13px;color:var(--navy);text-decoration:none;border-radius:6px;transition:background .12s;}
+.navmenu a:hover,.navmenu a.active{background:#f1f5f9;color:var(--blue);}
+.spacer{flex:1;}
+.ch-progress{max-width:980px;margin:0 auto;padding:24px 20px 0;}
+.cp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;}
+.cp-cell{background:#fff;border-radius:8px;box-shadow:var(--shadow);padding:12px 8px;text-align:center;cursor:pointer;transition:all .2s;border:2px solid transparent;}
+.cp-cell:hover{border-color:var(--gold);transform:translateY(-2px);}
+.cp-cell.active-ch{border-color:var(--gold);background:#fff8ed;}
+.cp-cell.ch-done{border-top-color:#16a34a;}
+.cp-cell .cpn{font-size:11px;font-weight:800;color:var(--grey);text-transform:uppercase;letter-spacing:1px;}
+.cp-cell.ch-done .cpn{color:#16a34a;}
+.cp-cell .cpt{font-size:11px;font-weight:700;color:var(--navy);margin-top:3px;line-height:1.3;}
+@media(max-width:620px){.cp-grid{grid-template-columns:repeat(4,1fr);}}
+.site-body{max-width:980px;margin:0 auto;padding:24px 20px 60px;}
+.chapter{display:flex;flex-direction:column;gap:20px;}
+.ch-hero{background:linear-gradient(135deg,var(--navy) 0%,#2a5088 100%);border-radius:var(--radius);padding:36px 40px;color:#fff;}
+.ch-num{font-size:11px;font-weight:800;color:rgba(255,255,255,.5);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;}
+.ch-hero h2{font-size:28px;font-weight:900;color:#fff;margin-bottom:6px;}
+.ch-sub{font-size:16px;color:var(--gold-lt);font-weight:700;margin-bottom:14px;}
+.ch-tagline{font-size:14px;color:rgba(255,255,255,.75);line-height:1.65;margin-bottom:14px;font-style:italic;border-left:3px solid var(--gold);padding-left:14px;}
+.ch-lo{font-size:13px;color:rgba(255,255,255,.8);line-height:1.6;background:rgba(255,255,255,.08);border-radius:8px;padding:12px 16px;}
+.card{background:#fff;border-radius:var(--radius);padding:24px 28px;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.card-title{font-size:16px;font-weight:800;color:var(--navy);margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+.ct-icon{font-size:20px;}
+p{font-size:14px;color:var(--txt);line-height:1.65;}
+.cta{padding:10px 20px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;border:2px solid transparent;transition:all .2s;font-family:inherit;}
+.cta.primary{background:var(--navy);color:#fff;}
+.cta.primary:hover{background:var(--blue);}
+.tip-box{background:#fffbf0;border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:12px 16px;font-size:13.5px;color:#7a5a0a;margin-top:14px;line-height:1.6;}
+.example-box{background:#f0f4fb;border-radius:8px;padding:16px 18px;margin-top:14px;}
+.eb-label{font-size:11px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;}
+.example-box p{font-size:13.5px;color:var(--txt);margin-bottom:6px;}
+.case-study{border:1px solid #e8edf4;border-radius:10px;overflow:hidden;margin-bottom:14px;}
+.case-study:last-child{margin-bottom:0;}
+.cs-header{background:var(--navy);color:#fff;padding:10px 16px;font-size:13px;font-weight:700;}
+.cs-org{color:var(--gold-lt);}
+.cs-body{padding:14px 16px;font-size:13.5px;color:var(--txt);line-height:1.65;}
+.cs-insight{background:var(--navy);color:var(--gold-lt);font-weight:700;font-size:13px;padding:8px 12px;border-radius:6px;margin-top:10px;font-style:italic;}
+.cs-discussion{color:var(--blue);font-size:13px;margin-top:8px;font-weight:600;}
+.impact-matrix{display:grid;grid-template-columns:1fr 1fr;gap:3px;border-radius:10px;overflow:hidden;border:1px solid #dce4ee;margin-bottom:14px;}
+.im-cell{padding:16px;position:relative;}
+.imc-label{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;margin-bottom:4px;}
+.imc-emoji{font-size:11px;color:#94a3b8;display:block;margin-bottom:6px;}
+.im-cell .imc-desc{font-size:12.5px;line-height:1.5;}
+.im-tl{background:#e8f5e9;}.im-tl .imc-label{color:#1B7A3B;}
+.im-tr{background:#fff3e0;}.im-tr .imc-label{color:#D4870A;}
+.im-bl{background:#fce4ec;}.im-bl .imc-label{color:#C0392B;}
+.im-br{background:#f3e5f5;}.im-br .imc-label{color:#6B3FA0;}
+.im-axes{display:grid;grid-template-columns:28px 1fr;grid-template-rows:1fr 28px;gap:3px;margin-bottom:4px;}
+.im-y-label{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;font-weight:800;color:var(--navy);text-align:center;letter-spacing:1px;text-transform:uppercase;grid-row:1;grid-column:1;}
+.im-matrix-wrap{grid-row:1;grid-column:2;}
+.im-x-label{font-size:11px;font-weight:800;color:var(--navy);text-align:center;letter-spacing:1px;text-transform:uppercase;grid-row:2;grid-column:2;padding-top:4px;}
+.scr-block{display:flex;flex-direction:column;gap:12px;margin-top:4px;}
+.scr-part{border-radius:8px;padding:16px 18px;}
+.scr-part.s{background:#e8f0fb;border-left:4px solid var(--blue);}
+.scr-part.c{background:#fff3e0;border-left:4px solid var(--gold);}
+.scr-part.r{background:#e8f5e9;border-left:4px solid var(--grn);}
+.scr-part .sp-label{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.scr-part.s .sp-label{color:var(--blue);}
+.scr-part.c .sp-label{color:var(--gold);}
+.scr-part.r .sp-label{color:var(--grn);}
+.scr-part p{font-size:13.5px;color:var(--txt);line-height:1.6;}
+.fw-row{display:flex;align-items:flex-start;gap:14px;background:var(--lbg);border-radius:8px;padding:14px 16px;margin-bottom:8px;}
+.fw-key{font-size:18px;font-weight:900;color:var(--navy);min-width:28px;line-height:1.2;}
+.fw-val{font-size:13.5px;color:var(--txt);line-height:1.6;}
+.takeaway-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:4px;}
+.tk-cell{background:var(--lbg);border-radius:8px;padding:14px 16px;border-left:4px solid var(--gold);}
+.tk-cell .tk-num{font-size:11px;font-weight:800;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;}
+.tk-cell .tk-text{font-size:13.5px;color:var(--txt);line-height:1.6;font-weight:600;}
+.ch-nav{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;}
+/* Concept cards */
+.concept-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:4px;}
+.cc-card{border-radius:10px;padding:18px 16px;border:2px solid transparent;position:relative;overflow:hidden;}
+.cc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;}
+.cc-blue{background:#eff6ff;border-color:#bfdbfe;}.cc-blue::before{background:var(--blue);}
+.cc-grn{background:#f0fdf4;border-color:#bbf7d0;}.cc-grn::before{background:var(--grn);}
+.cc-gold{background:#fffbeb;border-color:#fde68a;}.cc-gold::before{background:var(--gold);}
+.cc-pur{background:#f5f3ff;border-color:#ddd6fe;}.cc-pur::before{background:var(--pur);}
+.cc-red{background:#fff1f2;border-color:#fecdd3;}.cc-red::before{background:var(--red);}
+.cc-teal{background:#f0fdfa;border-color:#99f6e4;}.cc-teal::before{background:var(--teal);}
+.cc-icon{font-size:28px;margin-bottom:10px;display:block;}
+.cc-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--grey);margin-bottom:4px;}
+.cc-title{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:6px;}
+.cc-desc{font-size:12.5px;color:var(--grey);line-height:1.55;}
+/* Bias / trap cards */
+.bias-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:12px;}
+.bias-card{background:#fff5f5;border:1.5px solid #fecaca;border-radius:9px;padding:14px 15px;}
+.bias-card .bc-icon{font-size:22px;margin-bottom:6px;}
+.bias-card .bc-name{font-size:12px;font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.7px;margin-bottom:4px;}
+.bias-card .bc-desc{font-size:12px;color:#78350f;line-height:1.5;}
+.bias-card .bc-fix{font-size:11.5px;color:var(--grn);font-weight:700;margin-top:6px;}
+/* WDM preview table */
+.wdm-preview{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px;}
+.wdm-preview th{background:var(--navy);color:#fff;padding:9px 12px;text-align:left;font-size:11.5px;font-weight:700;}
+.wdm-preview td{padding:9px 12px;border-bottom:1px solid #e8edf4;vertical-align:middle;}
+.wdm-preview tr:nth-child(even) td{background:#f8fafc;}
+.wdm-preview .wdm-score{font-weight:800;color:var(--blue);}
+.wdm-preview .wdm-best{background:#e8f5e9 !important;}
+.wdm-preview .wdm-best td:first-child::before{content:'🏆 ';font-size:12px;}
+/* Activity 5 */
+.act5-scenario-box{background:linear-gradient(135deg,#f8fafc,#f0f4fb);border:2px solid #dce4ee;border-radius:10px;padding:16px 20px;margin-bottom:16px;}
+.act5-sc-label{font-size:11px;font-weight:800;color:var(--grey);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.act5-sc-title{font-size:15px;font-weight:800;color:var(--navy);margin-bottom:4px;}
+.act5-sc-desc{font-size:13px;color:var(--grey);line-height:1.5;}
+.act5-ideas-box{background:#f0f4fb;border-radius:10px;padding:16px 18px;margin-bottom:16px;}
+.act5-ideas-label{font-size:11px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;}
+.idea-pill{background:#fff;border:1.5px solid #bfdbfe;border-radius:8px;padding:8px 14px;font-size:13px;color:var(--navy);font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:8px;}
+.idea-num{background:var(--blue);color:#fff;font-size:10px;font-weight:800;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+/* Plot section */
+.plot-section{margin-bottom:16px;}
+.plot-title{font-size:13px;font-weight:800;color:var(--navy);margin-bottom:10px;}
+.plot-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.plot-quadrant{border-radius:9px;padding:12px 14px;cursor:pointer;border:2.5px solid transparent;transition:all .2s;}
+.plot-quadrant.pq-tl{background:#e8f5e9;}.plot-quadrant.pq-tl.selected{border-color:#1B7A3B;box-shadow:0 0 0 3px rgba(27,122,59,.15);}
+.plot-quadrant.pq-tr{background:#fff3e0;}.plot-quadrant.pq-tr.selected{border-color:#D4870A;box-shadow:0 0 0 3px rgba(212,135,10,.15);}
+.plot-quadrant.pq-bl{background:#fce4ec;}.plot-quadrant.pq-bl.selected{border-color:#C0392B;box-shadow:0 0 0 3px rgba(192,57,43,.15);}
+.plot-quadrant.pq-br{background:#f3e5f5;}.plot-quadrant.pq-br.selected{border-color:#6B3FA0;box-shadow:0 0 0 3px rgba(107,63,160,.15);}
+.pq-name{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;margin-bottom:3px;}
+.pq-tl .pq-name{color:#1B7A3B;}.pq-tr .pq-name{color:#D4870A;}
+.pq-bl .pq-name{color:#C0392B;}.pq-br .pq-name{color:#6B3FA0;}
+.pq-desc{font-size:11px;color:var(--grey);line-height:1.4;}
+.idea-block{background:#f8fafc;border:1.5px solid #dce4ee;border-radius:9px;padding:14px 16px;margin-bottom:12px;}
+.ib-header{font-size:13px;font-weight:800;color:var(--navy);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+/* WDM builder */
+.wdm-builder{margin-bottom:16px;}
+.wdm-b-label{font-size:12px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:.7px;margin-bottom:10px;}
+.wdm-table{width:100%;border-collapse:collapse;font-size:12.5px;}
+.wdm-table th{background:#1E3A5F;color:#fff;padding:9px 10px;text-align:center;font-size:11px;font-weight:700;}
+.wdm-table th:first-child{text-align:left;}
+.wdm-table td{padding:9px 10px;border:1px solid #e8edf4;vertical-align:middle;text-align:center;}
+.wdm-table td:first-child{text-align:left;font-weight:600;color:var(--navy);font-size:12px;}
+.wdm-table input[type="number"]{width:52px;border:1.5px solid #d1daea;border-radius:5px;padding:4px 6px;font-size:12.5px;text-align:center;font-family:inherit;color:var(--txt);}
+.wdm-table input[type="number"]:focus{outline:none;border-color:var(--blue);}
+.wdm-table .wdm-wt{font-size:11px;color:var(--grey);font-weight:600;}
+.wdm-total{font-weight:900;color:var(--blue);font-size:14px;}
+.wdm-best-row td{background:#e8f5e9;}
+.wdm-result-box{background:#fffbf0;border:1.5px solid #fde68a;border-radius:9px;padding:14px 16px;margin-top:10px;display:none;}
+.wdm-result-box .wr-label{font-size:11px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.wdm-result-box .wr-winner{font-size:14px;font-weight:800;color:var(--navy);}
+/* Answer fields */
+.ans-block{margin:10px 0 4px;}
+.ans-label{font-size:11px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px;}
+.ans-ta{width:100%;box-sizing:border-box;border:1.5px solid #d1daea;border-radius:8px;padding:11px 14px;font-size:13.5px;font-family:inherit;color:#1e293b;background:#fafcff;resize:vertical;min-height:68px;line-height:1.55;transition:border-color .15s;}
+.ans-ta:focus{outline:none;border-color:var(--blue);background:#fff;}
+.ans-ta::placeholder{color:#b0bac9;font-style:italic;}
+.act5-submit{display:block;width:100%;margin-top:14px;padding:14px;background:var(--grn);color:#fff;font-size:14px;font-weight:800;border:none;border-radius:9px;cursor:pointer;letter-spacing:.3px;transition:background .15s;}
+.act5-submit:hover{background:#155f2f;}
+.act5-saved-msg{display:none;margin-top:10px;padding:11px 16px;background:#e8f5e9;border:1.5px solid #a5d6a7;border-radius:7px;font-size:13px;color:#1B7A3B;font-weight:700;text-align:center;}
+/* Info row */
+.info-row{display:flex;gap:16px;margin-top:14px;flex-wrap:wrap;}
+.info-pill{display:flex;align-items:center;gap:8px;background:#f0f4fb;border-radius:8px;padding:10px 14px;flex:1;min-width:140px;}
+.ip-icon{font-size:20px;}
+.ip-text{font-size:12px;color:var(--grey);line-height:1.4;}
+.ip-text strong{display:block;color:var(--navy);font-size:13px;}
+/* Stat row */
+.stat-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:4px;}
+.stat-cell{background:var(--lbg);border-radius:9px;padding:14px 12px;text-align:center;border-top:3px solid var(--gold);}
+.stat-num{font-size:26px;font-weight:900;color:var(--navy);}
+.stat-label{font-size:11.5px;color:var(--grey);margin-top:3px;line-height:1.3;}
+.ch-complete-wrap{text-align:center;padding:24px 0 12px;border-top:1px solid rgba(30,58,95,.08);margin-top:28px;}
+.ch-complete-btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--navy);background:transparent;color:var(--navy);border-radius:8px;padding:10px 24px;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;font-family:inherit;}
+.ch-complete-btn:hover{background:var(--navy);color:#fff;}
+.ch-complete-btn.done{background:#16a34a;border-color:#16a34a;color:#fff;cursor:default;}
+.ch-complete-btn.done:hover{background:#16a34a;}
+html[lang="bm"] .lang-en{display:none;}
+html[lang="en"] .lang-bm{display:none;}
+.lang-toggle{display:flex;background:rgba(255,255,255,.12);border-radius:20px;padding:2px;margin-left:8px;}
+.lt-btn{font-size:11px;font-weight:800;color:rgba(255,255,255,.55);padding:4px 11px;border-radius:16px;cursor:pointer;border:none;background:transparent;letter-spacing:.5px;transition:all .2s;font-family:inherit;}
+.lt-btn.active{background:#fff;color:var(--navy);}
+.reg-overlay{position:fixed;inset:0;background:rgba(15,25,50,.88);z-index:999;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);}
+.reg-overlay.hidden{display:none;}
+.reg-modal{background:#fff;border-radius:16px;padding:40px;max-width:500px;width:calc(100% - 40px);box-shadow:0 32px 80px rgba(0,0,0,.4);}
+.reg-dots{display:flex;gap:7px;margin-bottom:18px;}
+.reg-dot{width:10px;height:10px;border-radius:50%;}
+.reg-modal h2{font-size:22px;font-weight:800;color:var(--navy);margin-bottom:5px;}
+.reg-sub{font-size:13px;color:var(--grey);margin-bottom:24px;line-height:1.5;}
+.rf-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.rf-full{margin-bottom:12px;}
+.reg-form label{display:block;font-size:11px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px;}
+.reg-form input,.reg-form select{width:100%;padding:10px 13px;border:1.5px solid #d8dde4;border-radius:8px;font-size:14px;color:var(--txt);outline:none;background:#fff;transition:border .15s;font-family:inherit;}
+.reg-form input:focus,.reg-form select:focus{border-color:var(--blue);}
+.reg-submit{width:100%;background:var(--navy);color:#fff;border:none;border-radius:8px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;margin-top:8px;transition:background .15s;font-family:inherit;}
+.reg-submit:hover{background:var(--blue);}
+.pc-chip{display:none;align-items:center;gap:8px;background:rgba(255,255,255,.1);border-radius:20px;padding:4px 12px 4px 6px;}
+.pc-chip.show{display:flex;}
+.pc-avatar{width:28px;height:28px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;flex-shrink:0;}
+.pc-info{line-height:1.25;}
+.pc-name{font-size:12px;font-weight:600;color:rgba(255,255,255,.9);}
+.pc-id{font-size:10px;color:rgba(255,255,255,.5);}
+/* Scenario colors */
+.sc-badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:800;color:#fff;margin-bottom:6px;}
+/* Footer */
+footer{background:#0d2318;color:rgba(255,255,255,.65);margin-top:60px;padding:40px 20px 28px;}
+footer .wrap{max-width:980px;margin:0 auto;}
+footer .f-brand-block{text-align:center;margin-bottom:28px;}
+footer .fb-tagline{font-size:14px;font-weight:700;color:rgba(255,255,255,.85);letter-spacing:.5px;margin-bottom:4px;}
+footer .fb-name{font-size:11px;font-weight:800;color:rgba(255,255,255,.45);letter-spacing:3px;text-transform:uppercase;}
+footer .f-meta{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:28px;font-size:12px;color:rgba(255,255,255,.4);}
+footer .f-icon-btn{width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,.55);text-decoration:none;transition:all .2s;flex-shrink:0;}
+footer .f-icon-btn:hover{border-color:rgba(255,255,255,.7);color:#fff;}
+footer .f-icon-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+footer .f-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin-bottom:0;}
+footer .f-links a{font-size:12.5px;color:rgba(255,255,255,.5);text-decoration:none;padding:4px 10px;transition:color .15s;white-space:nowrap;}
+footer .f-links a::after{content:'·';margin-left:10px;color:rgba(255,255,255,.2);}
+footer .f-links a:last-child::after{display:none;}
+footer .f-links a:hover{color:rgba(255,255,255,.9);}
+footer .f-divider{border:none;border-top:1px solid rgba(255,255,255,.08);margin:22px 0 16px;}
+footer .f-bottom{font-size:11px;color:rgba(255,255,255,.25);text-align:center;}
+
+/* ── T3 inline expandable panel ── */
+.t3-block{display:flex;flex-direction:column;gap:0;width:100%;}
+.t3-header{display:flex;gap:12px;align-items:flex-start;}
+.t3-actions{display:flex;gap:8px;align-items:center;flex-shrink:0;margin-top:2px;}
+.t3-toggle-btn{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:6px;font-size:11px;font-weight:800;padding:3px 10px;cursor:pointer;transition:all .2s;font-family:inherit;white-space:nowrap;}
+.t3-toggle-btn:hover{background:rgba(255,255,255,.3);}
+.t3-done-badge{display:none;background:#16a34a;color:#fff;border-radius:6px;font-size:11px;font-weight:800;padding:3px 10px;white-space:nowrap;}
+.t3-done-badge.show{display:inline-block;}
+.t3-panel{max-height:0;overflow:hidden;transition:max-height .4s ease,opacity .3s;opacity:0;margin-top:0;}
+.t3-panel.open{max-height:1200px;opacity:1;margin-top:14px;}
+.t3-inner-form{background:#fff;border-radius:8px;padding:20px 22px;}
+.t3-inner-form .fi-label{display:block;font-size:11px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px;}
+.t3-inner-form .fi-hint{font-size:12px;color:var(--grey);margin-bottom:5px;}
+.t3-inner-form textarea,.t3-inner-form input[type=text],.t3-inner-form select{width:100%;padding:11px 13px;border:2px solid #d8e4f0;border-radius:7px;font-size:14px;color:var(--txt);font-family:inherit;line-height:1.6;transition:border .15s;outline:none;background:#fff;}
+.t3-inner-form select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%231E3A5F' d='M6 8L0 0h12z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:36px;cursor:pointer;}
+.t3-inner-form textarea{resize:vertical;min-height:84px;}
+.t3-inner-form textarea:focus,.t3-inner-form input:focus,.t3-inner-form select:focus{border-color:var(--blue);}
+.t3-inner-form .fi{margin-bottom:16px;}
+.t3-inner-form .fi-topic-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+@media(max-width:540px){.t3-inner-form .fi-topic-row{grid-template-columns:1fr;}}
+.sc-hint{margin-top:7px;background:#eef4ff;border-left:3px solid var(--blue);border-radius:0 6px 6px 0;padding:8px 12px;font-size:12.5px;color:#374151;line-height:1.5;}
+.tx-inner{background:#fff;border-radius:8px;padding:20px 22px;}
+.quiz-q{margin-bottom:22px;}
+.quiz-q-num{font-size:10px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.quiz-q-text{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:12px;line-height:1.5;}
+.quiz-opts{display:flex;flex-direction:column;gap:8px;}
+.quiz-opt{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;border:2px solid #d8e4f0;border-radius:8px;cursor:pointer;transition:all .15s;font-size:13.5px;color:var(--txt);line-height:1.5;}
+.quiz-opt:hover{border-color:var(--blue);background:#f0f6ff;}
+.quiz-opt.selected{border-color:var(--blue);background:#f0f6ff;}
+.quiz-opt.correct{border-color:#16a34a;background:#f0fdf4;color:#166534;}
+.quiz-opt.wrong{border-color:#dc2626;background:#fef2f2;color:#991b1b;}
+.quiz-opt .opt-key{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.quiz-opt.correct .opt-key{background:#16a34a;}
+.quiz-opt.wrong .opt-key{background:#dc2626;}
+.quiz-feedback{font-size:12.5px;margin-top:8px;padding:8px 12px;border-radius:6px;display:none;line-height:1.5;}
+.quiz-feedback.show-ok{display:block;background:#f0fdf4;color:#166534;border-left:3px solid #16a34a;}
+.quiz-feedback.show-err{display:block;background:#fef2f2;color:#991b1b;border-left:3px solid #dc2626;}
+.quiz-score-banner{text-align:center;padding:14px 16px;border-radius:8px;margin-bottom:16px;font-weight:800;font-size:15px;}
+.quiz-score-banner.pass{background:#f0fdf4;color:#166534;border:2px solid #86efac;}
+.quiz-score-banner.fail{background:#fef2f2;color:#991b1b;border:2px solid #fca5a5;}
+.quiz-retry-btn{background:transparent;border:2px solid var(--navy);color:var(--navy);border-radius:7px;padding:8px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:8px;}
+.quiz-retry-btn:hover{background:var(--navy);color:#fff;}
+.ro-scenario{background:#eef4ff;border-radius:8px;padding:12px 15px;margin-bottom:16px;font-size:13px;color:var(--navy);line-height:1.6;}
+.ro-scenario strong{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--blue);margin-bottom:4px;}
+.ro-instructions{font-size:13px;color:var(--grey);margin-bottom:12px;line-height:1.5;}
+.ro-blocks{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.ro-block{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:2px solid #d8e4f0;border-radius:8px;cursor:pointer;transition:all .2s;font-size:13.5px;color:var(--txt);line-height:1.6;}
+.ro-block:hover{border-color:var(--blue);background:#f8faff;}
+.ro-block.picked{border-color:var(--blue);background:#eff6ff;}
+.ro-num{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px;opacity:0;transition:opacity .2s;}
+.ro-block.picked .ro-num{opacity:1;}
+.ro-result{padding:10px 14px;border-radius:8px;margin-bottom:12px;font-size:13.5px;font-weight:700;display:none;}
+.ro-result.ok{background:#f0fdf4;color:#166534;border:2px solid #86efac;display:block;}
+.ro-result.err{background:#fef2f2;color:#991b1b;border:2px solid #fca5a5;display:block;}
+.slide-plans{display:flex;flex-direction:column;gap:14px;margin-bottom:18px;}
+.slide-card{border:2px solid #d8e4f0;border-radius:10px;overflow:hidden;}
+.slide-card-head{padding:10px 15px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#fff;}
+.slide-card-head.s-head{background:var(--blue);}
+.slide-card-head.c-head{background:var(--gold);}
+.slide-card-head.r-head{background:var(--grn);}
+.slide-card-body{padding:12px 15px;}
+.slide-card-hint{font-size:12px;color:var(--grey);margin-bottom:8px;line-height:1.4;}
+.slide-card-body textarea{width:100%;padding:10px 12px;border:2px solid #d8e4f0;border-radius:7px;font-size:13.5px;color:var(--txt);font-family:inherit;resize:vertical;min-height:70px;line-height:1.6;transition:border .15s;outline:none;}
+.slide-card-body textarea:focus{border-color:var(--blue);}
+.slide-ask{background:#fff9e6;border:2px solid var(--gold);border-radius:10px;padding:14px 16px;margin-bottom:16px;}
+.slide-ask label{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--gold);margin-bottom:6px;}
+.slide-ask input{width:100%;padding:10px 12px;border:2px solid #fde68a;border-radius:7px;font-size:14px;color:var(--txt);font-family:inherit;outline:none;transition:border .15s;}
+.slide-ask input:focus{border-color:var(--gold);}
+.scr-label-s{background:#e8f0fb;color:var(--blue);border-radius:4px;padding:2px 7px;font-size:11px;font-weight:800;margin-left:6px;}
+.scr-label-c{background:#fff3e0;color:var(--gold);border-radius:4px;padding:2px 7px;font-size:11px;font-weight:800;margin-left:6px;}
+.scr-label-r{background:#e8f5e9;color:var(--grn);border-radius:4px;padding:2px 7px;font-size:11px;font-weight:800;margin-left:6px;}
+.char-count{font-size:11px;color:var(--grey);text-align:right;margin-top:4px;}
+.submit-btn{width:100%;background:var(--navy);color:#fff;border:none;border-radius:8px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px;}
+.submit-btn:hover:not(:disabled){background:var(--blue);transform:translateY(-1px);}
+.submit-btn:disabled{background:#94a3b8;cursor:default;}
+.submit-btn .btn-spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;display:none;}
+.submit-btn.loading .btn-spinner{display:block;}
+.submit-btn.loading .btn-text{display:none;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.success-banner{display:none;background:#e8f5e9;border:2px solid #86efac;border-radius:8px;padding:16px 18px;margin-top:16px;text-align:center;}
+.success-banner .sb-icon{font-size:28px;margin-bottom:6px;}
+.success-banner .sb-title{font-size:15px;font-weight:800;color:var(--grn);margin-bottom:4px;}
+.success-banner .sb-sub{font-size:13px;color:#166534;line-height:1.5;}
+
+/* ── Tier container structure ── */
+.tiers-intro{background:var(--navy);border-radius:var(--radius);padding:16px 20px;color:#fff;margin-bottom:4px;}
+.tiers-intro h3{font-size:16px;font-weight:800;color:var(--gold-lt);margin-bottom:6px;}
+.tiers-intro p{font-size:13px;color:rgba(255,255,255,.85);line-height:1.6;}
+.tier-header{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:8px;background:var(--navy);cursor:pointer;user-select:none;transition:background .15s;}
+.tier-header:hover{background:#1a3360;}
+.tier-title{flex:1;min-width:0;}
+.tier-title strong{display:block;font-size:14px;font-weight:800;color:#fff;line-height:1.3;}
+.tier-toggle{flex-shrink:0;color:rgba(255,255,255,.7);font-size:12px;transition:transform .3s;}
+.tier-panel{padding:16px 0 4px;}
+.tier-status-badge{flex-shrink:0;font-size:11px;font-weight:800;padding:2px 8px;border-radius:4px;display:none;}
+.tier-status-badge.done{display:inline-block;background:#16a34a;color:#fff;}
+.tier-status-badge.partial{display:inline-block;background:var(--gold);color:#fff;}
+/* ── T1 Quiz ── */
+.quiz-container{background:#fff;border-radius:8px;padding:20px 22px;}
+.quiz-q{margin-bottom:22px;}
+.quiz-q-num{font-size:10px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.quiz-q-text{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:12px;line-height:1.5;}
+.quiz-opts{display:flex;flex-direction:column;gap:8px;}
+.quiz-opt{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;border:2px solid #d8e4f0;border-radius:8px;cursor:pointer;transition:all .15s;font-size:13.5px;color:var(--txt);line-height:1.5;}
+.quiz-opt:hover{border-color:var(--blue);background:#f0f6ff;}
+.quiz-opt.selected{border-color:var(--blue);background:#f0f6ff;}
+.quiz-opt.correct{border-color:#16a34a;background:#f0fdf4;color:#166534;}
+.quiz-opt.wrong{border-color:#dc2626;background:#fef2f2;color:#991b1b;}
+.quiz-opt .opt-key{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.quiz-opt.correct .opt-key{background:#16a34a;}
+.quiz-opt.wrong .opt-key{background:#dc2626;}
+.quiz-feedback{font-size:12.5px;margin-top:8px;padding:8px 12px;border-radius:6px;display:none;line-height:1.5;}
+.quiz-feedback.show-ok{display:block;background:#f0fdf4;color:#166534;border-left:3px solid #16a34a;}
+.quiz-feedback.show-err{display:block;background:#fef2f2;color:#991b1b;border-left:3px solid #dc2626;}
+.quiz-actions{padding-top:16px;border-top:1px solid #edf1f7;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.btn-submit{background:var(--grn);color:#fff;border:none;padding:11px 24px;border-radius:8px;font-size:13.5px;font-weight:800;cursor:pointer;transition:background .2s;font-family:inherit;}
+.btn-submit:hover:not(:disabled){background:#155d2e;}
+.btn-submit:disabled{background:#9db8a0;cursor:not-allowed;}
+.quiz-score-row{font-size:14px;font-weight:700;color:var(--navy);}
+/* ── T2 Reorder ── */
+.ro-container{background:#fff;border-radius:8px;padding:20px 22px;}
+.ro-scenario{background:#eef4ff;border-radius:8px;padding:12px 15px;margin-bottom:16px;font-size:13px;color:var(--navy);line-height:1.6;}
+.ro-scenario strong{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--blue);margin-bottom:4px;}
+.ro-instructions{font-size:13px;color:var(--grey);margin-bottom:12px;line-height:1.5;}
+.ro-blocks{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.ro-block{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:2px solid #d8e4f0;border-radius:8px;cursor:pointer;transition:all .2s;font-size:13.5px;color:var(--txt);line-height:1.6;}
+.ro-block:hover{border-color:var(--blue);background:#f8faff;}
+.ro-block.picked{border-color:var(--blue);background:#eff6ff;}
+.ro-num{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px;opacity:0;transition:opacity .2s;}
+.ro-block.picked .ro-num{opacity:1;}
+.ro-label{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--blue);margin-bottom:3px;}
+.ro-result{padding:10px 14px;border-radius:8px;margin-bottom:12px;font-size:13.5px;font-weight:700;display:none;}
+.ro-result.ok{background:#f0fdf4;color:#166534;border:2px solid #86efac;display:block;}
+.ro-result.err{background:#fef2f2;color:#991b1b;border:2px solid #fca5a5;display:block;}
+.btn-reset{background:transparent;border:2px solid var(--navy);color:var(--navy);border-radius:7px;padding:8px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;}
+.btn-reset:hover{background:var(--navy);color:#fff;}
+/* ── T3 SCR Writing ── */
+.t3-block{display:flex;flex-direction:column;gap:12px;background:#fff;border-radius:8px;padding:20px 22px;}
+.t3-label{display:block;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px;line-height:1.4;}
+.t3-select,.t3-input{width:100%;padding:11px 13px;border:2px solid #d8e4f0;border-radius:7px;font-size:14px;color:var(--txt);font-family:inherit;line-height:1.6;transition:border .15s;outline:none;background:#fff;box-sizing:border-box;}
+.t3-select:focus,.t3-input:focus{border-color:var(--blue);}
+.t3-hint{margin-top:4px;background:#eef4ff;border-left:3px solid var(--blue);border-radius:0 6px 6px 0;padding:8px 12px;font-size:12.5px;color:#374151;line-height:1.5;}
+.t3-textarea{display:block;width:100%;padding:11px 13px;border:2px solid #d8e4f0;border-radius:7px;font-size:13.5px;color:var(--txt);font-family:inherit;line-height:1.6;resize:vertical;outline:none;transition:border .15s;min-height:80px;box-sizing:border-box;}
+.t3-textarea:focus{border-color:var(--blue);}
+.t3-count{font-size:11px;color:var(--grey);text-align:right;margin-top:3px;}
+.t3-submit{width:100%;padding:12px 24px;font-size:14px;}
+.act-success{background:#e8f5e9;border:2px solid #86efac;border-radius:8px;padding:14px 18px;margin-top:12px;font-size:14px;font-weight:700;color:#166534;text-align:center;}
+/* ── T4 Slide Planning ── */
+.t4-container{background:#fff;border-radius:8px;padding:20px 22px;}
+.t4-intro{font-size:13.5px;color:var(--grey);margin-bottom:18px;line-height:1.6;}
+.t4-slides{display:flex;flex-direction:column;gap:14px;margin-bottom:18px;}
+.t4-slide{border:2px solid #d8e4f0;border-radius:10px;overflow:hidden;}
+.t4-slide-num{padding:10px 16px;background:var(--navy);font-size:12px;font-weight:800;color:var(--gold-lt);text-transform:uppercase;letter-spacing:.8px;}
+.t4-label{display:block;font-size:12.5px;color:var(--grey);padding:10px 16px 6px;line-height:1.4;}
+.t4-textarea{display:block;width:calc(100% - 32px);margin:0 16px 10px;padding:10px 12px;border:2px solid #d8e4f0;border-radius:7px;font-size:13.5px;color:var(--txt);font-family:inherit;resize:vertical;min-height:70px;line-height:1.6;transition:border .15s;outline:none;}
+.t4-textarea:focus{border-color:var(--blue);}
+.t4-ask-block{background:#fff9e6;border:2px solid var(--gold);border-radius:10px;padding:14px 16px;margin-bottom:16px;}
+.t4-submit{width:100%;padding:12px 24px;font-size:14px;}
+
+.tier-badge{flex-shrink:0;background:var(--gold);color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:4px;margin-top:2px;}
+.tier-badge.t2{background:rgba(255,255,255,.2);}
+.tier-badge.t3{background:rgba(255,255,255,.3);}
+.tier-badge.t4{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);}
+.tier-desc{font-size:13px;color:rgba(255,255,255,.85);line-height:1.55;}
+.tier-desc strong{color:#fff;}
+</style>
+</head>
+<body>
+
+<div class="tagline-strip" aria-hidden="true">
+  <div class="ts-chevron ts-c1"><span class="lang-en">SEE</span><span class="lang-bm">LIHAT</span></div>
+  <div class="ts-chevron ts-c2"><span class="lang-en">THINK</span><span class="lang-bm">FIKIR</span></div>
+  <div class="ts-chevron ts-c3"><span class="lang-en">EXPLORE</span><span class="lang-bm">TEROKAI</span></div>
+  <div class="ts-chevron ts-c4"><span class="lang-en">MARVEL</span><span class="lang-bm">KAGUM</span></div>
+</div>
+
+<div class="reg-overlay" id="reg-overlay">
+  <div class="reg-modal">
+    <div class="reg-dots">
+      <div class="reg-dot" style="background:#2563AB"></div>
+      <div class="reg-dot" style="background:#C0392B"></div>
+      <div class="reg-dot" style="background:#D4870A"></div>
+      <div class="reg-dot" style="background:#0D9488"></div>
+    </div>
+    <h2><span class="lang-en">Thinking Smart Workshop</span><span class="lang-bm">Bengkel Pemikiran Pintar</span></h2>
+    <p class="reg-sub"><span class="lang-en">Please register to access the interactive reference guide. Your chapter progress will be saved automatically.</span><span class="lang-bm">Sila daftar untuk mengakses panduan rujukan interaktif ini. Kemajuan bab anda akan disimpan secara automatik.</span></p>
+    <form class="reg-form" id="reg-form" onsubmit="handleRegister(event)">
+      <div class="rf-full"><label><span class="lang-en">Full Name *</span><span class="lang-bm">Nama Penuh *</span></label><input type="text" id="rf-name" required placeholder="e.g. Dr. Ahmad Bin Ali"></div>
+      <div class="rf-row">
+        <div><label><span class="lang-en">Staff / Employee ID *</span><span class="lang-bm">No. Staf / Pekerja *</span></label><input type="text" id="rf-id" required placeholder="e.g. P12345"></div>
+        <div><label><span class="lang-en">Gender</span><span class="lang-bm">Jantina</span></label><select id="rf-gender"><option value="">— Select —</option><option value="Male">Male</option><option value="Female">Female</option></select></div>
+      </div>
+      <div class="rf-full"><label><span class="lang-en">Email *</span><span class="lang-bm">E-mel *</span></label><input type="email" id="rf-email" required placeholder="you@institution.edu.my"></div>
+      <div class="rf-row">
+        <div><label><span class="lang-en">Institution / Organisation</span><span class="lang-bm">Institusi / Organisasi</span></label><input type="text" id="rf-institution" placeholder="e.g. UMPSA"></div>
+        <div><label><span class="lang-en">Department / Unit</span><span class="lang-bm">Jabatan / Unit</span></label><input type="text" id="rf-dept" placeholder="e.g. HR Division"></div>
+      </div>
+      <button type="submit" class="reg-submit"><span class="lang-en">▶ Enter Workshop</span><span class="lang-bm">▶ Masuk Bengkel</span></button>
+    </form>
+  </div>
+</div>
+
+<nav class="sitenav" aria-label="Main navigation">
+  <div class="wrap">
+    <a class="brand" href="index.html">UMPSA STEM Lab <span><span class="lang-en">Thinking Smart Workshop</span><span class="lang-bm">Bengkel Pemikiran Pintar</span></span></a>
+    <a class="nl" href="index.html" id="nav-home"><span class="lang-en">Overview</span><span class="lang-bm">Gambaran</span></a>
+    <details class="navsel" id="chapters-dropdown">
+      <summary><span class="lang-en">Chapters</span><span class="lang-bm">Bab</span></summary>
+      <div class="navmenu" role="menu">
+        <a href="chapter-1.html" data-nav="1"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 1:</b> <span class="lang-en">The Thinking Revolution</span><span class="lang-bm">Revolusi Pemikiran</span></a>
+        <a href="chapter-2.html" data-nav="2"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 2:</b> <span class="lang-en">Defining the Problem</span><span class="lang-bm">Mendefinisikan Masalah</span></a>
+        <a href="chapter-3.html" data-nav="3"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 3:</b> <span class="lang-en">Root Cause Analysis</span><span class="lang-bm">Analisis Punca Akar</span></a>
+        <a href="chapter-4.html" data-nav="4"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 4:</b> <span class="lang-en">Creative Ideation</span><span class="lang-bm">Ideasi Kreatif</span></a>
+        <a href="chapter-5.html" class="active" data-nav="5"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 5:</b> <span class="lang-en">Evaluating Solutions</span><span class="lang-bm">Menilai Penyelesaian</span></a>
+        <a href="chapter-6.html" data-nav="6"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 6:</b> <span class="lang-en">Communicating Solutions</span><span class="lang-bm">Berkomunikasi Penyelesaian</span></a>
+        <a href="chapter-7.html" data-nav="7"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 7:</b> <span class="lang-en">Building a Thinking Smart Culture</span><span class="lang-bm">Membina Budaya Pemikiran Pintar</span></a>
+      </div>
+    </details>
+    <div class="spacer"></div>
+    <div class="lang-toggle">
+      <button class="lt-btn active" id="lt-en" onclick="setLang('en')">EN</button>
+      <button class="lt-btn" id="lt-bm" onclick="setLang('bm')">BM</button>
+    </div>
+    <div class="pc-chip" id="pc-chip">
+      <div class="pc-avatar" id="pc-avatar">?</div>
+      <div class="pc-info">
+        <div class="pc-name" id="pc-name">—</div>
+        <div class="pc-id" id="pc-id">—</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="ch-progress" id="ch-progress-bar">
+  <div class="cp-grid" id="cp-grid"></div>
+</div>
+
+<main class="site-body">
+  <div class="chapter">
+
+  <!-- HERO -->
+  <div class="ch-hero">
+    <div class="ch-num"><span class="lang-en">Chapter 5 of 7 · Activity 5 · 2:00–3:00 PM</span><span class="lang-bm">Bab 5 daripada 7 · Aktiviti 5 · 2:00–3:00 PTG</span></div>
+    <h2><span class="lang-en">Evaluating Solutions</span><span class="lang-bm">Menilai Penyelesaian</span></h2>
+    <div class="ch-sub"><span class="lang-en">Choose the Right Option with Evidence — Not Opinion</span><span class="lang-bm">Pilih Pilihan Yang Betul dengan Bukti — Bukan Pendapat</span></div>
+    <div class="ch-tagline"><span class="lang-en">Good decisions are not made by the most senior person in the room — they are made through a structured process that separates evidence from bias, and criteria from politics.</span><span class="lang-bm">Keputusan yang baik tidak dibuat oleh orang paling senior dalam bilik — ia dibuat melalui proses berstruktur yang memisahkan bukti daripada berat sebelah, dan kriteria daripada politik.</span></div>
+    <div class="ch-lo"><strong><span class="lang-en">Learning Outcome:</span><span class="lang-bm">Hasil Pembelajaran:</span></strong> <span class="lang-en">Evaluate solution options using the Impact-Feasibility Grid and a Weighted Decision Matrix, producing a data-supported recommendation you can defend to senior leadership.</span><span class="lang-bm">Nilai pilihan penyelesaian menggunakan Grid Impak-Kemungkinan dan Matriks Keputusan Berwajaran, menghasilkan cadangan disokong data yang boleh anda pertahankan kepada kepimpinan kanan.</span></div>
+    <div class="info-row">
+      <div class="info-pill"><div class="ip-icon">⚖️</div><div class="ip-text"><strong><span class="lang-en">Two Core Tools</span><span class="lang-bm">Dua Alat Utama</span></strong><span class="lang-en">Impact-Feasibility + Weighted Matrix</span><span class="lang-bm">Grid Impak-Kemungkinan + Matriks Berwajaran</span></div></div>
+      <div class="info-pill"><div class="ip-icon">🧠</div><div class="ip-text"><strong><span class="lang-en">Why It Matters</span><span class="lang-bm">Mengapa Penting</span></strong><span class="lang-en">Separates data from political pressure</span><span class="lang-bm">Memisahkan data daripada tekanan politik</span></div></div>
+      <div class="info-pill"><div class="ip-icon">📊</div><div class="ip-text"><strong><span class="lang-en">Output</span><span class="lang-bm">Hasil</span></strong><span class="lang-en">Defensible recommendation with rationale</span><span class="lang-bm">Cadangan yang boleh dipertahankan dengan rasional</span></div></div>
+    </div>
+  </div>
+
+  <!-- KEY STATS -->
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">📈</span> <span class="lang-en">Why Structured Evaluation Matters</span><span class="lang-bm">Mengapa Penilaian Berstruktur Penting</span></div>
+    <div class="stat-row">
+      <div class="stat-cell"><div class="stat-num">70%</div><div class="stat-label"><span class="lang-en">of strategic decisions are influenced more by politics than evidence</span><span class="lang-bm">keputusan strategik lebih dipengaruhi politik daripada bukti</span></div></div>
+      <div class="stat-cell" style="border-top-color:var(--blue)"><div class="stat-num">3×</div><div class="stat-label"><span class="lang-en">more likely to succeed when decisions use weighted criteria vs. gut feel</span><span class="lang-bm">lebih mungkin berjaya apabila keputusan menggunakan kriteria berwajaran</span></div></div>
+      <div class="stat-cell" style="border-top-color:var(--grn)"><div class="stat-num">40%</div><div class="stat-label"><span class="lang-en">of time wasted implementing the WRONG solution — the most common failure mode</span><span class="lang-bm">masa terbuang melaksanakan penyelesaian SALAH — mod kegagalan paling biasa</span></div></div>
+      <div class="stat-cell" style="border-top-color:var(--pur)"><div class="stat-num">5</div><div class="stat-label"><span class="lang-en">decision criteria is the ideal number — enough to be comprehensive, few enough to stay focused</span><span class="lang-bm">kriteria keputusan ialah bilangan ideal — cukup komprehensif, sedikit untuk kekal fokus</span></div></div>
+    </div>
+  </div>
+
+  <!-- TWO FRAMEWORKS -->
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">🗂️</span> <span class="lang-en">Two Frameworks, One Decision</span><span class="lang-bm">Dua Rangka Kerja, Satu Keputusan</span></div>
+    <p style="margin-bottom:14px;"><span class="lang-en">Use these two tools in sequence — the grid gives you the first filter (is it worth pursuing?), the matrix gives you the final ranking (which one is best?).</span><span class="lang-bm">Gunakan dua alat ini secara berurutan — grid memberi anda penapis pertama (adakah ia berbaloi?), matriks memberi anda kedudukan akhir (yang mana terbaik?).</span></p>
+    <div class="concept-cards">
+      <div class="cc-card cc-blue">
+        <span class="cc-icon">📊</span>
+        <div class="cc-label"><span class="lang-en">Step 1 — Filter</span><span class="lang-bm">Langkah 1 — Penapis</span></div>
+        <div class="cc-title"><span class="lang-en">Impact-Feasibility Grid</span><span class="lang-bm">Grid Impak-Kemungkinan</span></div>
+        <div class="cc-desc"><span class="lang-en">A 2×2 matrix that visually sorts your options by how much impact they create versus how feasible they are with current resources. Fast, visual, collaborative — great for narrowing from many to a shortlist.</span><span class="lang-bm">Matriks 2×2 yang menyusun pilihan anda secara visual mengikut impak berbanding kemungkinan dengan sumber semasa. Cepat, visual, kolaboratif — sesuai untuk menapis banyak pilihan kepada senarai pendek.</span></div>
+      </div>
+      <div class="cc-card cc-gold">
+        <span class="cc-icon">⚖️</span>
+        <div class="cc-label"><span class="lang-en">Step 2 — Rank</span><span class="lang-bm">Langkah 2 — Susunan</span></div>
+        <div class="cc-title"><span class="lang-en">Weighted Decision Matrix</span><span class="lang-bm">Matriks Keputusan Berwajaran</span></div>
+        <div class="cc-desc"><span class="lang-en">A scoring table where each criterion carries a % weight reflecting its importance. Options are scored 1–10 against each criterion, then multiplied by weight. The result is an objective, defensible ranking — even when reasonable people disagree.</span><span class="lang-bm">Jadual pemarkahan di mana setiap kriteria membawa wajaran % yang mencerminkan kepentingannya. Pilihan diberi markah 1–10 berbanding setiap kriteria, kemudian didarab dengan wajaran. Hasilnya ialah kedudukan objektif yang boleh dipertahankan.</span></div>
+      </div>
+      <div class="cc-card cc-grn">
+        <span class="cc-icon">🎯</span>
+        <div class="cc-label"><span class="lang-en">The Outcome</span><span class="lang-bm">Hasilnya</span></div>
+        <div class="cc-title"><span class="lang-en">A Recommendation You Can Defend</span><span class="lang-bm">Cadangan Yang Boleh Dipertahankan</span></div>
+        <div class="cc-desc"><span class="lang-en">When leadership asks "why this option?", you have a structured answer: data, criteria, weights, and scores — not "because I think so" or "because the VP prefers it."</span><span class="lang-bm">Apabila kepimpinan bertanya "mengapa pilihan ini?", anda mempunyai jawapan berstruktur: data, kriteria, wajaran, dan skor — bukan "kerana saya rasa begitu" atau "kerana VP lebih suka."</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE STUDIES -->
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">📖</span> <span class="lang-en">Case Studies — Decisions with Evidence</span><span class="lang-bm">Kajian Kes — Keputusan dengan Bukti</span></div>
+    <div class="case-study">
+      <div class="cs-header"><span class="lang-en">Case Study —</span><span class="lang-bm">Kajian Kes —</span> <span class="cs-org">UM · <span class="lang-en">Faculty Restructuring Decision</span><span class="lang-bm">Keputusan Penstrukturan Semula Fakulti</span></span></div>
+      <div class="cs-body">
+        <span class="lang-en">When UM deliberated over merging two faculties, the committee used a Weighted Decision Matrix with five criteria: student impact (30%), cost savings (25%), academic synergy (20%), staff welfare (15%), and accreditation risk (10%). Three merger models were scored. The winning option scored 78/100 — far from obvious until quantified. Before the matrix, committee members were advocating strongly for different options based on personal priorities. After the matrix, there was broad acceptance of the result.</span>
+        <span class="lang-bm">Apabila UM mempertimbangkan penggabungan dua fakulti, jawatankuasa menggunakan Matriks Keputusan Berwajaran dengan lima kriteria: impak pelajar (30%), penjimatan kos (25%), sinergi akademik (20%), kebajikan staf (15%), dan risiko akreditasi (10%). Tiga model penggabungan telah diberi markah. Pilihan terbaik mendapat skor 78/100 — tidak jelas sehingga dikuantifikasikan. Sebelum matriks, ahli jawatankuasa menyokong pilihan yang berbeza berdasarkan keutamaan peribadi. Selepas matriks, penerimaan meluas terhadap hasilnya.</span>
+        <div class="cs-insight"><span class="lang-en">Numbers clarify what opinions obscure.</span><span class="lang-bm">Nombor menjelaskan apa yang pendapat kaburkan.</span></div>
+        <div class="cs-discussion"><span class="lang-en">💬 Discussion: How do you currently decide between competing priorities in your unit?</span><span class="lang-bm">💬 Perbincangan: Bagaimana anda kini membuat keputusan antara keutamaan yang bersaing dalam unit anda?</span></div>
+      </div>
+    </div>
+    <div class="case-study">
+      <div class="cs-header"><span class="lang-en">Case Study —</span><span class="lang-bm">Kajian Kes —</span> <span class="cs-org">BCG Matrix · Harvard Business School</span></div>
+      <div class="cs-body">
+        <span class="lang-en">The BCG matrix revolutionised strategic decision-making by plotting options on two axes: impact and feasibility. This simple visual framework — now used by universities globally to prioritise research programmes — prevents both reckless bets on impractical ideas <em>and</em> analysis paralysis where nothing gets decided.</span>
+        <span class="lang-bm">Matriks BCG merevolusi pembuatan keputusan strategik dengan memetakan pilihan pada dua paksi: impak dan kemungkinan. Rangka kerja visual yang mudah ini — kini digunakan oleh universiti di seluruh dunia untuk mengutamakan program penyelidikan — menghalang pertaruhan sembrono pada idea yang tidak praktikal <em>dan</em> kelumpuhan analisis di mana tiada keputusan dibuat.</span>
+        <div class="cs-insight"><span class="lang-en">Feasibility means feasibility NOW — with current resources, capability, and political will.</span><span class="lang-bm">Kemungkinan bermaksud kemungkinan SEKARANG — dengan sumber, keupayaan, dan kehendak politik semasa.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMPACT-FEASIBILITY GRID -->
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">📊</span> <span class="lang-en">The Impact-Feasibility Grid</span><span class="lang-bm">Grid Impak-Kemungkinan</span></div>
+    <p style="margin-bottom:14px;"><span class="lang-en">Plot your solutions on two axes: <strong>Impact</strong> (vertical — how much difference will it make?) and <strong>Feasibility</strong> (horizontal — can we actually do it now?). This creates four quadrants that immediately clarify your priorities.</span><span class="lang-bm">Plotkan penyelesaian anda pada dua paksi: <strong>Impak</strong> (menegak — berapa banyak perbezaan yang akan dibuat?) dan <strong>Kemungkinan</strong> (melintang — bolehkah kita lakukannya sekarang?). Ini mencipta empat kuadran yang segera menjelaskan keutamaan anda.</span></p>
+    <div class="im-axes">
+      <div class="im-y-label">⬆ <span class="lang-en">IMPACT</span><span class="lang-bm">IMPAK</span></div>
+      <div class="im-matrix-wrap">
+        <div class="impact-matrix">
+          <div class="im-cell im-tl">
+            <div class="imc-label">🎯 <span class="lang-en">Strategic Priorities</span><span class="lang-bm">Keutamaan Strategik</span></div>
+            <span class="imc-emoji"><span class="lang-en">High Impact + High Feasibility</span><span class="lang-bm">Impak Tinggi + Kemungkinan Tinggi</span></span>
+            <div class="imc-desc"><span class="lang-en">Focus your resources here. These are your must-do actions <strong>now</strong>. Assign an owner, set a deadline, track weekly.</span><span class="lang-bm">Fokuskan sumber anda di sini. Ini adalah tindakan mesti-lakukan anda <strong>sekarang</strong>. Tetapkan pemilik, tarikh akhir, pantau mingguan.</span></div>
+          </div>
+          <div class="im-cell im-tr">
+            <div class="imc-label">🚀 <span class="lang-en">Big Bets</span><span class="lang-bm">Pertaruhan Besar</span></div>
+            <span class="imc-emoji"><span class="lang-en">High Impact + Low Feasibility</span><span class="lang-bm">Impak Tinggi + Kemungkinan Rendah</span></span>
+            <div class="imc-desc"><span class="lang-en">Plan carefully, build capacity first. These are your medium-term investments — don't abandon them, but don't start them today.</span><span class="lang-bm">Rancang dengan teliti, bina kapasiti dahulu. Ini adalah pelaburan jangka menengah anda — jangan abaikannya, tetapi jangan mulai hari ini.</span></div>
+          </div>
+          <div class="im-cell im-bl">
+            <div class="imc-label">⚡ <span class="lang-en">Quick Wins</span><span class="lang-bm">Kemenangan Pantas</span></div>
+            <span class="imc-emoji"><span class="lang-en">Low Impact + High Feasibility</span><span class="lang-bm">Impak Rendah + Kemungkinan Tinggi</span></span>
+            <div class="imc-desc"><span class="lang-en">Easy but limited return. Do last, delegate, or batch them together to build momentum without burning core resources.</span><span class="lang-bm">Mudah tetapi pulangan terhad. Buat terakhir, delegasikan, atau kumpulkan bersama untuk membina momentum tanpa menghabiskan sumber utama.</span></div>
+          </div>
+          <div class="im-cell im-br">
+            <div class="imc-label">🗑️ <span class="lang-en">Thankless Tasks</span><span class="lang-bm">Tugasan Tidak Berbaloi</span></div>
+            <span class="imc-emoji"><span class="lang-en">Low Impact + Low Feasibility</span><span class="lang-bm">Impak Rendah + Kemungkinan Rendah</span></span>
+            <div class="imc-desc"><span class="lang-en">Drain resources, return very little. Deprioritise, eliminate, or escalate to explain why this shouldn't be done at all.</span><span class="lang-bm">Menguras sumber, pulangan sangat sedikit. Kurangkan keutamaan, hapuskan, atau eskalasikan untuk menjelaskan mengapa ini tidak patut dilakukan sama sekali.</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="im-x-label"><span class="lang-en">FEASIBILITY ➡</span><span class="lang-bm">KEMUNGKINAN ➡</span></div>
+    </div>
+    <div class="tip-box">
+      <strong><span class="lang-en">Key rule:</span><span class="lang-bm">Peraturan utama:</span></strong> <span class="lang-en">Feasibility means feasibility <strong>now</strong> — with current resources, capability, and political will. Not "theoretically possible in ideal conditions." Be honest or the grid is useless.</span><span class="lang-bm">Kemungkinan bermaksud kemungkinan <strong>sekarang</strong> — dengan sumber, keupayaan, dan kehendak politik semasa. Bukan "secara teori mungkin dalam keadaan ideal." Bersikap jujur atau grid ini tidak berguna.</span>
+    </div>
+  </div>
+
+  <!-- DECISION TRAPS -->
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">⚠️</span> <span class="lang-en">5 Decision Traps That Derail Smart Teams</span><span class="lang-bm">5 Perangkap Keputusan Yang Menyimpang Pasukan Bijak</span></div>
+    <p style="margin-bottom:14px;"><span class="lang-en">Cognitive biases can undermine even the most rigorous evaluation process. Know them so you can call them out when they appear in your group.</span><span class="lang-bm">Berat sebelah kognitif boleh menjejaskan proses penilaian yang paling teliti sekalipun. Kenali mereka supaya anda boleh mengenal pasti apabila ia muncul dalam kumpulan anda.</span></p>
+    <div class="bias-grid">
+      <div class="bias-card">
+        <div class="bc-icon">👑</div>
+        <div class="bc-name"><span class="lang-en">HiPPO Effect</span><span class="lang-bm">Kesan HiPPO</span></div>
+        <div class="bc-desc"><span class="lang-en">"Highest Paid Person's Opinion" wins by default — not by data. The room goes quiet when the VP speaks.</span><span class="lang-bm">"Pendapat Orang Bergaji Tinggi" menang secara lalai — bukan berdasarkan data. Bilik menjadi senyap apabila VP bercakap.</span></div>
+        <div class="bc-fix">✅ <span class="lang-en">Use weighted scores independently first.</span><span class="lang-bm">Gunakan skor berwajaran secara bebas dahulu.</span></div>
+      </div>
+      <div class="bias-card">
+        <div class="bc-icon">⚓</div>
+        <div class="bc-name"><span class="lang-en">Anchoring Bias</span><span class="lang-bm">Berat Sebelah Jangkar</span></div>
+        <div class="bc-desc"><span class="lang-en">The first number mentioned becomes the reference point. All subsequent discussions orbit around it, even if it was arbitrary.</span><span class="lang-bm">Nombor pertama yang disebutkan menjadi titik rujukan. Semua perbincangan seterusnya berputar di sekelilingnya, walaupun ia adalah sewenang-wenangnya.</span></div>
+        <div class="bc-fix">✅ <span class="lang-en">Set criteria before seeing any scores.</span><span class="lang-bm">Tetapkan kriteria sebelum melihat sebarang skor.</span></div>
+      </div>
+      <div class="bias-card">
+        <div class="bc-icon">🧘</div>
+        <div class="bc-name"><span class="lang-en">Sunk Cost Fallacy</span><span class="lang-bm">Silap Kos Tenggelam</span></div>
+        <div class="bc-desc"><span class="lang-en">"We've already spent so much on this — we can't stop now." Past investment should never determine future decisions.</span><span class="lang-bm">"Kami sudah berbelanja begitu banyak untuk ini — kami tidak boleh berhenti sekarang." Pelaburan lampau tidak seharusnya menentukan keputusan masa depan.</span></div>
+        <div class="bc-fix">✅ <span class="lang-en">Evaluate each option on future potential only.</span><span class="lang-bm">Nilaikan setiap pilihan berdasarkan potensi masa depan sahaja.</span></div>
+      </div>
+      <div class="bias-card">
+        <div class="bc-icon">👥</div>
+        <div class="bc-name"><span class="lang-en">Groupthink</span><span class="lang-bm">Pemikiran Kumpulan</span></div>
+        <div class="bc-desc"><span class="lang-en">The desire for harmony overrides critical thinking. Dissenting voices stay quiet. The team agrees — but it's false consensus.</span><span class="lang-bm">Keinginan untuk harmoni mengatasi pemikiran kritis. Suara yang berbeza kekal senyap. Pasukan bersetuju — tetapi ia adalah konsensus palsu.</span></div>
+        <div class="bc-fix">✅ <span class="lang-en">Assign a "devil's advocate" role in every evaluation.</span><span class="lang-bm">Tugaskan peranan "peguam iblis" dalam setiap penilaian.</span></div>
+      </div>
+      <div class="bias-card">
+        <div class="bc-icon">👓</div>
+        <div class="bc-name"><span class="lang-en">Confirmation Bias</span><span class="lang-bm">Berat Sebelah Pengesahan</span></div>
+        <div class="bc-desc"><span class="lang-en">We unconsciously seek information that confirms what we already believe. Data that contradicts our preferred option gets dismissed or minimised.</span><span class="lang-bm">Kita secara tidak sedar mencari maklumat yang mengesahkan apa yang kita sudah percaya. Data yang bercanggah dengan pilihan pilihan kita ditolak atau dikecilkan.</span></div>
+        <div class="bc-fix">✅ <span class="lang-en">Actively seek evidence that challenges your assumption.</span><span class="lang-bm">Secara aktif cari bukti yang mencabar andaian anda.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEIGHTED DECISION MATRIX -->
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">⚖️</span> <span class="lang-en">The Weighted Decision Matrix — 5 Steps</span><span class="lang-bm">Matriks Keputusan Berwajaran — 5 Langkah</span></div>
+    <div class="fw-row"><div class="fw-key">1</div><div class="fw-val"><strong><span class="lang-en">List your options (the rows)</span><span class="lang-bm">Senaraikan pilihan anda (baris)</span></strong> — <span class="lang-en">keep it to 2–4 for manageability. Too many options means no option gets proper attention.</span><span class="lang-bm">hadkan kepada 2–4 untuk kebolehurusan. Terlalu banyak pilihan bermakna tiada pilihan mendapat perhatian yang sewajarnya.</span></div></div>
+    <div class="fw-row"><div class="fw-key">2</div><div class="fw-val"><strong><span class="lang-en">Define your criteria (the columns)</span><span class="lang-bm">Tentukan kriteria anda (lajur)</span></strong> — <span class="lang-en">4–6 factors that matter. Assign each a <strong>weight (% importance)</strong> that totals 100. This forces your team to agree on what matters before you evaluate anything.</span><span class="lang-bm">4–6 faktor yang penting. Berikan setiap satu <strong>wajaran (% kepentingan)</strong> yang berjumlah 100. Ini memaksa pasukan anda bersetuju tentang apa yang penting sebelum anda menilai apa-apa.</span></div></div>
+    <div class="fw-row"><div class="fw-key">3</div><div class="fw-val"><strong><span class="lang-en">Score each option per criterion (1–10)</span><span class="lang-bm">Beri markah setiap pilihan bagi setiap kriteria (1–10)</span></strong> — <span class="lang-en">Do this <em>independently</em> before comparing with colleagues. Independent scoring prevents anchoring and groupthink.</span><span class="lang-bm">Lakukan ini secara <em>bebas</em> sebelum membandingkan dengan rakan sekerja. Pemarkahan bebas menghalang jangkar dan pemikiran kumpulan.</span></div></div>
+    <div class="fw-row"><div class="fw-key">4</div><div class="fw-val"><strong><span class="lang-en">Multiply score × weight, then sum</span><span class="lang-bm">Darab skor × wajaran, kemudian jumlahkan</span></strong> — <span class="lang-en">Each criterion: score × (weight/100). Add all weighted scores for a total per option. The option with the highest total is your data-supported winner.</span><span class="lang-bm">Setiap kriteria: skor × (wajaran/100). Tambahkan semua skor berwajaran untuk jumlah bagi setiap pilihan. Pilihan dengan jumlah tertinggi adalah pemenang yang disokong data anda.</span></div></div>
+    <div class="fw-row"><div class="fw-key">5</div><div class="fw-val"><strong><span class="lang-en">Reflect: Does the result feel right?</span><span class="lang-bm">Refleksi: Adakah hasilnya terasa betul?</span></strong> <span class="lang-en">If not, challenge whether your <em>weights</em> reflect your true priorities — not whether the maths is wrong. The maths is never wrong. Your weights might be.</span><span class="lang-bm">Jika tidak, persoalkan sama ada <em>wajaran</em> anda mencerminkan keutamaan sebenar anda — bukan sama ada matematik itu salah. Matematik tidak pernah salah. Wajaran anda mungkin salah.</span></div></div>
+    <div class="example-box">
+      <div class="eb-label"><span class="lang-en">Worked Example — Training Vendor Selection</span><span class="lang-bm">Contoh Terperinci — Pemilihan Vendor Latihan</span></div>
+      <p><strong><span class="lang-en">Criteria:</span><span class="lang-bm">Kriteria:</span></strong> <span class="lang-en">Quality (30%) | Cost (25%) | Reputation (25%) | Timeline (20%)</span><span class="lang-bm">Kualiti (30%) | Kos (25%) | Reputasi (25%) | Masa (20%)</span></p>
+      <table class="wdm-preview" style="margin-top:10px;">
+        <thead><tr>
+          <th><span class="lang-en">Option</span><span class="lang-bm">Pilihan</span></th>
+          <th><span class="lang-en">Quality ×0.30</span><span class="lang-bm">Kualiti ×0.30</span></th>
+          <th><span class="lang-en">Cost ×0.25</span><span class="lang-bm">Kos ×0.25</span></th>
+          <th><span class="lang-en">Rep ×0.25</span><span class="lang-bm">Rep ×0.25</span></th>
+          <th><span class="lang-en">Timeline ×0.20</span><span class="lang-bm">Masa ×0.20</span></th>
+          <th><span class="lang-en">Total</span><span class="lang-bm">Jumlah</span></th>
+        </tr></thead>
+        <tbody>
+          <tr class="wdm-best"><td>Vendor A</td><td>5×0.30 = 1.50</td><td>3×0.25 = 0.75</td><td>4×0.25 = 1.00</td><td>4×0.20 = 0.80</td><td class="wdm-total">4.05 🏆</td></tr>
+          <tr><td>Vendor B</td><td>3×0.30 = 0.90</td><td>5×0.25 = 1.25</td><td>3×0.25 = 0.75</td><td>5×0.20 = 1.00</td><td class="wdm-score">3.90</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:10px;font-size:12.5px;color:var(--grey);"><span class="lang-en">Vendor B scores higher on cost and timeline — but Vendor A wins overall because quality and reputation matter more (combined 55% weight). The matrix makes this explicit.</span><span class="lang-bm">Vendor B mendapat markah lebih tinggi pada kos dan masa — tetapi Vendor A menang secara keseluruhan kerana kualiti dan reputasi lebih penting (wajaran gabungan 55%). Matriks menjadikan ini jelas.</span></p>
+    </div>
+  </div>
+
+  <!-- ACTIVITY 5 -->
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">📋</span> <span class="lang-en">Activity 5 — Choosing the Right Solution</span><span class="lang-bm">Aktiviti 5 — Memilih Penyelesaian Yang Betul</span></div>
+
+    <!-- Scenario display -->
+    <div class="act5-scenario-box" id="act5-scenario-box">
+      <div class="act5-sc-label"><span class="lang-en">Your Workplace Scenario</span><span class="lang-bm">Senario Tempat Kerja Anda</span></div>
+      <div id="act5-sc-badge"></div>
+      <div class="act5-sc-title" id="act5-sc-title"><span class="lang-en">Loading scenario…</span><span class="lang-bm">Memuatkan senario…</span></div>
+      <div class="act5-sc-desc" id="act5-sc-desc"></div>
+    </div>
+
+    <!-- Ideas from Activity 4 -->
+    <div class="act5-ideas-box" id="act5-ideas-box">
+      <div class="act5-ideas-label">💡 <span class="lang-en">Your Top 3 Ideas from Activity 4</span><span class="lang-bm">3 Idea Teratas Anda dari Aktiviti 4</span></div>
+      <p style="font-size:12.5px;color:var(--grey);margin-bottom:10px;" id="act5-ideas-note">
+        <span class="lang-en">Enter the names of your 3 candidate solutions below. These will be used in your Impact-Feasibility plot and your Weighted Decision Matrix.</span>
+        <span class="lang-bm">Masukkan nama 3 penyelesaian calon anda di bawah. Ini akan digunakan dalam plot Impak-Kemungkinan anda dan Matriks Keputusan Berwajaran anda.</span>
+      </p>
+      <div id="act5-ideas-loaded" style="display:none;">
+        <div class="idea-pill"><div class="idea-num">1</div><div id="idea-1-text">—</div></div>
+        <div class="idea-pill"><div class="idea-num">2</div><div id="idea-2-text">—</div></div>
+        <div class="idea-pill"><div class="idea-num">3</div><div id="idea-3-text">—</div></div>
+      </div>
+      <div id="act5-ideas-manual" style="display:block;">
+        <div style="margin-bottom:8px;"><label style="font-size:11px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:4px;"><span class="lang-en">Solution 1 — Name / Short title</span><span class="lang-bm">Penyelesaian 1 — Nama / Tajuk ringkas</span></label><input type="text" id="idea-1-input" class="ans-ta" style="min-height:auto;padding:9px 12px;font-size:13.5px;" placeholder="e.g. Digital onboarding portal / Portal orientasi digital"></div>
+        <div style="margin-bottom:8px;"><label style="font-size:11px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:4px;"><span class="lang-en">Solution 2 — Name / Short title</span><span class="lang-bm">Penyelesaian 2 — Nama / Tajuk ringkas</span></label><input type="text" id="idea-2-input" class="ans-ta" style="min-height:auto;padding:9px 12px;font-size:13.5px;" placeholder="e.g. Peer mentor system / Sistem mentor rakan"></div>
+        <div><label style="font-size:11px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:4px;"><span class="lang-en">Solution 3 — Name / Short title</span><span class="lang-bm">Penyelesaian 3 — Nama / Tajuk ringkas</span></label><input type="text" id="idea-3-input" class="ans-ta" style="min-height:auto;padding:9px 12px;font-size:13.5px;" placeholder="e.g. Manager check-in protocol / Protokol daftar masuk pengurus"></div>
+      </div>
+    </div>
+
+    <!-- PART A: Impact-Feasibility Plot -->
+    <div style="margin-bottom:4px;">
+      <div style="font-size:14px;font-weight:800;color:var(--navy);margin-bottom:4px;">
+        <span style="background:var(--blue);color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:4px;margin-right:6px;">PART A</span>
+        <span class="lang-en">Impact-Feasibility Grid — Place Your 3 Solutions</span>
+        <span class="lang-bm">Grid Impak-Kemungkinan — Letakkan 3 Penyelesaian Anda</span>
+      </div>
+      <p style="font-size:13px;color:var(--grey);margin-bottom:14px;"><span class="lang-en">For each solution, select the quadrant that best describes it. Be honest — optimism bias is real.</span><span class="lang-bm">Untuk setiap penyelesaian, pilih kuadran yang paling menggambarkannya. Bersikap jujur — berat sebelah optimisme adalah nyata.</span></p>
+
+      <div id="act5-plot-container">
+        <!-- JS renders idea blocks here -->
+      </div>
+    </div>
+
+    <!-- PART B: Weighted Decision Matrix -->
+    <div style="margin:16px 0 4px;">
+      <div style="font-size:14px;font-weight:800;color:var(--navy);margin-bottom:4px;">
+        <span style="background:var(--gold);color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:4px;margin-right:6px;">PART B</span>
+        <span class="lang-en">Weighted Decision Matrix — Score Your Solutions</span>
+        <span class="lang-bm">Matriks Keputusan Berwajaran — Beri Skor Penyelesaian Anda</span>
+      </div>
+      <p style="font-size:13px;color:var(--grey);margin-bottom:14px;"><span class="lang-en">Score each solution 1–10 on each criterion. The matrix auto-calculates weighted totals. The highest score = your data-driven recommendation.</span><span class="lang-bm">Beri skor setiap penyelesaian 1–10 pada setiap kriteria. Matriks mengira jumlah berwajaran secara automatik. Skor tertinggi = cadangan berasaskan data anda.</span></p>
+
+      <div id="act5-wdm-container">
+        <!-- JS renders WDM table here -->
+      </div>
+      <div class="wdm-result-box" id="wdm-result-box">
+        <div class="wr-label">🏆 <span class="lang-en">Matrix Recommendation</span><span class="lang-bm">Cadangan Matriks</span></div>
+        <div class="wr-winner" id="wdm-winner-text">—</div>
+      </div>
+    </div>
+
+    <!-- PART C: Final Recommendation -->
+    <div style="margin:16px 0 4px;">
+      <div style="font-size:14px;font-weight:800;color:var(--navy);margin-bottom:10px;">
+        <span style="background:var(--grn);color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:4px;margin-right:6px;">PART C</span>
+        <span class="lang-en">Your Final Recommendation</span>
+        <span class="lang-bm">Cadangan Akhir Anda</span>
+      </div>
+      <div class="ans-block">
+        <div class="ans-label">🏆 <span class="lang-en">Which solution do you recommend and why?</span><span class="lang-bm">Penyelesaian mana yang anda cadangkan dan mengapa?</span></div>
+        <textarea class="ans-ta" id="act5-recommendation" rows="4" placeholder="I recommend [solution] because... / Saya mencadangkan [penyelesaian] kerana...&#10;The matrix shows... / Matriks menunjukkan...&#10;The key trade-off is... / Pertukaran utama ialah..."></textarea>
+      </div>
+      <div class="ans-block">
+        <div class="ans-label">🚧 <span class="lang-en">What is the biggest risk or obstacle to implementing this solution?</span><span class="lang-bm">Apakah risiko atau halangan terbesar untuk melaksanakan penyelesaian ini?</span></div>
+        <textarea class="ans-ta" id="act5-risk" rows="3" placeholder="The main risk is... / Risiko utama ialah...&#10;To mitigate it, we could... / Untuk mengurangkannya, kami boleh..."></textarea>
+      </div>
+      <div class="ans-block">
+        <div class="ans-label">📅 <span class="lang-en">What is your proposed first step — within 2 weeks?</span><span class="lang-bm">Apakah langkah pertama yang dicadangkan — dalam masa 2 minggu?</span></div>
+        <textarea class="ans-ta" id="act5-next-step" rows="2" placeholder="Within 2 weeks, I will... / Dalam masa 2 minggu, saya akan..."></textarea>
+      </div>
+    </div>
+
+    <button class="act5-submit" onclick="act5Submit()">
+      <span class="lang-en">💾 Save &amp; Submit — Activity 5</span>
+      <span class="lang-bm">💾 Simpan &amp; Hantar — Aktiviti 5</span>
+    </button>
+    <div class="act5-saved-msg" id="act5-saved-msg">
+      <span class="lang-en">✅ Saved! Your evaluation has been recorded. Chapter 6 awaits!</span>
+      <span class="lang-bm">✅ Disimpan! Penilaian anda telah direkodkan. Bab 6 menanti!</span>
+    </div>
+  </div>
+
+  <!-- KEY TAKEAWAYS -->
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">🌟</span> <span class="lang-en">Chapter 5 Takeaways</span><span class="lang-bm">Poin Utama Bab 5</span></div>
+    <div class="takeaway-grid">
+      <div class="tk-cell"><div class="tk-num">01</div><div class="tk-text"><span class="lang-en">Use the Impact-Feasibility Grid first to filter, then the Weighted Matrix to rank</span><span class="lang-bm">Gunakan Grid Impak-Kemungkinan dahulu untuk menapis, kemudian Matriks Berwajaran untuk memberi kedudukan</span></div></div>
+      <div class="tk-cell" style="border-left-color:var(--blue)"><div class="tk-num" style="color:var(--blue)">02</div><div class="tk-text"><span class="lang-en">Agree on criteria and weights BEFORE scoring — this prevents anchor bias and HiPPO effects</span><span class="lang-bm">Bersetuju pada kriteria dan wajaran SEBELUM memberi markah — ini menghalang berat sebelah jangkar dan kesan HiPPO</span></div></div>
+      <div class="tk-cell" style="border-left-color:var(--grn)"><div class="tk-num" style="color:var(--grn)">03</div><div class="tk-text"><span class="lang-en">If the result surprises you, challenge your weights — not the numbers. The maths is honest; check your assumptions</span><span class="lang-bm">Jika hasilnya mengejutkan anda, persoalkan wajaran anda — bukan nombor. Matematik itu jujur; semak andaian anda</span></div></div>
+      <div class="tk-cell" style="border-left-color:var(--pur)"><div class="tk-num" style="color:var(--pur)">04</div><div class="tk-text"><span class="lang-en">A well-structured evaluation doesn't eliminate disagreement — it makes the basis of disagreement transparent and productive</span><span class="lang-bm">Penilaian yang berstruktur baik tidak menghapuskan perselisihan — ia menjadikan asas perselisihan telus dan produktif</span></div></div>
+    </div>
+  </div>
+
+
+          <!-- ═══ TIER ACTIVITIES ═══ -->
+          <div class="activity-tiers" id="activity-tiers">
+            <div class="tiers-intro">
+              <h3><span class="lang-en">🎯 Chapter 5 — Tiered Activities</span><span class="lang-bm">🎯 Bab 5 — Aktiviti Berperingkat</span></h3>
+              <p><span class="lang-en">Complete each tier to deepen your understanding. Each tier unlocks after the previous one.</span><span class="lang-bm">Lengkapkan setiap peringkat untuk memperdalam pemahaman anda. Setiap peringkat dibuka selepas yang sebelumnya.</span></p>
+            </div>
+
+            <!-- ── TIER 1: Quiz ── -->
+            <div class="activity-tier" id="tier-1">
+              <div class="tier-header" onclick="togglePanel('t1')">
+                <span class="tier-badge t1">T1</span>
+                <div class="tier-title">
+                  <strong><span class="lang-en">Knowledge Check — Quiz</span><span class="lang-bm">Semakan Pengetahuan — Kuiz</span></strong>
+                  <span class="tier-desc"><span class="lang-en">Test your understanding of key concepts</span><span class="lang-bm">Uji pemahaman anda tentang konsep utama</span></span>
+                </div>
+                <span id="t1-badge" class="tier-status-badge"></span>
+                <span class="tier-toggle">▶</span>
+              </div>
+              <div class="tier-panel" id="t1-panel" style="display:none">
+                <div class="quiz-container">
+
+            <div class="quiz-q" id="t1-q1">
+              <div class="quiz-q-num"><span class="lang-en">Question 1 of 4</span><span class="lang-bm">Soalan 1 daripada 4</span></div>
+              <div class="quiz-q-text"><span class="lang-en">What does the acronym <strong>SCAMPER</strong> stand for?</span><span class="lang-bm">Apakah akronim <strong>SCAMPER</strong> bermaksud?</span></div>
+              <div class="quiz-opts" id="t1-q1-opts">
+              <div class="quiz-opt" onclick="selectOpt('t1','q1',0)"><span class="opt-key">A</span><span class="lang-en">Structure, Connect, Adapt, Modify, Plan, Evaluate, Reflect.</span><span class="lang-bm">Struktur, Sambung, Sesuai, Ubah suai, Rancang, Nilai, Refleksi.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q1',1)"><span class="opt-key">B</span><span class="lang-en">Substitute, Combine, Adapt, Modify/Magnify, Put to other uses, Eliminate, Reverse.</span><span class="lang-bm">Gantikan, Gabungkan, Sesuaikan, Ubah suai/Perbesar, Gunakan untuk tujuan lain, Hapuskan, Balikkan.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q1',2)"><span class="opt-key">C</span><span class="lang-en">Select, Change, Apply, Measure, Prototype, Execute, Review.</span><span class="lang-bm">Pilih, Ubah, Guna, Ukur, Prototaip, Jalankan, Semak.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q1',3)"><span class="opt-key">D</span><span class="lang-en">Seek, Collaborate, Align, Merge, Promote, Extend, Redesign.</span><span class="lang-bm">Cari, Bekerjasama, Selarikan, Gabungkan, Promosikan, Perluas, Reka semula.</span></div>
+              </div>
+              <div class="quiz-feedback" id="t1-q1-fb"></div>
+            </div>
+            <div class="quiz-q" id="t1-q2">
+              <div class="quiz-q-num"><span class="lang-en">Question 2 of 4</span><span class="lang-bm">Soalan 2 daripada 4</span></div>
+              <div class="quiz-q-text"><span class="lang-en">Your team holds a 3-hour monthly all-staff briefing that most staff say is too long and covers too much. Which SCAMPER question is MOST directly applicable?</span><span class="lang-bm">Pasukan anda mengadakan taklimat semua kakitangan bulanan 3 jam yang kebanyakan kakitangan katakan terlalu lama dan merangkumi terlalu banyak. Soalan SCAMPER manakah yang PALING langsung terpakai?</span></div>
+              <div class="quiz-opts" id="t1-q2-opts">
+              <div class="quiz-opt" onclick="selectOpt('t1','q2',0)"><span class="opt-key">A</span><span class="lang-en">SUBSTITUTE — Replace the venue with an online platform.</span><span class="lang-bm">GANTIKAN — Gantikan tempat dengan platform dalam talian.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q2',1)"><span class="opt-key">B</span><span class="lang-en">ADAPT — Make the content more visually engaging with infographics.</span><span class="lang-bm">SESUAIKAN — Jadikan kandungan lebih menarik secara visual dengan infografik.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q2',2)"><span class="opt-key">C</span><span class="lang-en">ELIMINATE — Which agenda items could be removed or sent as an email update instead?</span><span class="lang-bm">HAPUSKAN — Item agenda manakah yang boleh dibuang atau dihantar sebagai kemas kini e-mel?</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q2',3)"><span class="opt-key">D</span><span class="lang-en">REVERSE — Have staff present to management instead of the other way around.</span><span class="lang-bm">BALIKKAN — Biarkan kakitangan membentangkan kepada pengurusan sebaliknya.</span></div>
+              </div>
+              <div class="quiz-feedback" id="t1-q2-fb"></div>
+            </div>
+            <div class="quiz-q" id="t1-q3">
+              <div class="quiz-q-num"><span class="lang-en">Question 3 of 4</span><span class="lang-bm">Soalan 3 daripada 4</span></div>
+              <div class="quiz-q-text"><span class="lang-en">Which example BEST illustrates the <strong>'Put to Other Uses'</strong> element of SCAMPER in a public sector context?</span><span class="lang-bm">Contoh manakah yang TERBAIK menggambarkan elemen <strong>'Gunakan untuk Tujuan Lain'</strong> SCAMPER dalam konteks sektor awam?</span></div>
+              <div class="quiz-opts" id="t1-q3-opts">
+              <div class="quiz-opt" onclick="selectOpt('t1','q3',0)"><span class="opt-key">A</span><span class="lang-en">Creating a new standard operating procedure for an existing process.</span><span class="lang-bm">Mencipta prosedur operasi standard baharu untuk proses sedia ada.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q3',1)"><span class="opt-key">B</span><span class="lang-en">Outsourcing a non-core function to reduce operational costs.</span><span class="lang-bm">Outsourcing fungsi bukan teras untuk mengurangkan kos operasi.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q3',2)"><span class="opt-key">C</span><span class="lang-en">Digitising paper forms to an online version of the same form.</span><span class="lang-bm">Mendigitalkan borang kertas kepada versi dalam talian borang yang sama.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q3',3)"><span class="opt-key">D</span><span class="lang-en">Adapting a successful community engagement programme from one district to solve a different community issue in a new district.</span><span class="lang-bm">Menyesuaikan program penglibatan komuniti yang berjaya dari satu daerah untuk menyelesaikan isu komuniti berbeza di daerah baharu.</span></div>
+              </div>
+              <div class="quiz-feedback" id="t1-q3-fb"></div>
+            </div>
+            <div class="quiz-q" id="t1-q4">
+              <div class="quiz-q-num"><span class="lang-en">Question 4 of 4</span><span class="lang-bm">Soalan 4 daripada 4</span></div>
+              <div class="quiz-q-text"><span class="lang-en">What is the main advantage of using SCAMPER over open brainstorming?</span><span class="lang-bm">Apakah kelebihan utama menggunakan SCAMPER berbanding sumbangsaran terbuka?</span></div>
+              <div class="quiz-opts" id="t1-q4-opts">
+              <div class="quiz-opt" onclick="selectOpt('t1','q4',0)"><span class="opt-key">A</span><span class="lang-en">SCAMPER is faster because it limits ideas to only 7 categories.</span><span class="lang-bm">SCAMPER lebih pantas kerana ia mengehadkan idea kepada hanya 7 kategori.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q4',1)"><span class="opt-key">B</span><span class="lang-en">SCAMPER is better suited to technical engineering problems than management challenges.</span><span class="lang-bm">SCAMPER lebih sesuai untuk masalah kejuruteraan teknikal berbanding cabaran pengurusan.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q4',2)"><span class="opt-key">C</span><span class="lang-en">SCAMPER provides structured prompts that push teams beyond obvious solutions into systematic creative exploration.</span><span class="lang-bm">SCAMPER menyediakan gesaan berstruktur yang mendorong pasukan melampaui penyelesaian mudah ke penerokaan kreatif yang sistematik.</span></div>
+              <div class="quiz-opt" onclick="selectOpt('t1','q4',3)"><span class="opt-key">D</span><span class="lang-en">SCAMPER produces fewer ideas, making shortlisting and decision-making easier.</span><span class="lang-bm">SCAMPER menghasilkan lebih sedikit idea, menjadikan penyenaraian pendek dan membuat keputusan lebih mudah.</span></div>
+              </div>
+              <div class="quiz-feedback" id="t1-q4-fb"></div>
+            </div>
+                  <div class="quiz-actions">
+                    <button class="btn-submit" onclick="submitT1Quiz(5)" id="t1-submit-btn" disabled>
+                      <span class="lang-en">Submit Quiz</span><span class="lang-bm">Hantar Kuiz</span>
+                    </button>
+                    <div class="quiz-score-row" id="t1-score-row" style="display:none">
+                      <span id="t1-score-label"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ── TIER 2: Reorder ── -->
+            <div class="activity-tier" id="tier-2">
+              <div class="tier-header" onclick="togglePanel('t2')">
+                <span class="tier-badge t2">T2</span>
+                <div class="tier-title">
+                  <strong><span class="lang-en">Sequence Challenge — Put It in Order</span><span class="lang-bm">Cabaran Urutan — Susun Mengikut Urutan</span></strong>
+                  <span class="tier-desc"><span class="lang-en">Arrange the steps in the correct sequence</span><span class="lang-bm">Susun langkah-langkah mengikut urutan yang betul</span></span>
+                </div>
+                <span id="t2-badge" class="tier-status-badge"></span>
+                <span class="tier-toggle">▶</span>
+              </div>
+              <div class="tier-panel" id="t2-panel" style="display:none">
+                <div class="ro-container">
+                  <div class="ro-scenario">
+                    <strong><span class="lang-en">Scenario</span><span class="lang-bm">Senario</span></strong>
+                    <span class="lang-en">A training unit wants to transform a traditional 2-day classroom workshop into something more engaging and effective. Apply SCAMPER to generate ideas. The three steps below are in the wrong order — click them in the correct sequence: <strong>Substitute → Eliminate → Combine</strong>.</span>
+                    <span class="lang-bm">Unit latihan ingin mengubah bengkel bilik darjah tradisional 2 hari menjadi sesuatu yang lebih menarik dan berkesan. Gunakan SCAMPER untuk menjana idea. Tiga langkah di bawah dalam urutan yang salah — klik mengikut urutan yang betul: <strong>Gantikan → Hapuskan → Gabungkan</strong>.</span>
+                  </div>
+                  <p class="ro-instructions"><span class="lang-en">👆 Tap each block in order: first Substitute, then Eliminate, then Combine.</span><span class="lang-bm">👆 Ketik setiap blok mengikut urutan: dahulu Gantikan, kemudian Hapuskan, kemudian Gabungkan.</span></p>
+                  <div class="ro-blocks" id="ro-blocks">
+              <div class="ro-block" id="ro-b0" onclick="pickBlock(0)">
+                <div class="ro-num" id="ro-n0">—</div>
+                <div>
+                  <span class="ro-label"><span class="lang-en">Block A</span><span class="lang-bm">Blok A</span></span>
+                  <span class="lang-en">"COMBINE: Merge in-person engagement with digital flexibility — a flipped classroom where self-paced e-modules replace Day 1 theory, and Day 2 becomes a full-day application lab with peer coaching and case study presentations."</span>
+                  <span class="lang-bm">"GABUNG: Gabungkan penglibatan bersemuka dengan fleksibiliti digital — bilik darjah terbalik di mana modul e-kendiri menggantikan teori Hari 1, dan Hari 2 menjadi makmal aplikasi sehari penuh dengan bimbingan rakan sebaya dan pembentangan kajian kes."</span>
+                </div>
+              </div>
+              <div class="ro-block" id="ro-b1" onclick="pickBlock(1)">
+                <div class="ro-num" id="ro-n1">—</div>
+                <div>
+                  <span class="ro-label"><span class="lang-en">Block B</span><span class="lang-bm">Blok B</span></span>
+                  <span class="lang-en">"SUBSTITUTE: Replace long lecture blocks (2 hours) with 15-minute micro-lessons. Replace physical handouts with an interactive digital workbook. Replace the end-of-day assessment quiz with real-time Mentimeter polling embedded throughout the session."</span>
+                  <span class="lang-bm">"GANTI: Gantikan blok kuliah panjang (2 jam) dengan pelajaran mikro 15 minit. Gantikan risalah fizikal dengan buku kerja digital interaktif. Gantikan kuiz penilaian akhir hari dengan pengundian Mentimeter masa nyata yang dibenamkan sepanjang sesi."</span>
+                </div>
+              </div>
+              <div class="ro-block" id="ro-b2" onclick="pickBlock(2)">
+                <div class="ro-num" id="ro-n2">—</div>
+                <div>
+                  <span class="ro-label"><span class="lang-en">Block C</span><span class="lang-bm">Blok C</span></span>
+                  <span class="lang-en">"ELIMINATE: Remove elements that add no value: ice-breaker games (45 min) with no link to content, passive PowerPoint reading, manual attendance sheets, and Day 1 travel time — relocate all theory to online pre-work completed before the session."</span>
+                  <span class="lang-bm">"HAPUS: Buang elemen yang tidak menambah nilai: permainan suai kenal (45 min) tanpa kaitan kandungan, pembacaan PowerPoint pasif, helaian kehadiran manual, dan masa perjalanan Hari 1 — alihkan semua teori ke pra-kerja dalam talian yang diselesaikan sebelum sesi."</span>
+                </div>
+              </div>
+                  </div>
+                  <div class="ro-result" id="ro-result"></div>
+                  <button class="btn-reset" onclick="resetReorder()" id="ro-reset-btn" style="display:none">
+                    <span class="lang-en">↺ Try Again</span><span class="lang-bm">↺ Cuba Lagi</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- ── TIER 3: SCR Writing ── -->
+            <div class="activity-tier" id="tier-3">
+              <div class="tier-header" onclick="toggleT3Panel()">
+                <span class="tier-badge t3">T3</span>
+                <div class="tier-title">
+                  <strong><span class="lang-en">SCR Writing — Situation · Complication · Resolution</span><span class="lang-bm">Penulisan SCR — Situasi · Komplikasi · Resolusi</span></strong>
+                  <span class="tier-desc"><span class="lang-en">Write an SCR brief about applying SCAMPER to creatively improve a programme, process, or service in your workplace.</span><span class="lang-bm">Tulis taklimat SCR tentang menggunakan SCAMPER untuk memperbaiki secara kreatif program, proses, atau perkhidmatan di tempat kerja anda.</span></span>
+                </div>
+                <span id="t3-badge" class="tier-status-badge"></span>
+                <span class="tier-toggle">▶</span>
+              </div>
+              <div class="tier-panel t3-panel" id="t3-panel" style="display:none">
+                <div class="t3-block">
+                  <label class="t3-label"><span class="lang-en">Select your scenario</span><span class="lang-bm">Pilih senario anda</span></label>
+                  <select class="t3-select" id="act5-topic" onchange="showScenarioHint(this.value)">
+                    <option value=""><span class="lang-en">— Choose your scenario —</span></option>
+              <option value="1">The Office Pantry Problem / Masalah Pantri Pejabat</option>
+              <option value="2">The Never-Ending WhatsApp Group / Kumpulan WhatsApp Tidak Berkesudahan</option>
+              <option value="3">The 15-Minute Lunch Break / Waktu Makan Tengah Hari 15 Minit</option>
+              <option value="4">The Parking Puzzle / Teka-teki Tempat Letak Kereta</option>
+              <option value="5">The Rainy-Day Event / Acara Hari Hujan</option>
+              <option value="6">The Empty Seminar Room / Bilik Seminar Kosong</option>
+              <option value="7">The Low-Participation Programme / Program Penyertaan Rendah</option>
+              <option value="8">The SPM Paper Leak Issue / Isu Bocor Kertas SPM</option>
+              <option value="9">The Viral WhatsApp Message / Mesej WhatsApp Viral</option>
+              <option value="10">The Two-Hour Meeting / Mesyuarat Dua Jam</option>
+                  </select>
+                  <div class="t3-hint" id="act5-sc-hint" style="display:none"></div>
+                </div>
+                <div class="t3-block">
+                  <label class="t3-label"><span class="lang-en">Your role / position</span><span class="lang-bm">Peranan / jawatan anda</span></label>
+                  <input type="text" class="t3-input" id="act5-role" placeholder="e.g. Unit Head / Ketua Unit">
+                </div>
+                <div class="t3-block">
+                  <label class="t3-label">📍 <strong><span class="lang-en">S — Situation</span><span class="lang-bm">S — Situasi</span></strong><br>
+                    <small><span class="lang-en">Set the context. What is the background? Who is involved? (40–60 words)</span><span class="lang-bm">Tetapkan konteks. Apakah latar belakangnya? Siapa yang terlibat? (40–60 patah perkataan)</span></small>
+                  </label>
+                  <textarea class="t3-textarea" id="act5-s" rows="4" oninput="updateCount('act5-s','act5-s-count',40,60)" placeholder="Describe the situation..."></textarea>
+                  <div class="t3-count" id="act5-s-count">0 / 40–60 words</div>
+                </div>
+                <div class="t3-block">
+                  <label class="t3-label">⚡ <strong><span class="lang-en">C — Complication</span><span class="lang-bm">C — Komplikasi</span></strong><br>
+                    <small><span class="lang-en">What is the problem or challenge? What makes it urgent or significant? (40–60 words)</span><span class="lang-bm">Apakah masalah atau cabarannya? Apakah yang menjadikannya mendesak atau signifikan? (40–60 patah perkataan)</span></small>
+                  </label>
+                  <textarea class="t3-textarea" id="act5-c" rows="4" oninput="updateCount('act5-c','act5-c-count',40,60)" placeholder="Describe the complication..."></textarea>
+                  <div class="t3-count" id="act5-c-count">0 / 40–60 words</div>
+                </div>
+                <div class="t3-block">
+                  <label class="t3-label">✅ <strong><span class="lang-en">R — Resolution</span><span class="lang-bm">R — Resolusi</span></strong><br>
+                    <small><span class="lang-en">What is your proposed solution or action plan? How does it address the complication? (40–60 words)</span><span class="lang-bm">Apakah cadangan penyelesaian atau pelan tindakan anda? Bagaimana ia menangani komplikasi? (40–60 patah perkataan)</span></small>
+                  </label>
+                  <textarea class="t3-textarea" id="act5-r" rows="4" oninput="updateCount('act5-r','act5-r-count',40,60)" placeholder="Describe the resolution..."></textarea>
+                  <div class="t3-count" id="act5-r-count">0 / 40–60 words</div>
+                </div>
+                <button class="btn-submit t3-submit" id="act5-submit-btn" onclick="submitActivity5()">
+                  <span class="lang-en">Submit SCR Brief</span><span class="lang-bm">Hantar Taklimat SCR</span>
+                </button>
+                <div class="act-success" id="act5-success" style="display:none">
+                  <span class="lang-en">✅ Your SCR brief has been submitted!</span><span class="lang-bm">✅ Taklimat SCR anda telah dihantar!</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- ── TIER 4: Slide Planning ── -->
+            <div class="activity-tier" id="tier-4">
+              <div class="tier-header" onclick="togglePanel('t4')">
+                <span class="tier-badge t4">T4</span>
+                <div class="tier-title">
+                  <strong><span class="lang-en">Slide Planning — Present Your Solution</span><span class="lang-bm">Perancangan Slaid — Bentangkan Penyelesaian Anda</span></strong>
+                  <span class="tier-desc"><span class="lang-en">Design a 3-slide deck presenting your SCAMPER ideas and recommended solution to your team or management.</span><span class="lang-bm">Reka set slaid 3 slaid membentangkan idea SCAMPER dan penyelesaian yang disyorkan kepada pasukan atau pengurusan anda.</span></span>
+                </div>
+                <span id="t4-badge" class="tier-status-badge"></span>
+                <span class="tier-toggle">▶</span>
+              </div>
+              <div class="tier-panel" id="t4-panel" style="display:none">
+                <div class="t4-container">
+                  <p class="t4-intro"><span class="lang-en">Plan a 3-slide deck to present your analysis and recommendation. Think about what each slide should communicate.</span><span class="lang-bm">Rancang set slaid 3 slaid untuk membentangkan analisis dan cadangan anda. Fikirkan apa yang perlu dikomunikasikan oleh setiap slaid.</span></p>
+                  <div class="t4-slides">
+                    <div class="t4-slide">
+                      <div class="t4-slide-num"><span class="lang-en">Slide 1 — The Problem</span><span class="lang-bm">Slaid 1 — Masalah</span></div>
+                      <label class="t4-label"><span class="lang-en">What situation or problem will you present? What is the evidence?</span><span class="lang-bm">Situasi atau masalah apakah yang akan anda bentangkan? Apakah buktnya?</span></label>
+                      <textarea class="t4-textarea" id="act5-t4-s" rows="3" oninput="updateCount('act5-t4-s','act5-t4-s-count',20,50)" placeholder="Slide 1 key points..."></textarea>
+                      <div class="t3-count" id="act5-t4-s-count">0 / 20–50 words</div>
+                    </div>
+                    <div class="t4-slide">
+                      <div class="t4-slide-num"><span class="lang-en">Slide 2 — The Analysis</span><span class="lang-bm">Slaid 2 — Analisis</span></div>
+                      <label class="t4-label"><span class="lang-en">What is the core complication or root cause? What insight does your analysis reveal?</span><span class="lang-bm">Apakah komplikasi teras atau punca akar? Apakah pandangan yang didedahkan oleh analisis anda?</span></label>
+                      <textarea class="t4-textarea" id="act5-t4-c" rows="3" oninput="updateCount('act5-t4-c','act5-t4-c-count',20,50)" placeholder="Slide 2 key points..."></textarea>
+                      <div class="t3-count" id="act5-t4-c-count">0 / 20–50 words</div>
+                    </div>
+                    <div class="t4-slide">
+                      <div class="t4-slide-num"><span class="lang-en">Slide 3 — The Recommendation</span><span class="lang-bm">Slaid 3 — Cadangan</span></div>
+                      <label class="t4-label"><span class="lang-en">What action do you recommend? What is the expected outcome or next step?</span><span class="lang-bm">Tindakan apa yang anda syorkan? Apakah hasil yang dijangkakan atau langkah seterusnya?</span></label>
+                      <textarea class="t4-textarea" id="act5-t4-r" rows="3" oninput="updateCount('act5-t4-r','act5-t4-r-count',20,50)" placeholder="Slide 3 key points..."></textarea>
+                      <div class="t3-count" id="act5-t4-r-count">0 / 20–50 words</div>
+                    </div>
+                  </div>
+                  <div class="t4-ask-block">
+                    <label class="t4-label"><span class="lang-en">What is the ONE ask you would make to your audience?</span><span class="lang-bm">Apakah SATU permintaan yang anda ingin buat kepada audiens anda?</span></label>
+                    <input type="text" class="t3-input" id="act5-t4-ask" placeholder="e.g. Approve the budget / Luluskan bajet">
+                  </div>
+                  <button class="btn-submit t4-submit" onclick="submitT4(5)">
+                    <span class="lang-en">Submit Slide Plan</span><span class="lang-bm">Hantar Pelan Slaid</span>
+                  </button>
+                  <div class="act-success" id="t4-success" style="display:none">
+                    <span class="lang-en">✅ Your slide plan has been saved!</span><span class="lang-bm">✅ Pelan slaid anda telah disimpan!</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- ═══ END TIER ACTIVITIES ═══ -->
+  <div class="ch-nav">
+    <div class="ch-complete-wrap">
+      <button class="ch-complete-btn" id="cc-5" onclick="markComplete('5')"><span class="lang-en">✓ Mark Chapter 5 as Read</span><span class="lang-bm">✓ Tandakan Bab 5 Selesai Dibaca</span></button>
+    </div>
+    <button class="cta alt" style="color:var(--navy);border-color:#dce4ee;" onclick="switchChapter('4')"><span class="lang-en">← Ch 4: Creative Ideation</span><span class="lang-bm">← Bab 4: Ideasi Kreatif</span></button>
+    <button class="cta primary" onclick="switchChapter('6')"><span class="lang-en">Chapter 6: Communicating Solutions →</span><span class="lang-bm">Bab 6: Berkomunikasi Penyelesaian →</span></button>
+  </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-brand-block">
+      <div class="fb-tagline"><span class="lang-en">See · Think · Explore · Marvel</span><span class="lang-bm">Lihat · Fikir · Terokai · Kagum</span></div>
+      <div class="fb-name">UMPSA STEM Lab</div>
+    </div>
+    <div class="f-meta">
+      <span>© 2026 Nurul Hazlina Noordin · UMPSA STEM Lab Engineering Education Initiative</span>
+      <a href="https://ee.ump.edu.my/hazlina/#portfolio" target="_blank" rel="noopener" class="f-icon-btn" title="Website">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </a>
+      <a href="mailto:hazlina@umpsa.edu.my" class="f-icon-btn" title="Email">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 4 10 9 10-9"/></svg>
+      </a>
+    </div>
+    <nav class="f-links" aria-label="Footer navigation">
+      <a href="index.html"><span class="lang-en">Home</span><span class="lang-bm">Utama</span></a>
+      <a href="chapter-1.html"><span class="lang-en">Chapter 1</span><span class="lang-bm">Bab 1</span></a>
+      <a href="chapter-2.html"><span class="lang-en">Chapter 2</span><span class="lang-bm">Bab 2</span></a>
+      <a href="chapter-3.html"><span class="lang-en">Chapter 3</span><span class="lang-bm">Bab 3</span></a>
+      <a href="chapter-4.html"><span class="lang-en">Chapter 4</span><span class="lang-bm">Bab 4</span></a>
+      <a href="chapter-5.html"><span class="lang-en">Chapter 5</span><span class="lang-bm">Bab 5</span></a>
+      <a href="chapter-6.html"><span class="lang-en">Chapter 6</span><span class="lang-bm">Bab 6</span></a>
+      <a href="chapter-7.html"><span class="lang-en">Chapter 7</span><span class="lang-bm">Bab 7</span></a>
+    </nav>
+    <hr class="f-divider">
+    <p class="f-bottom">UMPSA STEM Lab Engineering Education Initiative · Thinking Smart Workshop</p>
+  </div>
+</footer>
+
+<script>const THIS_CHAPTER = '5';</script>
+<script>
+// ---- Activity 5 Data ----
+var ACT5_SCENARIOS = [
+  {title:{en:'High Staff Turnover in HR Division',bm:'Pusing Ganti Staf Tinggi di Bahagian HR'},desc:{en:'Your HR division loses 30% of junior staff every year. Exit interviews cite poor mentoring and unclear career paths.',bm:'Bahagian HR anda kehilangan 30% staf junior setiap tahun. Temu bual keluar menyebut bimbingan yang lemah dan laluan kerjaya yang tidak jelas.'},color:'#C0392B'},
+  {title:{en:'Low Participation in Staff Training',bm:'Penyertaan Rendah dalam Latihan Staf'},desc:{en:'Only 40% of eligible staff attend mandatory upskilling sessions. The main barriers cited are heavy workloads and irrelevant content.',bm:'Hanya 40% staf yang layak menghadiri sesi peningkatan kemahiran wajib. Halangan utama yang disebutkan adalah beban kerja yang berat dan kandungan yang tidak relevan.'},color:'#D4870A'},
+  {title:{en:'Slow Procurement Process',bm:'Proses Perolehan yang Lambat'},desc:{en:'Average procurement cycle takes 47 days vs. the 14-day benchmark. Departments report delays causing project overruns and frustrated vendors.',bm:'Kitaran perolehan purata mengambil masa 47 hari berbanding penanda aras 14 hari. Jabatan melaporkan kelewatan menyebabkan limpahan projek dan vendor yang kecewa.'},color:'#2563AB'},
+  {title:{en:'Poor Inter-Departmental Communication',bm:'Komunikasi Antara Jabatan yang Lemah'},desc:{en:'Projects involving multiple departments experience a 60% rate of rework due to miscommunication. No standardised handover protocol exists.',bm:'Projek yang melibatkan pelbagai jabatan mengalami kadar pengerjaan semula 60% akibat salah komunikasi. Tiada protokol serah terima yang diselaraskan.'},color:'#0D9488'},
+  {title:{en:'Budget Overspend in Operations',bm:'Perbelanjaan Berlebihan Belanjawan dalam Operasi'},desc:{en:'Operations consistently exceeds its quarterly budget by 18–25%. Root cause analysis (Activity 3) revealed poor forecasting and untracked ad-hoc purchases.',bm:'Operasi sentiasa melebihi belanjawan suku tahunannya sebanyak 18–25%. Analisis punca akar (Aktiviti 3) mendedahkan ramalan yang lemah dan pembelian ad-hoc yang tidak dijejaki.'},color:'#6B3FA0'},
+  {title:{en:'Low Employee Engagement Scores',bm:'Skor Penglibatan Pekerja yang Rendah'},desc:{en:'Annual engagement survey scores dropped from 72% to 58% over two years. The sharpest declines are in "recognition" and "growth opportunities."',bm:'Skor tinjauan penglibatan tahunan menurun dari 72% kepada 58% dalam tempoh dua tahun. Penurunan paling tajam adalah dalam "pengiktirafan" dan "peluang pertumbuhan."'},color:'#1B7A3B'},
+  {title:{en:'Inefficient Meeting Culture',bm:'Budaya Mesyuarat yang Tidak Cekap'},desc:{en:'Staff spend an average of 14 hours per week in meetings, with 60% rated as "unnecessary or unproductive" in internal surveys.',bm:'Staf menghabiskan purata 14 jam seminggu dalam mesyuarat, dengan 60% dinilai sebagai "tidak perlu atau tidak produktif" dalam tinjauan dalaman.'},color:'#C0392B'},
+  {title:{en:'Delayed Performance Appraisals',bm:'Penilaian Prestasi yang Tertangguh'},desc:{en:'Only 55% of annual performance appraisals are completed on time. Late appraisals delay promotions and affect staff morale significantly.',bm:'Hanya 55% penilaian prestasi tahunan diselesaikan tepat pada masanya. Penilaian lewat melambatkan kenaikan pangkat dan mempengaruhi semangat staf secara ketara.'},color:'#D4870A'},
+  {title:{en:'IT Systems Downtime',bm:'Masa Henti Sistem IT'},desc:{en:'Core operational systems experience an average of 6 hours of unplanned downtime per month, costing an estimated RM 15,000 per incident.',bm:'Sistem operasi teras mengalami purata 6 jam masa henti yang tidak dirancang setiap bulan, dengan anggaran kos RM 15,000 setiap insiden.'},color:'#2563AB'},
+  {title:{en:'Student Satisfaction Drop in Academic Services',bm:'Penurunan Kepuasan Pelajar dalam Perkhidmatan Akademik'},desc:{en:'Student satisfaction with academic support services dropped from 4.1/5 to 3.3/5. Key pain points: long waiting times, inconsistent advice, and limited appointment slots.',bm:'Kepuasan pelajar dengan perkhidmatan sokongan akademik menurun dari 4.1/5 kepada 3.3/5. Titik masalah utama: masa tunggu yang lama, nasihat yang tidak konsisten, dan slot temujanji yang terhad.'},color:'#6B3FA0'}
+];
+
+var ACT5_CRITERIA = [
+  {name:{en:'Impact',bm:'Impak'},wt:30,hint:{en:'How much will this actually improve the problem?',bm:'Berapa banyak ini sebenarnya akan meningkatkan masalah?'}},
+  {name:{en:'Feasibility',bm:'Kemungkinan'},wt:25,hint:{en:'Can we do this with current resources & capability?',bm:'Bolehkah kita lakukan ini dengan sumber & keupayaan semasa?'}},
+  {name:{en:'Cost-Effectiveness',bm:'Keberkesanan Kos'},wt:20,hint:{en:'Value delivered relative to resources spent',bm:'Nilai yang dihantar berbanding sumber yang dibelanjakan'}},
+  {name:{en:'Sustainability',bm:'Kemampanan'},wt:15,hint:{en:'Will improvements last over time?',bm:'Adakah penambahbaikan akan bertahan dari masa ke masa?'}},
+  {name:{en:'Speed',bm:'Kelajuan'},wt:10,hint:{en:'How quickly can we see results?',bm:'Seberapa cepat kita boleh melihat keputusan?'}}
+];
+
+var ACT5_QUADRANTS = [
+  {key:'tl',cls:'pq-tl',name:{en:'🎯 Strategic Priority',bm:'🎯 Keutamaan Strategik'},desc:{en:'High Impact + High Feasibility — Do NOW',bm:'Impak Tinggi + Kemungkinan Tinggi — Buat SEKARANG'}},
+  {key:'tr',cls:'pq-tr',name:{en:'🚀 Big Bet',bm:'🚀 Pertaruhan Besar'},desc:{en:'High Impact + Low Feasibility — Plan & invest',bm:'Impak Tinggi + Kemungkinan Rendah — Rancang & laburkan'}},
+  {key:'bl',cls:'pq-bl',name:{en:'⚡ Quick Win',bm:'⚡ Kemenangan Pantas'},desc:{en:'Low Impact + High Feasibility — Delegate/batch',bm:'Impak Rendah + Kemungkinan Tinggi — Delegasikan/kumpulkan'}},
+  {key:'br',cls:'pq-br',name:{en:'🗑️ Thankless Task',bm:'🗑️ Tugasan Tidak Berbaloi'},desc:{en:'Low Impact + Low Feasibility — Deprioritise',bm:'Impak Rendah + Kemungkinan Rendah — Kurangkan keutamaan'}}
+];
+
+var _act5IdeaNames = ['','',''];
+var _act5Placements = ['','',''];
+var _act5WdmScores = [];
+
+function act5GetLang() {
+  return document.documentElement.lang || 'en';
+}
+
+function act5Init() {
+  // Load scenario
+  var scIdx = parseInt(localStorage.getItem('act1_sc_idx') || '0') || 0;
+  var sc = ACT5_SCENARIOS[scIdx] || ACT5_SCENARIOS[0];
+  var lang = act5GetLang();
+  var badge = document.getElementById('act5-sc-badge');
+  if (badge) { badge.innerHTML = '<span class="sc-badge" style="background:' + sc.color + ';">' + (lang === 'bm' ? 'Senario' : 'Scenario') + ' ' + (scIdx + 1) + '</span>'; }
+  var titleEl = document.getElementById('act5-sc-title');
+  if (titleEl) titleEl.textContent = sc.title[lang] || sc.title.en;
+  var descEl = document.getElementById('act5-sc-desc');
+  if (descEl) descEl.textContent = sc.desc[lang] || sc.desc.en;
+
+  // Try to load top 3 ideas from Act 4
+  try {
+    var act4 = JSON.parse(localStorage.getItem('act4_answers') || '{}');
+    if (act4.top3_ideas && act4.top3_ideas.trim()) {
+      var lines = act4.top3_ideas.split('\n').filter(function(l){ return l.trim(); });
+      if (lines.length >= 1) {
+        // Parse "1. Idea: X" or just the line
+        for (var i = 0; i < 3; i++) {
+          var line = lines[i] || '';
+          var m = line.match(/(?:\d+\.\s*(?:Idea:?\s*)?)(.+)/i);
+          _act5IdeaNames[i] = m ? m[1].trim() : line.trim();
+        }
+        // Show loaded pills
+        var loaded = document.getElementById('act5-ideas-loaded');
+        var manual = document.getElementById('act5-ideas-manual');
+        if (loaded && manual) {
+          loaded.style.display = 'block';
+          manual.style.display = 'none';
+          for (var j = 0; j < 3; j++) {
+            var el = document.getElementById('idea-' + (j+1) + '-text');
+            if (el) el.textContent = _act5IdeaNames[j] || '(blank)';
+          }
+          var note = document.getElementById('act5-ideas-note');
+          if (note) {
+            note.innerHTML = '<span class="lang-en" style="color:var(--grn);font-weight:600;">✅ Loaded from your Activity 4 answers.</span><span class="lang-bm" style="color:var(--grn);font-weight:600;">✅ Dimuatkan dari jawapan Aktiviti 4 anda.</span>';
+            if (document.documentElement.lang === 'bm') {
+              note.querySelector('.lang-en').style.display='none';
+            } else {
+              note.querySelector('.lang-bm').style.display='none';
+            }
+          }
+        }
+      }
+    }
+  } catch(e) {}
+
+  // Also try saved act5 answers
+  try {
+    var saved5 = JSON.parse(localStorage.getItem('act5_answers') || '{}');
+    if (saved5.idea_1) { _act5IdeaNames[0] = saved5.idea_1; document.getElementById('idea-1-input') && (document.getElementById('idea-1-input').value = saved5.idea_1); }
+    if (saved5.idea_2) { _act5IdeaNames[1] = saved5.idea_2; document.getElementById('idea-2-input') && (document.getElementById('idea-2-input').value = saved5.idea_2); }
+    if (saved5.idea_3) { _act5IdeaNames[2] = saved5.idea_3; document.getElementById('idea-3-input') && (document.getElementById('idea-3-input').value = saved5.idea_3); }
+    if (saved5.recommendation) { var r = document.getElementById('act5-recommendation'); if (r) r.value = saved5.recommendation; }
+    if (saved5.risk) { var rk = document.getElementById('act5-risk'); if (rk) rk.value = saved5.risk; }
+    if (saved5.next_step) { var ns = document.getElementById('act5-next-step'); if (ns) ns.value = saved5.next_step; }
+    if (saved5.placements) _act5Placements = saved5.placements;
+    if (saved5.wdm_scores) _act5WdmScores = saved5.wdm_scores;
+  } catch(e) {}
+
+  act5BuildPlot();
+  act5BuildWDM();
+}
+
+function act5GetIdeas() {
+  // Check if manual inputs visible
+  var manual = document.getElementById('act5-ideas-manual');
+  if (manual && manual.style.display !== 'none') {
+    var i1 = document.getElementById('idea-1-input');
+    var i2 = document.getElementById('idea-2-input');
+    var i3 = document.getElementById('idea-3-input');
+    _act5IdeaNames[0] = i1 ? i1.value.trim() || 'Solution 1' : (_act5IdeaNames[0] || 'Solution 1');
+    _act5IdeaNames[1] = i2 ? i2.value.trim() || 'Solution 2' : (_act5IdeaNames[1] || 'Solution 2');
+    _act5IdeaNames[2] = i3 ? i3.value.trim() || 'Solution 3' : (_act5IdeaNames[2] || 'Solution 3');
+  }
+  return [
+    _act5IdeaNames[0] || 'Solution 1',
+    _act5IdeaNames[1] || 'Solution 2',
+    _act5IdeaNames[2] || 'Solution 3'
+  ];
+}
+
+function act5BuildPlot() {
+  var container = document.getElementById('act5-plot-container');
+  if (!container) return;
+  var lang = act5GetLang();
+  var ideas = act5GetIdeas();
+  var html = '';
+  for (var i = 0; i < 3; i++) {
+    var ideaName = ideas[i];
+    html += '<div class="idea-block">';
+    html += '<div class="ib-header"><div class="idea-num">' + (i+1) + '</div> ' + (ideaName || ('Solution ' + (i+1))) + '</div>';
+    html += '<div class="plot-title">' + (lang === 'bm' ? 'Pilih kuadran untuk penyelesaian ini:' : 'Select the quadrant for this solution:') + '</div>';
+    html += '<div class="plot-grid">';
+    for (var q = 0; q < ACT5_QUADRANTS.length; q++) {
+      var quad = ACT5_QUADRANTS[q];
+      var selectedClass = (_act5Placements[i] === quad.key) ? ' selected' : '';
+      html += '<div class="plot-quadrant ' + quad.cls + selectedClass + '" onclick="act5SelectQuadrant(' + i + ',\'' + quad.key + '\')" data-idea="' + i + '" data-quad="' + quad.key + '">';
+      html += '<div class="pq-name">' + (quad.name[lang] || quad.name.en) + '</div>';
+      html += '<div class="pq-desc">' + (quad.desc[lang] || quad.desc.en) + '</div>';
+      html += '</div>';
+    }
+    html += '</div></div>';
+  }
+  container.innerHTML = html;
+}
+
+function act5SelectQuadrant(ideaIdx, quadKey) {
+  _act5Placements[ideaIdx] = quadKey;
+  // Update visual
+  var blocks = document.querySelectorAll('[data-idea="' + ideaIdx + '"]');
+  blocks.forEach(function(b) {
+    b.classList.remove('selected');
+    if (b.getAttribute('data-quad') === quadKey) b.classList.add('selected');
+  });
+}
+
+function act5BuildWDM() {
+  var container = document.getElementById('act5-wdm-container');
+  if (!container) return;
+  var lang = act5GetLang();
+  var ideas = act5GetIdeas();
+  var html = '<table class="wdm-table"><thead><tr>';
+  html += '<th style="text-align:left;min-width:120px;">' + (lang === 'bm' ? 'Kriteria' : 'Criterion') + '</th>';
+  html += '<th>' + (lang === 'bm' ? 'Wajaran' : 'Weight') + '</th>';
+  for (var i = 0; i < 3; i++) {
+    html += '<th>' + (ideas[i] || ('Sol. ' + (i+1))) + '</th>';
+  }
+  html += '</tr></thead><tbody>';
+  for (var c = 0; c < ACT5_CRITERIA.length; c++) {
+    var crit = ACT5_CRITERIA[c];
+    html += '<tr>';
+    html += '<td><div style="font-weight:700;color:var(--navy);">' + (crit.name[lang] || crit.name.en) + '</div>';
+    html += '<div style="font-size:11px;color:var(--grey);">' + (crit.hint[lang] || crit.hint.en) + '</div></td>';
+    html += '<td><span class="wdm-wt">' + crit.wt + '%</span></td>';
+    for (var j = 0; j < 3; j++) {
+      var savedVal = (_act5WdmScores[j] && _act5WdmScores[j][c] !== undefined) ? _act5WdmScores[j][c] : '';
+      html += '<td><input type="number" min="1" max="10" class="wdm-score-input" data-crit="' + c + '" data-idea="' + j + '" value="' + savedVal + '" placeholder="1-10" oninput="act5RecalcWDM()"></td>';
+    }
+    html += '</tr>';
+  }
+  // Total row
+  html += '<tr style="background:#f8fafc;"><td colspan="2" style="font-weight:800;color:var(--navy);">' + (lang === 'bm' ? 'JUMLAH BERWAJARAN' : 'WEIGHTED TOTAL') + '</td>';
+  for (var k = 0; k < 3; k++) {
+    html += '<td><div class="wdm-total" id="wdm-tot-' + k + '">—</div></td>';
+  }
+  html += '</tr></tbody></table>';
+  container.innerHTML = html;
+  act5RecalcWDM();
+}
+
+function act5RecalcWDM() {
+  var totals = [0,0,0];
+  var filled = [0,0,0];
+  _act5WdmScores = [[],[],[]];
+  for (var c = 0; c < ACT5_CRITERIA.length; c++) {
+    var wt = ACT5_CRITERIA[c].wt / 100;
+    for (var j = 0; j < 3; j++) {
+      var inp = document.querySelector('.wdm-score-input[data-crit="' + c + '"][data-idea="' + j + '"]');
+      var val = inp ? parseFloat(inp.value) : NaN;
+      _act5WdmScores[j][c] = isNaN(val) ? '' : val;
+      if (!isNaN(val)) {
+        totals[j] += val * wt;
+        filled[j]++;
+      }
+    }
+  }
+  var maxTotal = -1, winnerIdx = -1;
+  for (var i = 0; i < 3; i++) {
+    var totEl = document.getElementById('wdm-tot-' + i);
+    if (totEl) {
+      if (filled[i] === ACT5_CRITERIA.length) {
+        totEl.textContent = totals[i].toFixed(2);
+        if (totals[i] > maxTotal) { maxTotal = totals[i]; winnerIdx = i; }
+      } else {
+        totEl.textContent = '—';
+      }
+    }
+  }
+  // Highlight winner & show result
+  var resultBox = document.getElementById('wdm-result-box');
+  var winnerText = document.getElementById('wdm-winner-text');
+  if (winnerIdx >= 0 && filled[winnerIdx] === ACT5_CRITERIA.length) {
+    var lang = act5GetLang();
+    var ideas = act5GetIdeas();
+    if (resultBox) resultBox.style.display = 'block';
+    if (winnerText) {
+      var pct = ((maxTotal / 10) * 100).toFixed(0);
+      winnerText.textContent = (lang === 'bm'
+        ? '🏆 ' + (ideas[winnerIdx] || ('Penyelesaian ' + (winnerIdx+1))) + ' memenangi matriks dengan skor ' + maxTotal.toFixed(2) + '/10 (' + pct + '%). Semak sama ada ini sejajar dengan penilaian Impak-Kemungkinan anda.'
+        : '🏆 ' + (ideas[winnerIdx] || ('Solution ' + (winnerIdx+1))) + ' wins the matrix with a score of ' + maxTotal.toFixed(2) + '/10 (' + pct + '%). Check whether this aligns with your Impact-Feasibility placement.');
+    }
+  } else if (resultBox) {
+    resultBox.style.display = 'none';
+  }
+}
+
+function act5Submit() {
+  // Collect ideas (in case manual)
+  var ideas = act5GetIdeas();
+  var profile = {};
+  try { profile = JSON.parse(localStorage.getItem('ts_workshop_participant') || '{}'); } catch(e){}
+  var scIdx = parseInt(localStorage.getItem('act1_sc_idx') || '0') || 0;
+  var sc = ACT5_SCENARIOS[scIdx] || {};
+  var lang = act5GetLang();
+  var totals = [0,0,0];
+  for (var c = 0; c < ACT5_CRITERIA.length; c++) {
+    var wt = ACT5_CRITERIA[c].wt / 100;
+    for (var j = 0; j < 3; j++) {
+      var inp = document.querySelector('.wdm-score-input[data-crit="' + c + '"][data-idea="' + j + '"]');
+      var val = inp ? parseFloat(inp.value) : NaN;
+      if (!isNaN(val)) totals[j] += val * wt;
+    }
+  }
+  var payload = {
+    event: 'ch5_act5_submit',
+    chapter: '5', activity: 'act5',
+    scenario_idx: scIdx,
+    scenario_title: (sc.title && sc.title.en) || '',
+    idea_1: ideas[0], idea_2: ideas[1], idea_3: ideas[2],
+    placement_1: _act5Placements[0], placement_2: _act5Placements[1], placement_3: _act5Placements[2],
+    placements: _act5Placements,
+    wdm_scores: _act5WdmScores,
+    wdm_total_1: totals[0].toFixed(2),
+    wdm_total_2: totals[1].toFixed(2),
+    wdm_total_3: totals[2].toFixed(2),
+    recommendation: (document.getElementById('act5-recommendation') || {}).value || '',
+    risk: (document.getElementById('act5-risk') || {}).value || '',
+    next_step: (document.getElementById('act5-next-step') || {}).value || '',
+    staff_id:    profile.staff_id    || '',
+    name:        profile.name        || '',
+    institution: profile.institution || '',
+    department:  profile.department  || '',
+    submitted_at: new Date().toISOString()
+  };
+  try { localStorage.setItem('act5_answers', JSON.stringify(payload)); } catch(e){}
+  if (typeof tsPost === 'function') tsPost(payload);
+  var msg = document.getElementById('act5-saved-msg');
+  if (msg) { msg.style.display = 'block'; setTimeout(function(){ msg.style.display = 'none'; }, 5000); }
+}
+
+// Re-init plot/WDM when language changes (labels update)
+var _origSetLang = window.setLang;
+document.addEventListener('DOMContentLoaded', function() {
+  act5Init();
+  // Listen for manual idea input changes
+  ['idea-1-input','idea-2-input','idea-3-input'].forEach(function(id,i) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('input', function() {
+      _act5IdeaNames[i] = el.value.trim();
+      act5BuildPlot();
+      act5BuildWDM();
+    });
+  });
+});
+
+  // ═══ TIER ACTIVITIES — CH5 ═══════════════════════════════════════════
+  (function() {
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbxpVhFHKNlaEeFlPo7TC5X2EOjXA0oGrLJGRXVwTjqU0242rpFjonT0QgIzOnQ9cU7s/exec';
+    function tsPost(payload) {
+      const p = JSON.parse(localStorage.getItem('ts_workshop_participant') || '{}');
+      fetch(GAS_URL, {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.assign({ staff_id: p.staff_id, name: p.name, department: p.department, timestamp: new Date().toISOString() }, payload))
+      }).catch(()=>{});
+    }
+
+    // ── T1 Quiz ──
+    const T1_ANSWERS = {q1:1, q2:2, q3:3, q4:2};
+    const T1_FEEDBACK_EN = [{ ok:'Correct! SCAMPER: Substitute, Combine, Adapt, Modify/Magnify, Put to other uses, Eliminate, Reverse — seven structured creative prompts.', err:'Not quite. SCAMPER (B) stands for Substitute, Combine, Adapt, Modify/Magnify, Put to other uses, Eliminate, Reverse.' }, { ok:'Correct! When something is too long and has too much content, ELIMINATE is the most direct SCAMPER question — what can we cut without losing value?', err:'Not quite. While other SCAMPER elements could also help, ELIMINATE (C) most directly addresses a briefing that is too long and covers too much.' }, { ok:'Correct! \'Put to Other Uses\' means adapting what already works in a new context — using an existing programme to solve a different problem in a new place.', err:'Not quite. \'Put to Other Uses\' (D) means adapting something that already works to solve a different problem in a new context.' }, { ok:'Correct! SCAMPER\'s seven prompts act as creative lenses — each forces the team to look at the problem from a different angle.', err:'Not quite. SCAMPER\'s advantage (C) is its structured prompts that systematically push beyond obvious ideas — not speed or fewer ideas.' }];
+    const T1_FEEDBACK_BM = [{ ok:'Betul! SCAMPER: Gantikan, Gabungkan, Sesuaikan, Ubah suai/Perbesar, Gunakan untuk tujuan lain, Hapuskan, Balikkan — tujuh gesaan kreatif berstruktur.', err:'Belum tepat. SCAMPER (B) bermaksud Gantikan, Gabungkan, Sesuaikan, Ubah suai/Perbesar, Gunakan untuk tujuan lain, Hapuskan, Balikkan.' }, { ok:'Betul! Apabila sesuatu terlalu lama dan mempunyai terlalu banyak kandungan, HAPUSKAN adalah soalan SCAMPER yang paling langsung — apa yang boleh kita potong tanpa kehilangan nilai?', err:'Belum tepat. Walaupun elemen SCAMPER lain juga boleh membantu, HAPUSKAN (C) paling langsung menangani taklimat yang terlalu lama dan merangkumi terlalu banyak.' }, { ok:'Betul! \'Gunakan untuk Tujuan Lain\' bermaksud menyesuaikan apa yang sudah berjaya dalam konteks baharu — menggunakan program sedia ada untuk menyelesaikan masalah berbeza di tempat baharu.', err:'Belum tepat. \'Gunakan untuk Tujuan Lain\' (D) bermaksud menyesuaikan sesuatu yang sudah berjaya untuk menyelesaikan masalah berbeza dalam konteks baharu.' }, { ok:'Betul! Tujuh gesaan SCAMPER bertindak sebagai kanta kreatif — setiap satu memaksa pasukan melihat masalah dari sudut yang berbeza.', err:'Belum tepat. Kelebihan SCAMPER (C) adalah gesaan berstrukturnya yang secara sistematik mendorong melampaui idea mudah — bukan kelajuan atau idea yang lebih sedikit.' }];
+    const NUM_Q = 4;
+    let t1Selections = {};
+    let t1Submitted = false;
+    const getLang = () => document.documentElement.lang || localStorage.getItem('ts_lang') || 'en';
+
+    window.selectOpt = function(tier, qid, idx) {
+      if (tier !== 't1' || t1Submitted) return;
+      t1Selections[qid] = idx;
+      const opts = document.querySelectorAll('#t1-' + qid + '-opts .quiz-opt');
+      opts.forEach((el, i) => {
+        el.classList.toggle('selected', i === idx);
+      });
+      document.getElementById('t1-submit-btn').disabled = Object.keys(t1Selections).length < NUM_Q;
+    };
+
+    window.submitT1Quiz = function(chNum) {
+      if (t1Submitted) return;
+      t1Submitted = true;
+      document.getElementById('t1-submit-btn').disabled = true;
+      let score = 0;
+      const lang = getLang();
+      for (let i = 1; i <= NUM_Q; i++) {
+        const qid = 'q' + i;
+        const sel = t1Selections[qid];
+        const correct = T1_ANSWERS[qid];
+        const isOk = sel === correct;
+        if (isOk) score++;
+        const fb = document.getElementById('t1-' + qid + '-fb');
+        const fbData = lang === 'bm' ? T1_FEEDBACK_BM[i-1] : T1_FEEDBACK_EN[i-1];
+        fb.innerHTML = isOk
+          ? '<span class="fb-ok">✅ ' + fbData.ok + '</span>'
+          : '<span class="fb-err">❌ ' + fbData.err + '</span>';
+        fb.style.display = 'block';
+        const opts = document.querySelectorAll('#t1-' + qid + '-opts .quiz-opt');
+        opts.forEach((el, i2) => {
+          if (i2 === correct) el.classList.add('correct');
+          else if (i2 === sel && sel !== correct) el.classList.add('wrong');
+        });
+      }
+      const pct = Math.round(score / NUM_Q * 100);
+      const scoreRow = document.getElementById('t1-score-row');
+      scoreRow.style.display = 'block';
+      scoreRow.innerHTML = lang === 'bm'
+        ? '<span class="score-' + (pct >= 75 ? 'good' : 'low') + '">📊 ' + score + '/' + NUM_Q + ' betul (' + pct + '%)</span>'
+        : '<span class="score-' + (pct >= 75 ? 'good' : 'low') + '">📊 ' + score + '/' + NUM_Q + ' correct (' + pct + '%)</span>';
+      const badge = document.getElementById('t1-badge');
+      badge.textContent = pct >= 75 ? '✅ Done' : '⚠️ ' + pct + '%';
+      badge.className = 'tier-status-badge ' + (pct >= 75 ? 'done' : 'partial');
+      tsPost({ event: 'act5_t1', chapter: '5', t1_score: score, t1_pct: pct, t1_done: true });
+    };
+
+    // ── T2 Reorder ──
+    const RO_CORRECT = [1, 2, 0];
+    let roOrder = [];
+    let roLocked = false;
+
+    window.pickBlock = function(idx) {
+      if (roLocked) return;
+      const block = document.getElementById('ro-b' + idx);
+      if (block.classList.contains('selected') || block.classList.contains('placed')) return;
+      roOrder.push(idx);
+      const num = document.getElementById('ro-n' + idx);
+      num.textContent = roOrder.length;
+      block.classList.add('placed');
+      if (roOrder.length === RO_CORRECT.length) checkReorder();
+    };
+
+    function checkReorder() {
+      roLocked = true;
+      const lang = getLang();
+      const isOk = roOrder.every((v, i) => v === RO_CORRECT[i]);
+      const result = document.getElementById('ro-result');
+      if (isOk) {
+        result.innerHTML = '<span class="ro-ok">✅ ' + (lang === 'bm' ? 'Betul! Urutan tepat.' : 'Correct! Perfect sequence.') + '</span>';
+        result.className = 'ro-result ok';
+        const badge = document.getElementById('t2-badge');
+        badge.textContent = '✅ Done';
+        badge.className = 'tier-status-badge done';
+        document.getElementById('ro-reset-btn').style.display = 'none';
+        tsPost({ event: 'act5_t2', chapter: '5', t2_done: true, t2_order: roOrder.join(',') });
+      } else {
+        result.innerHTML = '<span class="ro-err">❌ ' + (lang === 'bm' ? 'Urutan tidak tepat. Cuba lagi.' : 'Sequence incorrect. Try again.') + '</span>';
+        result.className = 'ro-result err';
+        document.getElementById('ro-reset-btn').style.display = 'inline-block';
+        const badge = document.getElementById('t2-badge');
+        badge.textContent = '⚠️';
+        badge.className = 'tier-status-badge partial';
+      }
+    }
+
+    window.resetReorder = function() {
+      roOrder = [];
+      roLocked = false;
+      const n_blocks = RO_CORRECT.length;
+      for (let i = 0; i < n_blocks; i++) {
+        const block = document.getElementById('ro-b' + i);
+        block.classList.remove('placed','selected');
+        document.getElementById('ro-n' + i).textContent = '—';
+      }
+      document.getElementById('ro-result').innerHTML = '';
+      document.getElementById('ro-result').className = 'ro-result';
+      document.getElementById('ro-reset-btn').style.display = 'none';
+    };
+
+    // ── Tier panel toggles ──
+    window.togglePanel = function(tier) {
+      const panel = document.getElementById(tier + '-panel');
+      const toggle = document.querySelector('#tier-' + (tier==='t1'?1:tier==='t2'?2:4) + ' .tier-toggle');
+      if (!panel) return;
+      const open = panel.style.display !== 'none';
+      panel.style.display = open ? 'none' : 'block';
+      if (toggle) toggle.textContent = open ? '▶' : '▼';
+    };
+
+    window.toggleT3Panel = function() {
+      const panel = document.getElementById('t3-panel');
+      const toggle = document.querySelector('#tier-3 .tier-toggle');
+      if (!panel) return;
+      const open = panel.style.display !== 'none';
+      panel.style.display = open ? 'none' : 'block';
+      if (toggle) toggle.textContent = open ? '▶' : '▼';
+    };
+
+    // ── Scenario hints ──
+    const SCENARIO_HINTS = {
+  '1': { en: 'Canteen is meant to be a shared relaxation space. What policies, times, or behaviours are creating conflict?', bm: 'Pantri dimaksudkan sebagai ruang santai bersama. Polisi, waktu, atau tingkah laku apakah yang mewujudkan konflik?' },
+  '2': { en: 'What is the purpose of a work WhatsApp group? When does it stop serving that purpose?', bm: 'Apakah tujuan kumpulan WhatsApp kerja? Bilakah ia berhenti memenuhi tujuan tersebut?' },
+  '3': { en: 'Is 15 minutes actually enough for a proper break? What systemic factors are behind this constraint?', bm: 'Adakah 15 minit benar-benar cukup untuk rehat yang baik? Apakah faktor sistemik di sebalik kekangan ini?' },
+  '4': { en: 'How do people decide who deserves a parking spot? What is the actual demand vs supply?', bm: 'Bagaimana orang memutuskan siapa yang layak mendapat tempat letak kereta? Apakah permintaan sebenar berbanding bekalan?' },
+  '5': { en: 'What would a \'successful\' rainy-day event look like? What can be planned vs adapted in real time?', bm: 'Bagaimana rupa \'acara hari hujan yang berjaya\'? Apa yang boleh dirancang berbanding disesuaikan dalam masa nyata?' },
+  '6': { en: 'Why is the room empty? Is it a promotion problem, a relevance problem, or something else?', bm: 'Mengapa bilik itu kosong? Adakah masalah promosi, masalah relevansi, atau sesuatu yang lain?' },
+  '7': { en: 'Who should be participating and why aren\'t they? Is the barrier awareness, timing, relevance, or motivation?', bm: 'Siapa yang sepatutnya menyertai dan mengapa mereka tidak hadir? Adakah halangnya kesedaran, masa, relevansi, atau motivasi?' },
+  '8': { en: 'How does misinformation spread? What structures help contain it quickly and credibly?', bm: 'Bagaimana maklumat salah tersebar? Struktur apakah yang membantu mengekangnya dengan cepat dan boleh dipercayai?' },
+  '9': { en: 'What makes a message \'go viral\'? What are the responsibilities of a civil servant when this happens?', bm: 'Apakah yang menjadikan mesej \'viral\'? Apakah tanggungjawab penjawat awam apabila ini berlaku?' },
+  '10': { en: 'What would a \'necessary\' 2-hour meeting look like? What makes meetings expand beyond what\'s needed?', bm: 'Bagaimana rupa mesyuarat 2 jam yang \'perlu\'? Apakah yang menyebabkan mesyuarat mengembang melebihi keperluan?' }
+};
+    window.showScenarioHint = function(val) {
+      const hintDiv = document.getElementById('act5-sc-hint');
+      if (!hintDiv) return;
+      if (!val || !SCENARIO_HINTS[val]) { hintDiv.style.display='none'; return; }
+      const lang = getLang();
+      const hint = SCENARIO_HINTS[val];
+      hintDiv.innerHTML = '💡 ' + (lang==='bm' ? hint.bm : hint.en);
+      hintDiv.style.display = 'block';
+    };
+
+    // ── Word counter ──
+    window.updateCount = function(textId, countId, min, max) {
+      const ta = document.getElementById(textId);
+      const cd = document.getElementById(countId);
+      if (!ta || !cd) return;
+      const words = ta.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+      let cls = '';
+      if (words < min) cls = 'count-low';
+      else if (words > max) cls = 'count-over';
+      else cls = 'count-ok';
+      cd.textContent = words + ' / ' + min + '–' + max + ' words';
+      cd.className = 't3-count ' + cls;
+    };
+
+    // ── T3 Submit ──
+    window.submitActivity5 = function() {
+      const topic = document.getElementById('act5-topic').value;
+      const role  = document.getElementById('act5-role').value.trim();
+      const s     = document.getElementById('act5-s').value.trim();
+      const c     = document.getElementById('act5-c').value.trim();
+      const r     = document.getElementById('act5-r').value.trim();
+      if (!topic || !role || !s || !c || !r) {
+        const lang = getLang();
+        alert(lang === 'bm' ? 'Sila lengkapkan semua medan.' : 'Please complete all fields.');
+        return;
+      }
+      const btn = document.getElementById('act5-submit-btn');
+      btn.disabled = true;
+      tsPost({ event: 'activity_submit', chapter: '5', scenario: topic, role: role, t3_situation: s, t3_complication: c, t3_resolution: r, t3_done: true });
+      document.getElementById('act5-success').style.display = 'block';
+      const badge = document.getElementById('t3-badge');
+      badge.textContent = '✅ Done';
+      badge.className = 'tier-status-badge done';
+    };
+
+    // ── T4 Submit ──
+    window.submitT4 = function(chNum) {
+      const s   = document.getElementById('act' + chNum + '-t4-s').value.trim();
+      const c   = document.getElementById('act' + chNum + '-t4-c').value.trim();
+      const r   = document.getElementById('act' + chNum + '-t4-r').value.trim();
+      const ask = document.getElementById('act' + chNum + '-t4-ask').value.trim();
+      if (!s || !c || !r) {
+        const lang = getLang();
+        alert(lang === 'bm' ? 'Sila lengkapkan ketiga-tiga slaid.' : 'Please complete all three slides.');
+        return;
+      }
+      tsPost({ event: 'act' + chNum + '_t4', chapter: String(chNum), t4_situation: s, t4_complication: c, t4_resolution: r, t4_ask: ask, t4_done: true });
+      document.getElementById('t4-success').style.display = 'block';
+      const badge = document.getElementById('t4-badge');
+      badge.textContent = '✅ Done';
+      badge.className = 'tier-status-badge done';
+    };
+
+    // Auto-populate T3 scenario from Ch1 localStorage if available
+    (function() {
+      const saved = localStorage.getItem('act1_sc_title');
+      if (saved) {
+        const sel = document.getElementById('act5-topic');
+        if (sel) {
+          for (let i = 0; i < sel.options.length; i++) {
+            if (sel.options[i].text.startsWith(saved.split('/')[0].trim())) {
+              sel.selectedIndex = i;
+              showScenarioHint(sel.value);
+              break;
+            }
+          }
+        }
+      }
+    })();
+  })();
+  // ═══ END TIER ACTIVITIES — CH5 ═══════════════════════════════════════
+
+</script>
+<script src="shared.js"></script>
+</body>
+</html>

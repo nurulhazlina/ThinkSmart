@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thinking Smart: From Problems to Solutions | UMPSA</title>
+<meta name="description" content="Chapter reference guide for the Thinking Smart executive workshop — frameworks, tools, and key concepts for all 7 chapters.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23D4870A'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='14' font-weight='900' fill='%23fff' font-family='Arial'%3ETS%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#1E3A5F;--gold:#D4870A;--gold-lt:#F5A623;--white:#FFFFFF;
+  --lbg:#F4F7FB;--blue:#2563AB;--txt:#1A2340;--grey:#5A6472;
+  --grn:#1B7A3B;--red:#C0392B;--pur:#6B3FA0;
+  --radius:10px;--shadow:0 2px 16px rgba(30,58,95,.10);
+  --nav-h:52px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--lbg);color:var(--txt);}
+.tagline-strip{display:flex;height:40px;overflow:hidden;}
+.ts-chevron{flex:1;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#fff;position:relative;}
+.ts-chevron:not(:last-child)::after{content:'';position:absolute;right:-18px;top:0;width:0;height:0;border-top:20px solid transparent;border-bottom:20px solid transparent;z-index:5;}
+.ts-c1{background:#2563AB;z-index:4;}.ts-c1::after{border-left:18px solid #2563AB;}
+.ts-c2{background:#C0392B;z-index:3;}.ts-c2::after{border-left:18px solid #C0392B;}
+.ts-c3{background:#D4870A;z-index:2;}.ts-c3::after{border-left:18px solid #D4870A;}
+.ts-c4{background:#0D9488;z-index:1;}
+.sitenav{background:var(--navy);position:sticky;top:0;z-index:200;box-shadow:0 2px 16px rgba(0,0,0,.22);}
+.sitenav .wrap{max-width:980px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:4px;height:var(--nav-h);}
+.brand{font-size:16px;font-weight:900;color:#fff;text-decoration:none;letter-spacing:-.3px;margin-right:8px;white-space:nowrap;cursor:pointer;}
+.brand span{font-size:11px;font-weight:500;color:rgba(255,255,255,.55);display:block;letter-spacing:.2px;margin-top:-2px;}
+.nl{font-size:13px;font-weight:600;color:rgba(255,255,255,.75);text-decoration:none;padding:6px 12px;border-radius:6px;white-space:nowrap;transition:all .15s;cursor:pointer;background:none;border:none;}
+.nl:hover,.nl.active{background:rgba(255,255,255,.12);color:#fff;}
+.spacer{flex:1;}
+.navsel{position:relative;}
+.navsel summary{font-size:13px;font-weight:600;color:rgba(255,255,255,.75);padding:6px 14px 6px 12px;border-radius:6px;cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;transition:all .15s;white-space:nowrap;}
+.navsel summary::-webkit-details-marker{display:none;}
+.navsel summary::after{content:'▾';font-size:10px;color:rgba(255,255,255,.5);}
+.navsel summary:hover,.navsel[open] summary{background:rgba(255,255,255,.12);color:#fff;}
+.navmenu{position:absolute;top:calc(100% + 6px);left:0;background:#fff;border-radius:var(--radius);box-shadow:0 8px 32px rgba(0,0,0,.18);min-width:280px;padding:8px 0;z-index:300;}
+.navmenu a{display:block;padding:9px 18px;font-size:13px;color:var(--txt);text-decoration:none;transition:background .12s;}
+.navmenu a:hover{background:var(--lbg);}
+.navmenu a b{color:var(--navy);margin-right:4px;}
+.navmenu a.active{background:#fff8ed;color:var(--gold);}
+.hero{background:var(--navy);color:#fff;padding:52px 20px 48px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;right:-80px;top:-80px;width:420px;height:420px;border-radius:50%;background:rgba(212,135,10,.08);}
+.hero::after{content:'';position:absolute;right:60px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.03);}
+.hero .wrap{max-width:980px;margin:0 auto;position:relative;z-index:1;}
+.hero .eyebrow{font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold-lt);margin-bottom:12px;}
+.hero h1{font-size:32px;font-weight:900;line-height:1.15;letter-spacing:-.5px;margin-bottom:12px;}
+.hero h1 span{color:var(--gold-lt);}
+.hero .sub{font-size:15px;color:rgba(255,255,255,.7);line-height:1.65;max-width:560px;margin-bottom:28px;}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;}
+.cta{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;padding:11px 22px;border-radius:8px;text-decoration:none;transition:all .2s;cursor:pointer;border:none;}
+.cta.primary{background:var(--gold);color:#fff;}
+.cta.primary:hover{background:var(--gold-lt);}
+.cta.alt{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.25);}
+.cta.alt:hover{background:rgba(255,255,255,.2);}
+.ch-progress{max-width:980px;margin:0 auto;padding:24px 20px 0;}
+.cp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;}
+.cp-cell{background:#fff;border-radius:8px;box-shadow:var(--shadow);padding:12px 8px;text-align:center;cursor:pointer;transition:all .2s;border:2px solid transparent;}
+.cp-cell:hover{border-color:var(--gold);transform:translateY(-2px);}
+.cp-cell.active-ch{border-color:var(--gold);background:#fff8ed;}
+.cp-cell .cpn{font-size:11px;font-weight:800;color:var(--grey);text-transform:uppercase;letter-spacing:1px;}
+.cp-cell .cpt{font-size:11px;font-weight:700;color:var(--navy);margin-top:3px;line-height:1.3;}
+@media(max-width:620px){.cp-grid{grid-template-columns:repeat(4,1fr);}}
+.site-body{max-width:980px;margin:0 auto;padding:32px 20px 60px;}
+.chapter{display:block;animation:fadein .3s;}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin-bottom:20px;}
+.card-title{font-size:13px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid #f0e8d8;display:flex;align-items:center;gap:8px;}
+.card-title .ct-icon{font-size:17px;}
+.ts-cycle{display:flex;gap:0;margin-top:4px;flex-wrap:wrap;}
+.ts-stage{flex:1;min-width:140px;background:var(--navy);color:#fff;padding:16px 14px;position:relative;}
+.ts-stage:first-child{border-radius:var(--radius) 0 0 var(--radius);}
+.ts-stage:last-child{border-radius:0 var(--radius) var(--radius) 0;}
+.ts-stage+.ts-stage::before{content:'▶';position:absolute;left:-11px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:13px;z-index:1;}
+.ts-stage .st-num{font-size:11px;font-weight:800;color:var(--gold-lt);letter-spacing:1px;margin-bottom:4px;}
+.ts-stage .st-name{font-size:14px;font-weight:900;margin-bottom:4px;}
+.ts-stage .st-ch{font-size:11px;color:rgba(255,255,255,.55);margin-bottom:4px;}
+.ts-stage .st-desc{font-size:12px;color:rgba(255,255,255,.7);line-height:1.5;}
+@media(max-width:620px){.ts-cycle{flex-direction:column;gap:4px;}.ts-stage{border-radius:8px!important;}.ts-stage+.ts-stage::before{display:none;}}
+.overview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-bottom:32px;}
+.overview-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;cursor:pointer;transition:all .2s;border:2px solid transparent;}
+.overview-card:hover{border-color:var(--gold);transform:translateY(-2px);}
+.overview-card .oc-num{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+.overview-card .oc-title{font-size:15px;font-weight:800;color:var(--navy);margin-bottom:4px;line-height:1.3;}
+.overview-card .oc-sub{font-size:12px;color:var(--gold);font-weight:700;margin-bottom:6px;font-style:italic;}
+.overview-card .oc-tagline{font-size:12.5px;color:var(--grey);line-height:1.5;margin-bottom:12px;}
+.overview-card .oc-arrow{font-size:13px;color:var(--gold);font-weight:700;}
+.tip-box{background:#f0f7ff;border:1.5px solid #c8d8f0;border-radius:8px;padding:12px 16px;margin-top:14px;font-size:13.5px;color:var(--blue);line-height:1.6;}
+.tip-box::before{content:"💡 ";}
+footer{background:#0d2318;color:rgba(255,255,255,.65);margin-top:60px;padding:40px 20px 28px;}
+footer .wrap{max-width:980px;margin:0 auto;}
+footer .f-brand-block{text-align:center;margin-bottom:28px;}
+footer .fb-tagline{font-size:14px;font-weight:700;color:rgba(255,255,255,.85);letter-spacing:.5px;margin-bottom:4px;}
+footer .fb-name{font-size:11px;font-weight:800;color:rgba(255,255,255,.45);letter-spacing:3px;text-transform:uppercase;}
+footer .f-meta{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:28px;font-size:12px;color:rgba(255,255,255,.4);}
+footer .f-icon-btn{width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,.55);text-decoration:none;transition:all .2s;flex-shrink:0;}
+footer .f-icon-btn:hover{border-color:rgba(255,255,255,.7);color:#fff;}
+footer .f-icon-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+footer .f-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin-bottom:0;}
+footer .f-links a{font-size:12.5px;color:rgba(255,255,255,.5);text-decoration:none;padding:4px 10px;transition:color .15s;white-space:nowrap;}
+footer .f-links a::after{content:'·';margin-left:10px;color:rgba(255,255,255,.2);}
+footer .f-links a:last-child::after{display:none;}
+footer .f-links a:hover{color:rgba(255,255,255,.9);}
+footer .f-divider{border:none;border-top:1px solid rgba(255,255,255,.08);margin:22px 0 16px;}
+footer .f-bottom{font-size:11px;color:rgba(255,255,255,.25);text-align:center;}
+.reg-overlay{position:fixed;inset:0;background:rgba(15,25,50,.88);z-index:999;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);}
+.reg-overlay.hidden{display:none;}
+.reg-modal{background:#fff;border-radius:16px;padding:40px;max-width:500px;width:calc(100% - 40px);box-shadow:0 32px 80px rgba(0,0,0,.4);}
+.reg-dots{display:flex;gap:7px;margin-bottom:18px;}
+.reg-dot{width:10px;height:10px;border-radius:50%;}
+.reg-modal h2{font-size:22px;font-weight:800;color:var(--navy);margin-bottom:5px;}
+.reg-sub{font-size:13px;color:var(--grey);margin-bottom:24px;line-height:1.5;}
+.rf-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.rf-full{margin-bottom:12px;}
+.reg-form label{display:block;font-size:11px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px;}
+.reg-form input,.reg-form select{width:100%;padding:10px 13px;border:1.5px solid #d8dde4;border-radius:8px;font-size:14px;color:var(--txt);outline:none;background:#fff;transition:border .15s;font-family:inherit;}
+.reg-form input:focus,.reg-form select:focus{border-color:var(--blue);}
+.reg-submit{width:100%;background:var(--navy);color:#fff;border:none;border-radius:8px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;margin-top:8px;transition:background .15s;font-family:inherit;}
+.reg-submit:hover{background:var(--blue);}
+.pc-chip{display:none;align-items:center;gap:8px;background:rgba(255,255,255,.1);border-radius:20px;padding:4px 12px 4px 6px;}
+.pc-chip.show{display:flex;}
+.pc-avatar{width:28px;height:28px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;flex-shrink:0;}
+.pc-info{line-height:1.25;}
+.pc-name{font-size:12px;font-weight:600;color:rgba(255,255,255,.9);}
+.pc-id{font-size:10px;color:rgba(255,255,255,.5);}
+.cp-cell.ch-done{border-top-color:#16a34a;}
+.cp-cell.ch-done .cpn{color:#16a34a;}
+html[lang="bm"] .lang-en{display:none;}
+html[lang="en"] .lang-bm{display:none;}
+.lang-toggle{display:flex;background:rgba(255,255,255,.12);border-radius:20px;padding:2px;margin-left:8px;}
+.lt-btn{font-size:11px;font-weight:800;color:rgba(255,255,255,.55);padding:4px 11px;border-radius:16px;cursor:pointer;border:none;background:transparent;letter-spacing:.5px;transition:all .2s;font-family:inherit;}
+.lt-btn.active{background:#fff;color:var(--navy);}
+</style>
+</head>
+<body>
+
+<div class="tagline-strip" aria-hidden="true">
+  <div class="ts-chevron ts-c1"><span class="lang-en">SEE</span><span class="lang-bm">LIHAT</span></div>
+  <div class="ts-chevron ts-c2"><span class="lang-en">THINK</span><span class="lang-bm">FIKIR</span></div>
+  <div class="ts-chevron ts-c3"><span class="lang-en">EXPLORE</span><span class="lang-bm">TEROKAI</span></div>
+  <div class="ts-chevron ts-c4"><span class="lang-en">MARVEL</span><span class="lang-bm">KAGUM</span></div>
+</div>
+
+<div class="reg-overlay" id="reg-overlay">
+  <div class="reg-modal">
+    <div class="reg-dots">
+      <div class="reg-dot" style="background:#2563AB"></div>
+      <div class="reg-dot" style="background:#C0392B"></div>
+      <div class="reg-dot" style="background:#D4870A"></div>
+      <div class="reg-dot" style="background:#0D9488"></div>
+    </div>
+    <h2><span class="lang-en">Thinking Smart Workshop</span><span class="lang-bm">Bengkel Pemikiran Pintar</span></h2>
+    <p class="reg-sub"><span class="lang-en">Please register to access the interactive reference guide. Your chapter progress will be saved automatically.</span><span class="lang-bm">Sila daftar untuk mengakses panduan rujukan interaktif ini. Kemajuan bab anda akan disimpan secara automatik.</span></p>
+    <form class="reg-form" id="reg-form" onsubmit="handleRegister(event)">
+      <div class="rf-full"><label><span class="lang-en">Full Name *</span><span class="lang-bm">Nama Penuh *</span></label><input type="text" id="rf-name" required placeholder="e.g. Dr. Ahmad Bin Ali"></div>
+      <div class="rf-row">
+        <div><label><span class="lang-en">Staff / Employee ID *</span><span class="lang-bm">No. Staf / Pekerja *</span></label><input type="text" id="rf-id" required placeholder="e.g. P12345"></div>
+        <div><label><span class="lang-en">Gender</span><span class="lang-bm">Jantina</span></label><select id="rf-gender"><option value="">— Select —</option><option value="Male">Male</option><option value="Female">Female</option></select></div>
+      </div>
+      <div class="rf-full"><label><span class="lang-en">Email *</span><span class="lang-bm">E-mel *</span></label><input type="email" id="rf-email" required placeholder="you@institution.edu.my"></div>
+      <div class="rf-row">
+        <div><label><span class="lang-en">Institution / Organisation</span><span class="lang-bm">Institusi / Organisasi</span></label><input type="text" id="rf-institution" placeholder="e.g. UMPSA"></div>
+        <div><label><span class="lang-en">Department / Unit</span><span class="lang-bm">Jabatan / Unit</span></label><input type="text" id="rf-dept" placeholder="e.g. HR Division"></div>
+      </div>
+      <button type="submit" class="reg-submit"><span class="lang-en">▶ Enter Workshop</span><span class="lang-bm">▶ Masuk Bengkel</span></button>
+    </form>
+  </div>
+</div>
+
+<nav class="sitenav" aria-label="Main navigation">
+  <div class="wrap">
+    <a class="brand" href="index.html">UMPSA STEM Lab <span><span class="lang-en">Thinking Smart Workshop</span><span class="lang-bm">Bengkel Pemikiran Pintar</span></span></a>
+    <a class="nl active" href="index.html" id="nav-home"><span class="lang-en">Overview</span><span class="lang-bm">Gambaran</span></a>
+    <details class="navsel" id="chapters-dropdown">
+      <summary><span class="lang-en">Chapters</span><span class="lang-bm">Bab</span></summary>
+      <div class="navmenu" role="menu">
+        <a href="chapter-1.html" data-nav="1"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 1:</b> <span class="lang-en">The Thinking Revolution</span><span class="lang-bm">Revolusi Pemikiran</span></a>
+        <a href="chapter-2.html" data-nav="2"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 2:</b> <span class="lang-en">Defining the Problem</span><span class="lang-bm">Mendefinisikan Masalah</span></a>
+        <a href="chapter-3.html" data-nav="3"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 3:</b> <span class="lang-en">Root Cause Analysis</span><span class="lang-bm">Analisis Punca Akar</span></a>
+        <a href="chapter-4.html" data-nav="4"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 4:</b> <span class="lang-en">Creative Ideation</span><span class="lang-bm">Ideasi Kreatif</span></a>
+        <a href="chapter-5.html" data-nav="5"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 5:</b> <span class="lang-en">Evaluating Solutions</span><span class="lang-bm">Menilai Penyelesaian</span></a>
+        <a href="chapter-6.html" data-nav="6"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 6:</b> <span class="lang-en">Communicating Solutions</span><span class="lang-bm">Berkomunikasi Penyelesaian</span></a>
+        <a href="chapter-7.html" data-nav="7"><b><span class="lang-en">Ch</span><span class="lang-bm">Bab</span> 7:</b> <span class="lang-en">Building a Thinking Smart Culture</span><span class="lang-bm">Membina Budaya Pemikiran Pintar</span></a>
+      </div>
+    </details>
+    <div class="spacer"></div>
+    <div class="lang-toggle">
+      <button class="lt-btn active" id="lt-en" onclick="setLang('en')">EN</button>
+      <button class="lt-btn" id="lt-bm" onclick="setLang('bm')">BM</button>
+    </div>
+    <div class="pc-chip" id="pc-chip">
+      <div class="pc-avatar" id="pc-avatar">?</div>
+      <div class="pc-info">
+        <div class="pc-name" id="pc-name">—</div>
+        <div class="pc-id" id="pc-id">—</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="page-hero">
+  <div class="wrap">
+    <p class="eyebrow"><span class="lang-en">UMPSA STEM Lab · Human Resource Unit · Executive Development Workshop</span><span class="lang-bm">UMPSA STEM Lab · Unit Sumber Manusia · Bengkel Pembangunan Eksekutif</span></p>
+    <h1>Thinking Smart:<br><span><span class="lang-en">From Problems to Solutions</span><span class="lang-bm">Dari Masalah ke Penyelesaian</span></span></h1>
+    <p class="sub"><span class="lang-en">Your chapter-by-chapter reference guide for the full-day workshop. Look up frameworks, case studies, worked examples, and activity guides for all 7 chapters.</span><span class="lang-bm">Panduan rujukan bab demi bab untuk bengkel sehari penuh. Cari rangka kerja, kajian kes, contoh kerja, dan panduan aktiviti untuk semua 7 bab.</span></p>
+    <div class="hero-cta">
+      <button class="cta primary" onclick="switchChapter('1')"><span class="lang-en">▶ Start with Chapter 1</span><span class="lang-bm">▶ Mulakan dengan Bab 1</span></button>
+      <button class="cta alt" onclick="switchChapter('home')"><span class="lang-en">📋 All Chapters</span><span class="lang-bm">📋 Semua Bab</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="ch-progress" id="ch-progress-bar">
+  <div class="cp-grid" id="cp-grid"></div>
+</div>
+
+<main class="site-body">
+  <div class="card" style="margin-bottom:24px;">
+    <p style="font-size:15px;color:var(--txt);line-height:1.75;"><span class="lang-en">Welcome to the Thinking Smart reference guide. This site covers all <strong>7 chapters</strong> of the full-day executive development workshop — frameworks, case studies, worked examples, and activity guides. Select a chapter below or use the <em>Chapters</em> menu above. Each chapter aligns with one interactive LMS activity.</span><span class="lang-bm">Selamat datang ke panduan rujukan Pemikiran Pintar. Laman ini merangkumi semua <strong>7 bab</strong> bengkel pembangunan eksekutif sehari penuh — rangka kerja, kajian kes, contoh kerja, dan panduan aktiviti. Pilih bab di bawah atau gunakan menu <em>Bab</em> di atas. Setiap bab sejajar dengan satu aktiviti LMS interaktif.</span></p>
+  </div>
+  <div class="overview-grid" id="overview-grid"></div>
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">🔄</span> <span class="lang-en">The Thinking Smart Problem-Solving Cycle</span><span class="lang-bm">Kitaran Penyelesaian Masalah Pemikiran Pintar</span></div>
+    <div class="ts-cycle">
+      <div class="ts-stage"><div class="st-num">01</div><div class="st-name"><span class="lang-en">DEFINE</span><span class="lang-bm">DEFINISI</span></div><div class="st-ch"><span class="lang-en">Chapter 2</span><span class="lang-bm">Bab 2</span></div><div class="st-desc"><span class="lang-en">Frame the right problem before proposing any solution.</span><span class="lang-bm">Bingkaikan masalah yang betul sebelum mencadangkan sebarang penyelesaian.</span></div></div>
+      <div class="ts-stage"><div class="st-num">02</div><div class="st-name"><span class="lang-en">ANALYSE</span><span class="lang-bm">ANALISIS</span></div><div class="st-ch"><span class="lang-en">Chapter 3</span><span class="lang-bm">Bab 3</span></div><div class="st-desc"><span class="lang-en">Dig for root causes — not just visible symptoms.</span><span class="lang-bm">Gali punca akar — bukan sekadar gejala yang kelihatan.</span></div></div>
+      <div class="ts-stage"><div class="st-num">03</div><div class="st-name"><span class="lang-en">IDEATE</span><span class="lang-bm">IDEASI</span></div><div class="st-ch"><span class="lang-en">Chapter 4</span><span class="lang-bm">Bab 4</span></div><div class="st-desc"><span class="lang-en">Generate a wide range of solutions before evaluating any.</span><span class="lang-bm">Jana pelbagai penyelesaian sebelum menilai mana-mana.</span></div></div>
+      <div class="ts-stage"><div class="st-num">04</div><div class="st-name"><span class="lang-en">EVALUATE</span><span class="lang-bm">NILAI</span></div><div class="st-ch"><span class="lang-en">Chapter 5</span><span class="lang-bm">Bab 5</span></div><div class="st-desc"><span class="lang-en">Select the best option using structured criteria, not intuition.</span><span class="lang-bm">Pilih pilihan terbaik menggunakan kriteria berstruktur, bukan gerak hati.</span></div></div>
+      <div class="ts-stage"><div class="st-num">05</div><div class="st-name"><span class="lang-en">COMMUNICATE</span><span class="lang-bm">KOMUNIKASI</span></div><div class="st-ch"><span class="lang-en">Chapter 6</span><span class="lang-bm">Bab 6</span></div><div class="st-desc"><span class="lang-en">Present your recommendation in decision-ready format.</span><span class="lang-bm">Bentangkan cadangan anda dalam format siap-keputusan.</span></div></div>
+    </div>
+    <div class="tip-box"><span class="lang-en">The cycle is <strong>sequential for a reason</strong> — each stage produces the input the next requires. If you skip Step 1 and jump to Step 3 — which most people do — you are ideating solutions to the wrong problem.</span><span class="lang-bm">Kitaran ini adalah <strong>berurutan atas sebab tertentu</strong> — setiap peringkat menghasilkan input yang diperlukan oleh peringkat berikutnya. Jika anda melangkau Langkah 1 dan melompat ke Langkah 3 — yang dilakukan oleh kebanyakan orang — anda sedang mengideasi penyelesaian untuk masalah yang salah.</span></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-brand-block">
+      <div class="fb-tagline"><span class="lang-en">See · Think · Explore · Marvel</span><span class="lang-bm">Lihat · Fikir · Terokai · Kagum</span></div>
+      <div class="fb-name">UMPSA STEM Lab</div>
+    </div>
+    <div class="f-meta">
+      <span>© 2026 Nurul Hazlina Noordin · UMPSA STEM Lab Engineering Education Initiative</span>
+      <a href="https://ee.ump.edu.my/hazlina/#portfolio" target="_blank" rel="noopener" class="f-icon-btn" title="Website">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </a>
+      <a href="mailto:hazlina@umpsa.edu.my" class="f-icon-btn" title="Email">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 4 10 9 10-9"/></svg>
+      </a>
+    </div>
+    <nav class="f-links" aria-label="Footer navigation">
+      <a href="index.html"><span class="lang-en">Home</span><span class="lang-bm">Utama</span></a>
+      <a href="chapter-1.html"><span class="lang-en">Chapter 1</span><span class="lang-bm">Bab 1</span></a>
+      <a href="chapter-2.html"><span class="lang-en">Chapter 2</span><span class="lang-bm">Bab 2</span></a>
+      <a href="chapter-3.html"><span class="lang-en">Chapter 3</span><span class="lang-bm">Bab 3</span></a>
+      <a href="chapter-4.html"><span class="lang-en">Chapter 4</span><span class="lang-bm">Bab 4</span></a>
+      <a href="chapter-5.html"><span class="lang-en">Chapter 5</span><span class="lang-bm">Bab 5</span></a>
+      <a href="chapter-6.html"><span class="lang-en">Chapter 6</span><span class="lang-bm">Bab 6</span></a>
+      <a href="chapter-7.html"><span class="lang-en">Chapter 7</span><span class="lang-bm">Bab 7</span></a>
+    </nav>
+    <hr class="f-divider">
+    <p class="f-bottom">UMPSA STEM Lab Engineering Education Initiative · Thinking Smart Workshop</p>
+  </div>
+</footer>
+
+<script src="shared.js"></script>
+</body>
+</html>
